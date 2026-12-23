@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>算法设计与分析 · 自测题库复习</title>
+<link rel="preconnect" href="https://fastly.jsdelivr.net">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+  startup: { typeset: false }
+};
+</script>
+<script defer src="https://fastly.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{
+  --ink:#13241f; --muted:#65726c; --paper:#f5f1e7; --card:#fffdf8;
+  --line:#e5dfd1; --line2:#d4cdbd; --green:#173f37; --green2:#2c6a5c;
+  --mint:#dff0e6; --mint2:#b9dcc9; --coral:#e26443; --coral-soft:#fbe4dc;
+  --gold:#c8922d; --gold-soft:#f7ecd4; --red:#c44736; --red-soft:#fbe2dd;
+  --blue:#315b76; --blue-soft:#e0edf4;
+  --shadow:0 18px 45px rgba(24,44,36,.08), 0 2px 6px rgba(24,44,36,.04);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background:var(--paper);
+  font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  -webkit-font-smoothing:antialiased; min-height:100vh;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(226,100,67,.10), transparent 27%),
+    radial-gradient(circle at 88% 4%, rgba(44,106,92,.11), transparent 28%),
+    linear-gradient(rgba(23,63,55,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23,63,55,.025) 1px, transparent 1px);
+  background-size:auto,auto,32px 32px,32px 32px;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+::selection{background:var(--mint2);color:var(--ink)}
+
+.app{display:flex; min-height:100vh}
+/* ---------- Sidebar ---------- */
+.sidebar{
+  width:252px; flex:0 0 252px; padding:26px 18px 20px; color:#eef6ef;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(226,100,67,.24), transparent 34%),
+    radial-gradient(circle at 90% 100%, rgba(223,240,230,.09), transparent 35%),
+    linear-gradient(160deg,#143a33 0%,#0f2a25 100%);
+  position:sticky; top:0; height:100vh; display:flex; flex-direction:column; gap:22px;
+  border-right:1px solid rgba(255,255,255,.06); z-index:10;
+}
+.brand{display:flex; align-items:center; gap:12px; padding:4px 8px}
+.brand-mark{
+  width:42px;height:42px;border-radius:13px; display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--coral),#f18c62); color:white; font-weight:800; font-size:18px;
+  box-shadow:0 8px 20px rgba(226,100,67,.35); transform:rotate(-4deg);
+  font-family:'Noto Serif SC',serif;
+}
+.brand-title{font-weight:700;line-height:1.2;letter-spacing:.02em}
+.brand-sub{font-size:11px;color:rgba(238,246,239,.56);letter-spacing:.14em;margin-top:4px}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav-btn{
+  width:100%; display:flex; align-items:center; gap:11px; border:0; border-radius:14px;
+  padding:12px 13px; color:rgba(238,246,239,.72); background:transparent; text-align:left;
+  font-weight:600; font-size:14px; transition:.2s; position:relative;
+}
+.nav-btn:hover{background:rgba(255,255,255,.07); color:#fff}
+.nav-btn.active{background:rgba(223,240,230,.14); color:#fff; box-shadow:inset 0 0 0 1px rgba(223,240,230,.10)}
+.nav-btn.active::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:99px;background:var(--coral)}
+.nav-ico{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:13px;flex:none}
+.nav-btn.active .nav-ico{background:var(--coral);color:#fff}
+.nav-tag{margin-left:auto;font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.10);color:rgba(255,255,255,.75);font-weight:500}
+.side-card{
+  margin-top:auto; background:rgba(255,255,255,.065); border:1px solid rgba(255,255,255,.08);
+  border-radius:18px; padding:16px 15px 14px;
+}
+.side-card h3{margin:0 0 12px; font-size:12px; font-weight:600; letter-spacing:.12em; color:rgba(238,246,239,.62)}
+.stat-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:12px;color:rgba(238,246,239,.72)}
+.stat-row b{font-size:17px;color:#fff;font-weight:700}
+.progress-track{height:7px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:10px 0 15px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--mint2),#e9f7ee);border-radius:99px;transition:width .35s}
+.side-mini{display:flex;gap:8px}
+.mini-box{flex:1;background:rgba(0,0,0,.12);border-radius:12px;padding:9px 8px;text-align:center}
+.mini-box b{display:block;font-size:16px;color:#fff}
+.mini-box span{font-size:10px;color:rgba(238,246,239,.58)}
+.reset-btn{
+  border:0;background:transparent;color:rgba(238,246,239,.45);font-size:11px;padding:6px 8px;border-radius:8px;text-align:left;
+}
+.reset-btn:hover{color:#ffd8ce;background:rgba(226,100,67,.12)}
+
+/* ---------- Main ---------- */
+.main{flex:1;min-width:0;padding:28px 34px 60px; max-width:1420px; margin:0 auto}
+.topbar{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:22px; flex-wrap:wrap}
+.kicker{font-size:11px;letter-spacing:.18em;color:var(--coral);font-weight:700;margin-bottom:7px}
+h1{font-family:'Noto Serif SC',serif; font-size:clamp(24px,2.6vw,36px); margin:0; line-height:1.15; letter-spacing:-.01em}
+.subtitle{color:var(--muted);font-size:13px;margin-top:8px}
+.top-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line); background:rgba(255,253,248,.75); color:var(--ink);
+  border-radius:99px; padding:8px 14px; font-size:12px; font-weight:600; display:inline-flex;align-items:center;gap:6px;
+  transition:.18s;
+}
+.chip:hover{border-color:var(--green2);transform:translateY(-1px)}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.chip .cnt{font-size:10px;opacity:.65;font-weight:500}
+.toolbar{
+  background:rgba(255,253,248,.78); border:1px solid var(--line); border-radius:20px; padding:14px 16px;
+  display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:20px; box-shadow:0 4px 14px rgba(24,44,36,.03);
+  backdrop-filter: blur(8px);
+}
+.search-wrap{position:relative;flex:1;min-width:220px}
+.search-wrap input{
+  width:100%; border:1px solid var(--line); background:#fff; border-radius:13px; padding:10px 13px 10px 36px;
+  outline:none; color:var(--ink); font-size:13px; transition:.18s;
+}
+.search-wrap input:focus{border-color:var(--green2); box-shadow:0 0 0 3px rgba(44,106,92,.12)}
+.search-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--muted);opacity:.75}
+.tool-select{
+  border:1px solid var(--line); background:#fff; border-radius:12px; padding:9px 10px; font-size:12px; color:var(--ink); outline:none;
+}
+.btn{
+  border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:12px; padding:10px 15px;
+  font-weight:600; font-size:13px; display:inline-flex; align-items:center; gap:6px; transition:.18s;
+}
+.btn:hover{transform:translateY(-1px); border-color:var(--green2); box-shadow:0 6px 16px rgba(24,44,36,.07)}
+.btn.primary{background:var(--green); border-color:var(--green); color:#fff}
+.btn.primary:hover{background:var(--green2)}
+.btn.coral{background:var(--coral); border-color:var(--coral); color:#fff}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.42; cursor:not-allowed; transform:none; box-shadow:none}
+.btn.small{padding:7px 11px; font-size:12px; border-radius:10px}
+
+.view{animation:fadeUp .28s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* ---------- Flash / quiz card ---------- */
+.session-head{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; flex-wrap:wrap}
+.deck-position{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:9px}
+.deck-dot{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(226,100,67,.14)}
+.q-card{
+  background:var(--card); border:1px solid var(--line); border-radius:28px; padding:30px 34px 26px;
+  box-shadow:var(--shadow); position:relative; overflow:hidden;
+}
+.q-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,var(--coral),#f0a26f 38%,var(--mint2) 38%,var(--mint2) 100%)}
+.q-meta{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:15px}
+.badge{font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;letter-spacing:.02em}
+.badge.single{background:var(--blue-soft);color:var(--blue)}
+.badge.multi{background:var(--gold-soft);color:#8c6115}
+.badge.judge{background:var(--mint);color:var(--green2)}
+.badge.design{background:var(--coral-soft);color:#a64228}
+.badge.short{background:#ece6f7;color:#5d4a89}
+.q-no{font-family:'Noto Serif SC',serif; font-size:14px; color:var(--muted); font-weight:600}
+.q-no b{color:var(--ink); font-size:19px}
+.icon-btn{
+  margin-left:auto; border:1px solid var(--line); background:#fff; border-radius:10px; padding:6px 9px; color:var(--muted); font-size:12px;
+}
+.icon-btn:hover{border-color:var(--gold); color:var(--gold)}
+.icon-btn.on{background:var(--gold-soft);border-color:#e5c987;color:#8c6115}
+.stem{font-size:clamp(17px,1.55vw,21px); line-height:1.85; font-weight:600; margin:0 0 20px; letter-spacing:.005em}
+.stem mjx-container{font-size:1.02em}
+.options{display:grid; gap:10px}
+.opt{
+  width:100%; display:flex; align-items:flex-start; gap:12px; text-align:left; border:1.5px solid var(--line);
+  background:#fff; border-radius:15px; padding:13px 15px; color:var(--ink); line-height:1.65; font-size:14.5px;
+  transition:.15s; position:relative;
+}
+.opt:hover:not(:disabled){border-color:#b9c9c0; background:#fcfcf9; transform:translateY(-1px)}
+.opt .key{
+  width:29px;height:29px;border-radius:9px; flex:none; display:grid;place-items:center; font-weight:700; font-size:13px;
+  background:#f0efe8; color:#56655e; transition:.15s; margin-top:-1px;
+}
+.opt.selected{border-color:var(--green2); background:#f1f9f5}
+.opt.selected .key{background:var(--green2);color:#fff}
+.opt.correct{border-color:#2d8a67; background:#ecf8f1}
+.opt.correct .key{background:#2d8a67;color:#fff}
+.opt.wrong{border-color:var(--red); background:var(--red-soft)}
+.opt.wrong .key{background:var(--red);color:#fff}
+.opt.dim{opacity:.72}
+.opt-text{flex:1; overflow-wrap:anywhere}
+.opt-mark{font-size:15px; flex:none; margin-top:1px; font-weight:700}
+.answer-panel{
+  margin-top:18px; border-radius:18px; padding:17px 19px; border:1px solid #cfe4d7;
+  background:linear-gradient(135deg,#f0faf4,#fbfdf9); animation:fadeUp .22s ease both;
+}
+.answer-panel.wrong-panel{border-color:#f1c9c1; background:linear-gradient(135deg,#fff3ef,#fffafa)}
+.answer-panel .ans-head{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--green2);margin-bottom:7px}
+.answer-panel.wrong-panel .ans-head{color:var(--red)}
+.ans-body{font-size:14px;line-height:1.8;color:#2d423a}
+.ans-body b{color:var(--ink)}
+.ans-note{font-size:12px;color:var(--muted);margin-top:8px;border-top:1px dashed rgba(44,106,92,.18);padding-top:8px}
+.ans-exp{font-size:12.5px;line-height:1.75;color:#4b6157;margin-top:9px;border-top:1px dashed rgba(44,106,92,.18);padding-top:8px}
+.ans-exp b{display:block;font-size:11px;color:var(--green2);margin-bottom:2px;letter-spacing:.02em}
+.card-actions{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:22px; flex-wrap:wrap}
+.card-actions .group{display:flex; gap:8px; flex-wrap:wrap}
+.hint{font-size:11px;color:var(--muted)}
+kbd{background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;font-size:10px;font-family:inherit;color:#5c6b63}
+.ref-box{
+  margin-top:16px; border:1px dashed #d8cdb7; border-radius:16px; padding:18px 20px; background:#fffdf7;
+  font-size:13.5px; line-height:1.85; color:#31433a; white-space:pre-wrap; overflow-wrap:anywhere;
+}
+.ref-box pre.code,pre.code{
+  background:#173f37; color:#eaf4ee; border-radius:12px; padding:14px 16px; overflow-x:auto;
+  font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace; font-size:12px; line-height:1.65; margin:10px 0; white-space:pre;
+}
+.ref-box code{background:rgba(23,63,55,.07);padding:1px 5px;border-radius:5px;font-family:Consolas,monospace;font-size:.92em}
+
+/* ---------- Bank / wrong list ---------- */
+.list-grid{display:grid; gap:12px}
+.bank-card{
+  background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 20px;
+  box-shadow:0 5px 16px rgba(24,44,36,.035); transition:.18s;
+}
+.bank-card:hover{border-color:#c9d8ce; box-shadow:0 10px 24px rgba(24,44,36,.06)}
+.bank-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.bank-top .q-no{margin-right:2px}
+.bank-tools{margin-left:auto; display:flex; gap:6px}
+.bank-stem{font-size:15px; line-height:1.75; font-weight:600; margin-bottom:8px}
+.bank-opts{display:grid; gap:5px; margin:8px 0 2px}
+.bank-opt{font-size:13px; line-height:1.7; color:#52635b; padding:3px 8px; border-radius:8px}
+.bank-opt.is-answer{background:#ecf8f1;color:#1e5c45;font-weight:600}
+.bank-opt.is-wrong{background:#fff0ec;color:#a43f2d}
+.bank-answer{margin-top:9px;font-size:12.5px;color:var(--green2);font-weight:600}
+.bank-answer.muted{color:var(--muted);font-weight:500}
+.pagination{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;flex-wrap:wrap}
+.page-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:12px;color:var(--ink)}
+.page-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.page-btn:disabled{opacity:.4;cursor:not-allowed}
+.empty{
+  background:rgba(255,253,248,.72); border:1px dashed var(--line2); border-radius:24px; padding:54px 24px; text-align:center; color:var(--muted);
+}
+.empty .big{font-size:40px;margin-bottom:10px}
+.empty h3{font-family:'Noto Serif SC',serif; color:var(--ink); font-size:21px; margin:0 0 8px}
+.stat-banner{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.stat-pill{background:rgba(255,253,248,.8);border:1px solid var(--line);border-radius:14px;padding:10px 15px;font-size:12px;color:var(--muted)}
+.stat-pill b{color:var(--ink);font-size:16px;margin-right:4px}
+.toast{
+  position:fixed; bottom:24px; left:50%; transform:translate(-50%,14px); background:var(--ink); color:#fff;
+  padding:10px 18px; border-radius:99px; font-size:12.5px; box-shadow:0 12px 30px rgba(0,0,0,.22); opacity:0; pointer-events:none;
+  transition:.25s; z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width: 920px){
+  .app{display:block}
+  .sidebar{width:auto;height:auto;position:relative;padding:16px 16px 14px;gap:14px;flex-direction:row;align-items:center;flex-wrap:wrap}
+  .brand{flex:none}
+  .brand-sub{display:none}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px;order:3;width:100%}
+  .nav-btn{padding:8px 10px;font-size:12px;gap:6px}
+  .nav-btn.active::before{display:none}
+  .nav-ico{width:22px;height:22px;font-size:11px}
+  .nav-tag{display:none}
+  .side-card{margin:0 0 0 auto;padding:0;background:transparent;border:0;display:none}
+  .main{padding:20px 16px 50px}
+  .q-card{padding:22px 18px 20px;border-radius:22px}
+  .topbar{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-title">算法复习室</div>
+        <div class="brand-sub">ALGO · REVIEW</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-card">
+      <h3>复习进度</h3>
+      <div class="stat-row"><span>已掌握</span><b id="sideMastered">0 / 338</b></div>
+      <div class="progress-track"><div class="progress-fill" id="sideProgress" style="width:0%"></div></div>
+      <div class="side-mini">
+        <div class="mini-box"><b id="sideWrong">0</b><span>错题</span></div>
+        <div class="mini-box"><b id="sideBookmark">0</b><span>收藏</span></div>
+      </div>
+    </div>
+    <button class="reset-btn" id="resetBtn">↺ 重置复习进度</button>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="kicker">ALGORITHM DESIGN & ANALYSIS</div>
+        <h1 id="pageTitle">背诵卡片</h1>
+        <div class="subtitle" id="pageSub">先回忆，再看答案——用主动回忆把题库背下来</div>
+      </div>
+      <div class="top-chips" id="topChips"></div>
+    </div>
+    <div class="toolbar" id="toolbar"></div>
+    <section class="view" id="view"></section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const BANK = [{"n":1,"t":"单选题","s":"用分支限界法求解0/1背包问题时，常用的限界函数是计算（ ）。","o":[{"k":"A","t":"当前背包中物品的总价值"},{"k":"B","t":"当前结点可能达到的价值上界"},{"k":"C","t":"当前背包中物品的总重量"},{"k":"D","t":"剩余物品的总重量"}],"a":"B","exp":"0/1背包问题的分支限界法通常使用上界函数估算当前结点可能达到的最大价值，若上界不超过当前最优解则剪支。"},{"n":2,"t":"单选题","s":"用回溯法求解 0/1 背包问题时，若当前已选物品价值加上剩余物品价值上界不超过当前最优价值，则剪去该分支。该策略属于（ ）。","o":[{"k":"A","t":"可行性剪枝"},{"k":"B","t":"最优性剪枝"},{"k":"C","t":"对称剪枝"},{"k":"D","t":"随机剪枝"}],"a":"B","exp":"该剪枝依据当前分支无法得到比已有最优解更优的解，因此属于最优性剪枝。"},{"n":3,"t":"单选题","s":"在算法设计中，如果发现某个贪心策略在特定测试用例下无法得到全局最优解，根据算法设计的基本步骤，接下来最合理的做法是？","o":[{"k":"A","t":"立即放弃该问题，认定其为不可解问题"},{"k":"B","t":"重新审视问题建模，分析贪心选择性质是否成立，若不成立则考虑改用动态规划等其他策略"},{"k":"C","t":"强行增加更多的判断条件修补当前贪心代码，直到通过该测试用例"},{"k":"D","t":"忽略该测试用例，因为贪心算法在大多数情况下表现良好"}],"a":"B","exp":"算法设计是一个迭代的过程，包括问题分析、策略选择、正确性验证等步骤。当发现贪心策略失败时，说明问题不具备贪心选择性质或最优子结构不适用于该贪心策略。正确的做法是回到问题分析和建模阶段，重新评估算法策略，可能需要转向动态规划、回溯或分支限界等能保证全局最优的方法。选项A过于极端，得不到最优解不代表问题无解；选项C是典型的“打补丁”式不良编程习惯，破坏了算法的理论基础；选项D违背了算法正确性的基本要求。"},{"n":4,"t":"单选题","s":"穷举中心点法求回文串个数时，对长度为 $n$ 的字符串，通常需要考虑的中心点个数为（ ）。","o":[{"k":"A","t":"$n$"},{"k":"B","t":"$n-1$"},{"k":"C","t":"$2n-1$"},{"k":"D","t":"$2n$"}],"a":"C","exp":"回文中心可以是单个字符，也可以是相邻字符之间的间隙，共 n+(n-1)=2n-1 个中心。"},{"n":5,"t":"单选题","s":"优先队列式分支限界法中，活结点通常按什么顺序扩展？","o":[{"k":"A","t":"先进先出顺序"},{"k":"B","t":"后进先出顺序"},{"k":"C","t":"由限界函数值决定的优先级顺序"},{"k":"D","t":"结点编号从小到大的顺序"}],"a":"C","exp":"优先队列式分支限界法使用优先队列组织活结点，通常按限界函数值或目标函数估计值确定优先级，优先扩展最有利的结点。"},{"n":6,"t":"单选题","s":"与等价的非递归算法相比，递归算法通常（ ）。","o":[{"k":"A","t":"代码可能更简洁，但可能增加函数调用和栈空间开销"},{"k":"B","t":"一定运行更快且占用空间更少"},{"k":"C","t":"不需要任何终止条件"},{"k":"D","t":"不能处理树形结构"}],"a":"A","exp":"递归代码往往更简洁，但函数调用和系统栈会带来额外时间和空间开销。"},{"n":7,"t":"单选题","s":"关于递归算法的效率，下列说法正确的是（ ）。","o":[{"k":"A","t":"递归算法一定比非递归算法快"},{"k":"B","t":"递归算法可能因重复计算而效率较低"},{"k":"C","t":"递归算法不需要额外空间"},{"k":"D","t":"递归算法的时间复杂度总是 $O(1)$"}],"a":"B","exp":"递归算法可能因重复子问题计算而效率较低，如朴素斐波那契递归，可通过记忆化等方法优化。"},{"n":8,"t":"单选题","s":"对序列 $\\{5, 1, 4, 2, 8\\}$ 进行简单选择排序（升序），第一趟排序后的结果是（ ）。","o":[{"k":"A","t":"$\\{1, 5, 4, 2, 8\\}$"},{"k":"B","t":"$\\{1, 4, 5, 2, 8\\}$"},{"k":"C","t":"$\\{1, 2, 4, 5, 8\\}$"},{"k":"D","t":"$\\{5, 1, 4, 2, 8\\}$"}],"a":"A","exp":"简单选择排序第一趟从整个序列中选出最小元素 1，与第一个元素 5 交换，得到 \\\\{1, 5, 4, 2, 8\\\\}。"},{"n":9,"t":"单选题","s":"在编辑距离问题中，将源字符串 $S$转换为目标字符串 $T$，允许插入、删除、替换三种操作。设 $dp[i][j]$ 为 $S$ 的前 $i$个字符转换为 $T$ 的前 $j$ 个字符所需的最小操作数。若 $S[i-1] \\neq T[j-1]$，则状态转移方程为 $dp[i][j] = 1 + \\min(dp[i-1][j],\\; dp[i][j-1],\\; dp[i-1][j-1])$。其中 $dp[i-1][j]$、$dp[i][j-1]$、$dp[i-1][j-1]$ 分别对应的操作是：","o":[{"k":"A","t":"在 $S$ 中删除字符、在 $S$ 中插入字符、将 $S$ 的字符替换为 $T$ 的字符"},{"k":"B","t":"在 $S$ 中插入字符、在 $S$ 中删除字符、将 $S$ 的字符替换为 $T$ 的字符"},{"k":"C","t":"在 $S$ 中删除字符、将 $S$ 的字符替换为 $T$ 的字符、在 $S$ 中插入字符"},{"k":"D","t":"将 $S$ 的字符替换为 $T$ 的字符、在 $S$ 中删除字符、在 $S$ 中插入字符"}],"a":"A","exp":"dp[i-1][j] 表示用 S 的前 i-1 个字符匹配 T 的前 j 个字符，这意味着 S 的第 i 个字符是多余的，需要执行“删除”操作；dp[i][j-1] 表示用 S 的前 i 个字符匹配 T 的前 j-1 个字符，这意味着还需要再匹配 T 的第 j 个字符，需要在 S 中“插入”该字符；dp[i-1][j-1] 表示前 i-1 和前 j-1 已经匹配，当前字符不同，需要执行“替换”操作。因此顺序为删除、插入、替换。选项 B 混淆了插入和删除的方向；选项 C 和 D 的顺序均不正确。"},{"n":10,"t":"单选题","s":"以下关于冒泡排序的说法中，正确的是（ ）。","o":[{"k":"A","t":"冒泡排序每一趟都能确定一个元素的最终位置，且该元素是当前无序区中的最小元素"},{"k":"B","t":"冒泡排序每一趟都能确定一个元素的最终位置，且该元素是当前无序区中的最大元素"},{"k":"C","t":"冒泡排序必须进行 $n$ 趟才能得到有序序列"},{"k":"D","t":"冒泡排序在最坏情况下的时间复杂度为 $O(n\\log n)$"}],"a":"B","exp":"冒泡排序通过相邻元素比较交换，每一趟将当前无序区中的最大元素冒泡到末尾并确定其最终位置；若某趟无交换则可提前结束，最坏时间复杂度为 O(n^2)。"},{"n":11,"t":"单选题","s":"在设计分支限界法的标准算法框架时，算法终止的条件是一个容易混淆的细节。对于一个求最大化问题的优先队列式分支限界法，下列哪个条件标志着算法可以安全终止并输出最优解？","o":[{"k":"A","t":"当首次找到一个可行解（到达首个叶子结点）时立即终止"},{"k":"B","t":"当活结点表（优先队列）为空，或者优先队列中队首结点的上界小于等于当前记录的最优值 $V_{best}$ 时终止"},{"k":"C","t":"当状态空间树的所有层级都被至少一个结点访问过时终止"},{"k":"D","t":"当优先队列中的结点数量超过预设的内存阈值时强制终止"}],"a":"B","exp":"在优先队列式分支限界法（最大化问题）中，优先队列始终按上界降序排列，队首结点是当前最有希望的结点。如果队首结点的上界已经小于或等于当前已知的最优解值 V_{best}，那么队列中剩余的所有结点的上界也必然 \\\\leq V_{best}，这意味着不可能再通过扩展任何活结点找到更优的解，算法可以安全终止。此外，当活结点表为空时，说明所有可能的分支均已搜索或剪枝完毕，自然也应终止。选项 A 过早终止，找到的未必是最优解；选项 C 不符合分支限界法的剪枝逻辑；选项 D 是工程上的异常处理，非算法理论终止条件。"},{"n":12,"t":"单选题","s":"给定一棵二叉树，其节点定义为 `struct TreeNode { int val; TreeNode* left; TreeNode* right; }`。现需编写递归函数判断该二叉树是否为“满二叉树”（每个节点要么有 $0$ 个子节点，要么有 $2$ 个子节点）。下列关于基于该递归数据结构设计算法的策略中，最合理的是？","o":[{"k":"A","t":"仅需检查当前节点的左、右子指针是否同时为空或同时非空，若是则直接返回 `true`，无需继续向下递归"},{"k":"B","t":"若当前节点为空则返回 `true`；否则检查左右子节点是否同空或同非空，若是则分别递归判断左子树和右子树，并将两者的返回值进行逻辑与运算"},{"k":"C","t":"递归计算左子树和右子树的节点总数，若两者相等则说明是满二叉树，直接返回 `true`"},{"k":"D","t":"先递归遍历整棵树将所有节点存入数组，再迭代检查数组中每个节点是否满足满二叉树的度数条件"}],"a":"B","exp":"基于递归数据结构（如二叉树）设计算法时，核心思想是利用结构的自相似性：一棵树是满二叉树，当且仅当它的根节点满足满二叉树的局部性质（左右子节点同空或同非空），并且其左、右子树本身也都是满二叉树。选项 B 准确地体现了这一分治与递归结合的思想：空树作为边界条件返回 `true`，非空节点先验证局部结构合法性，再通过逻辑与（AND）组合左右子树的递归结果。选项 A 的错误在于它只检查了当前层，忽略了对子树内部结构的递归验证（这是初学者常见的“浅层检查”误区）；选项 C 错误，左右子树节点数相等并不能保证是满二叉树（例如一侧是单链，另一侧是完全二叉树）；选项 D 违背了利用递归数据结构天然优势的原则，退化为了低效的非递归方法。"},{"n":13,"t":"单选题","s":"设 $dp[i]$ 表示以第 $i$ 个元素结尾的最长递增子序列长度，则其状态转移方程为（ ）。","o":[{"k":"A","t":"$dp[i]=1+\\max\\{dp[j]\\mid j<i,\\ a[j]<a[i]\\}$"},{"k":"B","t":"$dp[i]=1+\\max\\{dp[j]\\mid j<i,\\ a[j]>a[i]\\}$"},{"k":"C","t":"$dp[i]=\\max\\{dp[j]\\mid j<i\\}$"},{"k":"D","t":"$dp[i]=dp[i-1]+1$"}],"a":"A","exp":"以 a[i] 结尾的递增子序列可由前面某个满足 a[j]<a[i] 的递增子序列接上 a[i] 得到，因此取这些 dp[j] 的最大值加 1。"},{"n":14,"t":"单选题","s":"下列关于算法定义的描述中，最准确的是：","o":[{"k":"A","t":"算法是程序代码的集合，只要能被计算机运行就是算法"},{"k":"B","t":"算法是解决某一特定问题的一系列清晰、有限的指令序列"},{"k":"C","t":"算法是数据结构之间的映射关系"},{"k":"D","t":"算法是计算机硬件执行操作的顺序说明，与问题求解无关"}],"a":"B","exp":"算法强调对特定问题的求解，具有有限性、确定性、可行性等特征；程序代码只是算法的一种实现形式，数据结构是算法处理的对象，硬件操作说明不等同于算法。"},{"n":15,"t":"单选题","s":"某学生试图设计一个递归算法来计算数组 $A[0..n-1]$ 中所有元素的乘积。他建立了如下递归模型：设 $f(i)$ 表示子数组 $A[i..n-1]$ 的元素乘积，则递推关系为 $f(i) = A[i] \\times f(i+1)$，并设定边界条件为“当 $i = n-1$ 时，返回 $A[n-1]$”。关于该递归模型，下列说法正确的是？","o":[{"k":"A","t":"该模型完全正确，能够准确计算整个数组的乘积"},{"k":"B","t":"该模型的递推关系正确，但边界条件设置不当，可能导致包含空子数组时的未定义行为"},{"k":"C","t":"该模型的边界条件正确，但递推关系应该写为 $f(i) = A[i] + f(i+1)$"},{"k":"D","t":"该模型无法计算整个数组的乘积，因为初始调用必须是 $f(0)$，而模型只定义了 $i \\geq 1$ 的情况"}],"a":"B","exp":"该学生的递推关系 f(i) = A[i] \\\\times f(i+1) 逻辑上是正确的，表示当前元素乘以剩余子数组的乘积。然而，其设定的边界条件“当 i = n-1 时返回 A[n-1]”存在隐患。如果数组为空（即 n=0），初始调用 f(0) 会使得 i < n-1 不成立且直接越界访问；更规范的做法是将边界条件设为“当 i = n 时返回乘法单位元 1”，这样不仅能自然覆盖 n=0 的空数组情况，还能让递推关系在 i=n-1 时通过 A[n-1] \\\\times f(n) = A[n-1] \\\\times 1 正确计算。选项 A 忽略了边界条件的健壮性问题；选项 C 混淆了乘积与求和；选项 D 错误，模型中的 i 是从 0 开始的有效索引。"},{"n":16,"t":"单选题","s":"在用回溯法分别求解子集树问题和排列树问题时，假设问题规模为 $n$。在搜索树的第 $k$ 层（根节点为第 $0$层，$1 \\le k \\le n$），当前节点的分支数（即子节点个数）分别是多少？","o":[{"k":"A","t":"子集树为 $n-k+1$，排列树为 $2$"},{"k":"B","t":"子集树为 $2$，排列树为 $n-k+1$"},{"k":"C","t":"子集树为 $2$，排列树为 $n-k$"},{"k":"D","t":"子集树为 $n$，排列树为 $n$"}],"a":"B","exp":"在子集树中，每一层对应一个元素的“选”或“不选”决策，因此无论在哪一层，每个节点的分支数恒为 2。在排列树中，第 k 层意味着已经确定了前 k-1 个位置的元素，还剩 n-(k-1) = n-k+1 个元素可供当前位置选择，因此分支数为 n-k+1。C 选项错误地将排列树的分支数写为 n-k，遗漏了当前层本身还可以选择的元素；A 选项将两者的分支数完全颠倒；D选项忽略了排列树中可选元素随深度递减的特征。"},{"n":17,"t":"单选题","s":"队列式分支限界法中，活结点表采用的数据结构是（ ）。","o":[{"k":"A","t":"栈"},{"k":"B","t":"队列"},{"k":"C","t":"优先队列"},{"k":"D","t":"散列表"}],"a":"B","exp":"队列式分支限界法使用队列作为活结点表，按照先进先出的原则选择扩展结点。"},{"n":18,"t":"单选题","s":"与回溯法相比，分支限界法在解向量的获取方面通常（ ）。","o":[{"k":"A","t":"更容易，因为搜索路径始终保留在递归栈中"},{"k":"B","t":"更复杂，因为结点扩展顺序不固定，需要额外记录路径信息"},{"k":"C","t":"完全相同，不需要任何额外处理"},{"k":"D","t":"通常采用递归函数来实现，系统栈会自动保存搜索路径，因此获取解向量更加简单方便"}],"a":"B","exp":"回溯法沿深度优先路径搜索，路径天然保存在递归栈中；分支限界法扩展顺序不固定，需要显式记录父结点或路径信息来构造解向量。"},{"n":19,"t":"单选题","s":"回溯法在问题的解空间树中搜索解时，采用的搜索方式是（ ）。","o":[{"k":"A","t":"广度优先搜索"},{"k":"B","t":"深度优先搜索"},{"k":"C","t":"最小耗费优先搜索"},{"k":"D","t":"随机搜索"}],"a":"B","exp":"回溯法从根结点出发，按深度优先策略搜索解空间树，并在搜索过程中利用剪枝函数避免无效搜索。"},{"n":20,"t":"单选题","s":"用回溯法搜索一棵含 $n$ 个元素的子集树，在最坏情况下需要搜索的结点数大约为（ ）。","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n^2)$"},{"k":"C","t":"$O(2^n)$"},{"k":"D","t":"$O(n!)$"}],"a":"C","exp":"子集树共有 2^{n+1}-1 个结点，因此最坏情况下时间复杂度为 O(2^n)。"},{"n":21,"t":"单选题","s":"分治法将规模为 $n$ 的问题分解为 $a$ 个子问题，每个子问题规模为 $n/b$，分解与合并的代价为 $f(n)$，则其时间复杂度递推式为：","o":[{"k":"A","t":"$T(n)=aT(n/b)+f(n)$"},{"k":"B","t":"$T(n)=T(n-1)+f(n)$"},{"k":"C","t":"$T(n)=aT(n-b)+f(n)$"},{"k":"D","t":"$T(n)=T(n/b)+a f(n)$"}],"a":"A","exp":"分治法的标准递推关系为 T(n)=aT(n/b)+f(n)，其中 a 为子问题个数，n/b 为子问题规模，f(n) 为分解与合并的代价。"},{"n":22,"t":"单选题","s":"在递归算法正确性证明中，数学归纳法通常用于证明（ ）。","o":[{"k":"A","t":"算法在所有输入规模下都能得到正确结果"},{"k":"B","t":"算法运行时间一定最短"},{"k":"C","t":"算法不需要任何存储空间"},{"k":"D","t":"算法一定可以并行执行"}],"a":"A","exp":"数学归纳法可用于证明递归算法对基础规模成立，并证明若较小规模成立则当前规模也成立，从而说明算法对相应输入规模均正确。"},{"n":23,"t":"单选题","s":"递推式 $T(n)=9T(n/3)+n$，利用主方法可得其时间复杂度为（ ）。","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n\\log n)$"},{"k":"C","t":"$O(n^2)$"},{"k":"D","t":"$O(n^3)$"}],"a":"C","exp":"a=9，b=3，n^{\\\\log_b a}=n^{\\\\log_3 9}=n^2，f(n)=n=O(n^{2-\\\\varepsilon})，属于主方法第一种情形，故 T(n)=O(n^2)。"},{"n":24,"t":"单选题","s":"采用增量蛮力法求幂集时，每加入一个新元素，新的子集集合通常由（ ）组成。","o":[{"k":"A","t":"原有子集"},{"k":"B","t":"原有子集与每个原有子集加入新元素后形成的子集"},{"k":"C","t":"仅新元素本身"},{"k":"D","t":"空集与全集"}],"a":"B","exp":"增量法在已有幂集基础上，对每个已有子集加入新元素生成新子集，再与原集合合并。"},{"n":25,"t":"单选题","s":"对于序列 $[10,9,2,5,3,7,101,18]$，其最长递增子序列的长度为（ ）。","o":[{"k":"A","t":"3"},{"k":"B","t":"4"},{"k":"C","t":"5"},{"k":"D","t":"6"}],"a":"B","exp":"例如子序列 [2,3,7,101] 或 [2,5,7,101] 的长度为 4，且不存在长度为 5 的递增子序列。"},{"n":26,"t":"单选题","s":"递归调用返回时，程序通常按照（ ）的顺序继续执行。","o":[{"k":"A","t":"先进先出"},{"k":"B","t":"后进先出"},{"k":"C","t":"随机顺序"},{"k":"D","t":"按函数名排序"}],"a":"B","exp":"递归调用和返回由栈管理，最后被调用的函数最先返回，即后进先出。"},{"n":27,"t":"单选题","s":"给定数组 $A = [5, 3, 8, 1, 4]$，以第一个元素 $5$ 作为基准（pivot）进行快速排序的一次划分操作。假设采用经典的双指针交替扫描交换法（即先从右向左找小于 pivot 的元素，再从左向右找大于 pivot 的元素并交换），划分完成后基准元素 $5$ 所在的下标位置是（ ）。","o":[{"k":"A","t":"$1$"},{"k":"B","t":"$2$"},{"k":"C","t":"$3$"},{"k":"D","t":"$4$"}],"a":"C","exp":"初始数组为 [5,3, 8, 1, 4]，基准 pivot = 5。左指针 i=0，右指针 j=4。首先 j 从右向左扫描，找到 4 < 5，将 4 填入 i 的位置，数组变为 [4, 3, 8, 1, 4]（逻辑上）；然后 i 从左向右扫描，跳过 4, 3，遇到 8 >5，将 8 填入 j的位置；接着 j 继续向左扫描，遇到 1 < 5，将 1 填入 i的位置；最后 i 和 j 相遇于下标 3（若按0起始索引则最终落在索引 3 处，但需注意具体实现细节：i 指向 8 即下标 2，j 指向 1 即下标 3，j移动到 3时发现 1<5，填给 i即下标 2，此时数组前部为 4,3,1，i 前进到 3，j 也停在 3，相遇。将 pivot 5 放入相遇点下标 3。划分后数组为 [4, 3, 1, 5, 8]，5 位于下标 3。干扰项 A、B、D 对应了对指针移动顺序或终止条件的常见误解。"},{"n":28,"t":"单选题","s":"用分治法求两个等长有序序列的中位数时，每次比较两个序列的中位数后，下一步操作是：","o":[{"k":"A","t":"舍弃两个中位数中较大者所在序列的左半部分"},{"k":"B","t":"舍弃较小中位数所在序列的左半部分和较大中位数所在序列的右半部分"},{"k":"C","t":"同时舍弃两个序列的左半部分"},{"k":"D","t":"同时舍弃两个序列的右半部分"}],"a":"B","exp":"设两序列中位数分别为 a、b，若 a<b，则整体中位数不可能在第一个序列的左半部分和第二个序列的右半部分，故舍弃这两部分，使问题规模减半。"},{"n":29,"t":"单选题","s":"将正整数 $n$ 拆分为若干个正整数之和，求拆分方案数（不计顺序），该问题可转化为（ ）。","o":[{"k":"A","t":"完全背包问题"},{"k":"B","t":"0/1背包问题"},{"k":"C","t":"最长公共子序列问题"},{"k":"D","t":"最长递增子序列问题"}],"a":"A","exp":"把 1,2,\\\\dots,n 视作可无限使用的物品，凑成容量 n，每种物品可选多次，因此对应完全背包计数问题。"},{"n":30,"t":"单选题","s":"在 0/1 背包问题的递归求解中，设 $f(i,c)$ 表示考虑前 $i$ 个物品且容量为 $c$ 时的最大价值，若第 $i$ 个物品重量为 $w_i$、价值为 $v_i$，且 $w_i>c$，则状态转移应为（ ）。","o":[{"k":"A","t":"$f(i,c)=f(i-1,c)+v_i$"},{"k":"B","t":"$f(i,c)=f(i-1,c)$"},{"k":"C","t":"$f(i,c)=f(i,c-w_i)+v_i$"},{"k":"D","t":"$f(i,c)=f(i-1,c-w_i)+v_i$"}],"a":"B","exp":"当第 i 个物品重量 w_i 大于当前容量 c 时，该物品无法装入，因此只能不考虑它，最大价值等于 f(i-1,c)。"},{"n":31,"t":"单选题","s":"二路归并排序中，将两个长度分别为 $m$ 和 $n$ 的有序序列合并为一个有序序列，合并过程需要的关键字比较次数最多为：","o":[{"k":"A","t":"$m+n$"},{"k":"B","t":"$m+n-1$"},{"k":"C","t":"$\\max(m,n)$"},{"k":"D","t":"$\\min(m,n)$"}],"a":"B","exp":"合并两个有序序列时，每比较一次至少输出一个元素，最多比较 m+n-1 次，最后一个元素无需再比较即可确定位置。"},{"n":32,"t":"单选题","s":"在单链表中递归求所有结点值之和时，若头指针为 p，则递归体通常表示为（ ）。","o":[{"k":"A","t":"sum(p)=p->data+sum(p->next)"},{"k":"B","t":"sum(p)=sum(p->next)"},{"k":"C","t":"sum(p)=p->data"},{"k":"D","t":"sum(p)=sum(p->data)"}],"a":"A","exp":"单链表是递归数据结构，当前结点值加上后继链表结点值之和即为整个链表之和。"},{"n":33,"t":"单选题","s":"在分支限界法中，获取解向量的常用方法是（ ）。","o":[{"k":"A","t":"从根结点到当前结点的路径记录"},{"k":"B","t":"从叶子结点到根结点的反向路径记录"},{"k":"C","t":"随机生成解向量"},{"k":"D","t":"通过输入数据直接得到"}],"a":"A","exp":"分支限界法通常在每个结点中记录从根到该结点的路径，当找到最优解时，沿路径回溯即可得到解向量。"},{"n":34,"t":"单选题","s":"分支限界法标准算法框架中，活结点表存放的是？","o":[{"k":"A","t":"已生成但尚未扩展的结点"},{"k":"B","t":"所有已经扩展过的结点"},{"k":"C","t":"只存放叶结点"},{"k":"D","t":"只存放根结点"}],"a":"A","exp":"活结点表用于保存已经生成但尚未扩展的结点，算法每次从表中取出一个结点进行扩展。"},{"n":35,"t":"单选题","s":"使用分支限界法求解 0/1 背包问题时，状态空间树通常构造为一棵二叉树，其中左分支表示装入当前物品，右分支表示不装入。关于该状态空间树的搜索特性，下列说法正确的是？","o":[{"k":"A","t":"只有到达叶子结点时才能判断当前路径是否构成一个合法解，中间结点无法提供有效信息"},{"k":"B","t":"任何一个内部结点都代表了一个部分解，通过限界函数可以在未到达叶子结点前判断该分支是否值得继续探索"},{"k":"C","t":"状态空间树的规模固定为 $2^n$ 个结点，分支限界法无法减少实际访问的结点数"},{"k":"D","t":"左分支的收益一定大于右分支的收益，因此只需搜索左分支即可找到最优解"}],"a":"B","exp":"在 0/1 背包问题的状态空间树中，第 i 层的结点代表了对前 i 个物品的决策（部分解）。分支限界法的优势正是在于：不需要等到叶子结点，在内部结点处就可以计算该部分解的限界值（上界）。如果该上界已经不超过当前找到的最优解价值 V_{best}，或者该部分解的重量已超过背包容量，就可以提前剪枝，停止对该子树的搜索。选项 A 否定了剪枝的意义；选项 C 错误，虽然理论规模为 2^n，但剪枝能大幅减少实际访问数；选项 D 错误，左分支不一定优于右分支，取决于物品价值和剩余容量。"},{"n":36,"t":"单选题","s":"下列STL容器中，最适合用于实现“按关键字快速查找且不允许重复关键字”的是（ ）。","o":[{"k":"A","t":"std::vector"},{"k":"B","t":"std::list"},{"k":"C","t":"std::set"},{"k":"D","t":"std::deque"}],"a":"C","exp":"std::set 底层通常为红黑树，支持 O(\\\\log n) 的查找、插入和删除，且关键字唯一。"},{"n":37,"t":"单选题","s":"在使用回溯法求解 $n$ 皇后问题时，将棋盘的行号作为搜索树的深度（第 $i$ 层决定第 $i$ 行皇后的列位置），这本质上是在一棵排列树上进行搜索并结合约束剪支。假设当前正在尝试将第 $k$ 行的皇后放置在第 $c$ 列，下列哪个条件组合能完整且正确地判断该放置是否与前面 $k-1$ 行已放置的皇后发生冲突？设第 $i$ 行皇后的列位置为 $x_i$。","o":[{"k":"A","t":"存在 $i < k$，使得 $x_i = c$"},{"k":"B","t":"存在 $i < k$，使得 $|x_i - c| = |i - k|$"},{"k":"C","t":"存在 $i < k$，使得 $x_i = c$ 或 $|x_i - c| = |i - k|$"},{"k":"D","t":"存在 $i < k$，使得 $x_i = c$ 或 $x_i + i = c + k$"}],"a":"C","exp":"n 皇后问题要求任意两个皇后不能在同一行、同一列或同一对角线上。由于搜索树按行展开，每行只放一个皇后，天然保证了不同行，因此只需检查同列和同对角线。同列冲突条件为 x_i = c。同对角线（包括主对角线和副对角线）冲突的数学表达为行差的绝对值等于列差的绝对值，即 |x_i - c| = |i - k|。两者取或即为完整的冲突判断条件，C 正确。A 选项仅判断了列冲突，遗漏了对角线冲突。B 选项仅判断了对角线冲突，遗漏了列冲突。D 选项中 x_i + i = c + k 仅能判断副对角线冲突，遗漏了主对角线冲突（应为 x_i - i = c - k），因此不完整。"},{"n":38,"t":"单选题","s":"在评估一个计算过程是否构成严格意义上的“算法”时，以下哪种情况直接违背了算法的核心定义特征？","o":[{"k":"A","t":"该过程在执行时需要消耗大量的内存空间"},{"k":"B","t":"该过程对于某些特定的合法输入永远无法停止并给出结果"},{"k":"C","t":"该过程的描述使用了自然语言而非编程语言"},{"k":"D","t":"该过程没有输入参数，但产生了一个输出结果"}],"a":"B","exp":"算法的五个基本特性包括：有穷性、确定性、可行性、输入和输出。选项B描述的过程对于特定合法输入无法停止，违背了算法的“有穷性”（即必须在有限步骤内结束）。选项A涉及的是效率问题，不影响其作为算法的本质；选项C涉及的是算法的描述方式，自然语言同样可以描述算法；选项D是合法的，算法允许有零个或多个输入，但必须有一个或多个输出。"},{"n":39,"t":"单选题","s":"用第一数学归纳法证明与递归算法相关的命题时，通常需要完成的两个步骤是（ ）。","o":[{"k":"A","t":"证明基础情况和归纳步骤"},{"k":"B","t":"证明递归出口和递归体"},{"k":"C","t":"证明原问题和子问题"},{"k":"D","t":"证明终止性和正确性"}],"a":"A","exp":"第一数学归纳法包括基础情况成立和由 n 成立推出 n+1 成立的归纳步骤。"},{"n":40,"t":"单选题","s":"关于简单选择排序与冒泡排序的比较，下列说法正确的是（ ）。","o":[{"k":"A","t":"两者都是稳定排序"},{"k":"B","t":"简单选择排序是不稳定排序，冒泡排序是稳定排序"},{"k":"C","t":"简单选择排序是稳定排序，冒泡排序是不稳定排序"},{"k":"D","t":"两者都是不稳定排序"}],"a":"B","exp":"简单选择排序在交换过程中可能改变相同关键字元素的相对次序，因此不稳定；冒泡排序只在相邻元素逆序时交换，相同关键字元素不会互换，因此稳定。"},{"n":41,"t":"单选题","s":"采用基于归纳思想的递归算法设计时，若原问题为 $P(n)$，通常首先需要做的是？","o":[{"k":"A","t":"直接写出完整迭代程序"},{"k":"B","t":"确定基本情况 $P(1)$ 或 $P(0)$，并假设 $P(n-1)$ 已可解，再构造 $P(n)$ 的求解"},{"k":"C","t":"先证明算法时间复杂度为 $O(n^2)$"},{"k":"D","t":"将所有递归调用改为循环"}],"a":"B","exp":"归纳思想设计递归算法时，先确定基本情况作为递归出口，再假设规模更小的问题已解决，从而构造原问题的递归体。"},{"n":42,"t":"单选题","s":"在使用分支限界法求解最大化问题时，算法需要维护三个关键要素：当前最优值（界）、活结点表和扩展规则。假设当前已找到一个收益为 $V_{best}$ 的可行解，某活结点的限界函数给出的上界为 $U$。关于这三个关键问题的协同工作机制，下列描述正确的是？","o":[{"k":"A","t":"若 $U > V_{best}$，则应将该活结点从活结点表中删除以实现剪枝"},{"k":"B","t":"若 $U \\leq V_{best}$，说明该活结点的任何子结点都不可能产生更优解，应将其剪枝并从活结点表中移除"},{"k":"C","t":"无论 $U$ 与 $V_{best}$ 的大小关系如何，都必须先将该活结点扩展生成所有子结点后，再决定是否更新 $V_{best}$"},{"k":"D","t":"限界函数的上界 $U$ 仅在优先队列式分支限界法中用于剪枝，在队列式分支限界法中不起作用"}],"a":"B","exp":"分支限界法的三个关键问题包括：如何生成子结点、如何管理活结点表、如何利用限界函数剪枝。对于最大化问题，V_{best} 是当前已知最优解的值，U 是某活结点所能达到的收益上界。如果 U \\\\leq V_{best}，意味着经过该活结点的所有分支都不可能得到比当前最优解更好的结果，因此应当将其剪枝（不扩展其子结点并从活结点表中移除）。选项 A 逻辑相反；选项 C 违背了先判断后扩展的剪枝原则；选项 D 错误，限界函数在队列式中同样可用于剪枝。"},{"n":43,"t":"单选题","s":"回溯法的标准递归框架中，当搜索到达叶子结点时，通常执行的操作是","o":[{"k":"A","t":"更新最优解或输出可行解"},{"k":"B","t":"继续深入下一层"},{"k":"C","t":"直接返回根结点"},{"k":"D","t":"重新初始化解向量"}],"a":"A","exp":"到达叶子结点表示得到一个完整解，此时根据问题要求更新最优解或输出可行解。"},{"n":44,"t":"单选题","s":"设 $0/1$ 背包问题的容量为 $W$，物品数量为 $n$，第 $i$ 个物品的重量为 $w_i$，价值为 $v_i$。用 $V(i, w)$ 表示从前 $i$ 个物品中选择放入容量为 $w$ 的背包所能获得的最大价值。当 $w \\ge w_i$ 时，正确的状态转移方程是（ ）。","o":[{"k":"A","t":"$V(i, w) = V(i-1, w) + v_i$"},{"k":"B","t":"$V(i, w) = \\max(V(i-1, w),\\; V(i-1, w - w_i))$"},{"k":"C","t":"$V(i, w) = \\max(V(i-1, w),\\; V(i-1, w - w_i) + v_i)$"},{"k":"D","t":"$V(i, w) = V(i-1, w - w_i) + v_i$"}],"a":"C","exp":"对于第 i 个物品，决策有两种：不放入背包，此时最大价值为 V(i-1, w)；放入背包（前提是剩余容量足够，即 w \\\\ge w_i），此时最大价值为 V(i-1, w - w_i) + v_i。为了求最大总价值，应取两者的较大值。选项 A 强制放入第 i 个物品且未扣除其占用的容量对应的历史最优解；选项 B 在放入物品时遗漏了加上该物品本身的价值 v_i；选项 D 强制放入物品且完全忽略了不放的情况。"},{"n":45,"t":"单选题","s":"设某算法的时间复杂度为 $T(n)=3n^2+10n+5$，则其渐近时间复杂度是（ ）。","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n^2)$"},{"k":"C","t":"$O(n^3)$"},{"k":"D","t":"$O(\\log n)$"}],"a":"B","exp":"渐近时间复杂度关注最高阶项，3n^2+10n+5 的最高阶项为 n^2，因此为 O(n^2)。"},{"n":46,"t":"单选题","s":"分支限界法常被称为在解空间树上进行广度优先搜索并配合剪枝，这里的剪枝主要目的是？","o":[{"k":"A","t":"减少搜索空间，提高算法效率"},{"k":"B","t":"改变问题的输入规模"},{"k":"C","t":"保证算法一定使用递归"},{"k":"D","t":"将最优化问题转化为判定问题"}],"a":"A","exp":"剪枝通过约束条件和限界函数排除不可行或不可能最优的分支，从而减少搜索空间，提高效率。"},{"n":47,"t":"单选题","s":"递归模型中的递归体主要解决的问题是（ ）。","o":[{"k":"A","t":"如何终止递归"},{"k":"B","t":"如何把原问题分解为子问题并利用子问题的解"},{"k":"C","t":"如何定义数组"},{"k":"D","t":"如何提高编译速度"}],"a":"B","exp":"递归体描述原问题与子问题的关系，用于分解问题并组合子问题解。"},{"n":48,"t":"单选题","s":"分支限界法求解问题时，通常需要明确的三个关键问题不包括？","o":[{"k":"A","t":"如何组织活结点表"},{"k":"B","t":"如何设计限界函数"},{"k":"C","t":"如何获取解向量"},{"k":"D","t":"如何将问题转化为图着色问题"}],"a":"D","exp":"分支限界法的三个关键问题通常包括活结点表的组织、限界函数的设计以及解向量的获取，并不要求将问题转化为图着色问题。"},{"n":49,"t":"单选题","s":"给定序列 $\\{-2, 1, -3, 4, -1, 2, 1, -5, 4\\}$，其最大连续子序列和为？","o":[{"k":"A","t":"4"},{"k":"B","t":"5"},{"k":"C","t":"6"},{"k":"D","t":"7"}],"a":"C","exp":"最大连续子序列为 \\\\{4, -1, 2, 1\\\\}，其和为 4 + (-1) + 2 + 1 = 6。用动态规划定义 dp[i] 为以第 i 个元素结尾的最大子序列和，可得最大值为 6。"},{"n":50,"t":"单选题","s":"用回溯法求解 0/1 背包问题时，若选择当前物品后重量超过背包容量，则不再沿“选择”分支深入。该剪枝属于（ ）。","o":[{"k":"A","t":"可行性剪枝"},{"k":"B","t":"最优性剪枝"},{"k":"C","t":"对称剪枝"},{"k":"D","t":"限界剪枝"}],"a":"A","exp":"选择当前物品后重量超过容量，说明该分支不可能产生可行解，因此属于可行性剪枝。"},{"n":51,"t":"单选题","s":"设有如下递归函数： $f(n) = \\begin{cases} 0, & n =0 \\\\ f\\left(\\lfloor n/2 \\rfloor\\right) + (n \\bmod 2), & n > 0 \\end{cases}$ 其中 $\\lfloor x \\rfloor$ 表示向下取整。则 $f(13)$ 的返回值是（ ）。","o":[{"k":"A","t":"$2$"},{"k":"B","t":"$3$"},{"k":"C","t":"$4$"},{"k":"D","t":"$13$"}],"a":"B","exp":"该递归函数的实际功能是计算正整数 n 的二进制表示中 1 的个数。对于 n=13，其二进制为 1101_2，包含 3 个 1。具体执行过程为：f(13) = f(6) + 1 = (f(3) + 0) + 1 = ((f(1) + 1) + 0) + 1 = (((f(0) + 1) + 1) + 0) + 1 = 0 + 1 + 1 + 0 + 1 = 3。选项 A 误算了模运算的结果；选项 C 将二进制位数与 1 的个数混淆；选项 D 是未理解递归逻辑直接返回输入值的典型错误。"},{"n":52,"t":"单选题","s":"动态规划与分治法的主要区别在于？","o":[{"k":"A","t":"动态规划的子问题相互独立，分治法的子问题相互重叠"},{"k":"B","t":"分治法的子问题相互独立，动态规划的子问题相互重叠"},{"k":"C","t":"动态规划只能求解最优化问题，分治法不能"},{"k":"D","t":"分治法需要保存子问题的解，动态规划不需要"}],"a":"B","exp":"分治法将问题分解为相互独立的子问题，递归求解后合并；动态规划处理的子问题相互重叠，需要保存子问题解以避免重复计算。两者都可求解最优化问题，且分治法通常不需要保存子问题解。"},{"n":53,"t":"单选题","s":"下列哪一项最准确地描述了动态规划方法的核心思想？","o":[{"k":"A","t":"将问题分解为相互独立的子问题，分别求解后合并"},{"k":"B","t":"通过保存子问题的解避免重复计算，从而高效求解具有重叠子问题性质的问题"},{"k":"C","t":"每一步都选择当前看起来最优的方案，以期望获得全局最优解"},{"k":"D","t":"通过随机搜索解空间来寻找最优解"}],"a":"B","exp":"动态规划的核心是识别重叠子问题并保存子问题解以避免重复计算，同时要求问题具有最优子结构。A描述的是分治法，C描述的是贪心法，D与动态规划无关。"},{"n":54,"t":"单选题","s":"用分支限界法求解0/1背包问题时，常用的上界函数通常基于（ ）。","o":[{"k":"A","t":"将剩余物品按重量从小到大装入"},{"k":"B","t":"将剩余物品按单位价值从大到小装入，允许物品分割"},{"k":"C","t":"将剩余物品按价值从大到小装入，不允许物品分割"},{"k":"D","t":"随机选择剩余物品装入"}],"a":"B","exp":"0/1背包问题的上界常通过贪心策略求得：按单位价值从大到小装入剩余物品，并允许最后一个物品部分装入，从而得到松弛上界。"},{"n":55,"t":"单选题","s":"0/1背包问题中，设 $dp[i][j]$ 表示前 $i$ 件物品放入容量为 $j$ 的背包可获得的最大价值，$w[i]$、$v[i]$ 分别为第 $i$ 件物品的重量和价值，则当 $j\\ge w[i]$ 时，转移方程为（ ）。","o":[{"k":"A","t":"$dp[i][j]=\\max(dp[i-1][j],dp[i-1][j-w[i]]+v[i])$"},{"k":"B","t":"$dp[i][j]=\\max(dp[i-1][j],dp[i][j-w[i]]+v[i])$"},{"k":"C","t":"$dp[i][j]=dp[i-1][j-w[i]]+v[i]$"},{"k":"D","t":"$dp[i][j]=\\min(dp[i-1][j],dp[i-1][j-w[i]]+v[i])$"}],"a":"A","exp":"0/1背包每件物品最多选一次，若容量够，则比较不选第 i 件物品的 dp[i-1][j] 与选第 i 件物品的 dp[i-1][j-w[i]]+v[i]，取较大值。"},{"n":56,"t":"单选题","s":"设计递归算法时，最关键的一步通常是（ ）。","o":[{"k":"A","t":"选择循环变量"},{"k":"B","t":"建立递归模型，即确定递归出口和递归体"},{"k":"C","t":"把递归改为非递归"},{"k":"D","t":"增加全局变量"}],"a":"B","exp":"递归算法设计的核心是建立递归模型，包括递归出口和原问题与子问题的关系式。"},{"n":57,"t":"单选题","s":"某算法的输入规模为 $n$，其在运行过程中动态创建了一个大小为 $n \\times n$ 的二维矩阵用于状态转移，同时在递归树的每一层仅使用了常数个局部变量，递归最大深度为 $\\log n$。请问该算法的空间复杂度是多少？","o":[{"k":"A","t":"$O(n^2 + \\log n)$"},{"k":"B","t":"$O(n^2)$"},{"k":"C","t":"$O(\\log n)$"},{"k":"D","t":"$O(n^2 \\log n)$"}],"a":"B","exp":"空间复杂度由算法运行期间所需的最大额外存储空间决定。该算法包含两部分空间消耗：一是显式创建的 n \\\\times n 二维矩阵，占用 O(n^2) 空间；二是递归调用栈的深度为 \\\\log n，每层使用常数个变量，栈空间占用 O(\\\\log n)。总的空间复杂度为两者之和 O(n^2 + \\\\log n)。在大 O 记号中，低阶项可以被高阶项吸收，因此最终空间复杂度为 O(n^2)。选项A虽数学上等价但未化简为标准大 O 形式；选项C忽略了矩阵空间；选项D错误地将不同维度的空间相乘。","alt":["A"]},{"n":58,"t":"单选题","s":"在排列树的回溯搜索中，一种常见实现方式是在每一层将当前元素与后续元素交换。递归返回后必须执行的操作是（ ）。","o":[{"k":"A","t":"再次交换以继续下一分支"},{"k":"B","t":"将元素交换回原位置，恢复排列"},{"k":"C","t":"删除当前元素"},{"k":"D","t":"重新排序整个数组"}],"a":"B","exp":"交换法生成排列时，递归返回后需要交换回原位置以恢复现场，保证后续分支基于正确状态搜索。"},{"n":59,"t":"单选题","s":"递推式 $T(n)=2T(n/2)+n$，利用主方法可得其时间复杂度为（ ）。","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n\\log n)$"},{"k":"C","t":"$O(n^2)$"},{"k":"D","t":"$O(\\log n)$"}],"a":"B","exp":"该递推式满足主方法第二种情形：a=2，b=2，f(n)=n，而 n^{\\\\log_b a}=n^{\\\\log_2 2}=n，故 T(n)=O(n\\\\log n)。"},{"n":60,"t":"单选题","s":"求最长公共子序列时，设 $dp[i][j]$ 表示 $X$ 前 $i$ 个字符与 $Y$ 前 $j$ 个字符的 LCS 长度。当 $X[i]\\ne Y[j]$ 时，转移方程应为（ ）。","o":[{"k":"A","t":"$dp[i][j]=dp[i-1][j-1]$"},{"k":"B","t":"$dp[i][j]=\\max(dp[i-1][j],dp[i][j-1])$"},{"k":"C","t":"$dp[i][j]=dp[i-1][j]+dp[i][j-1]$"},{"k":"D","t":"$dp[i][j]=\\min(dp[i-1][j],dp[i][j-1])$"}],"a":"B","exp":"当当前字符不相等时，LCS 不可能同时以这两个字符结尾，因此取去掉 X 末尾字符或去掉 Y 末尾字符后的较大 LCS 长度。"},{"n":61,"t":"单选题","s":"在使用回溯法求解 $n$ 皇后问题时，假设当前正在尝试在第 $k$ 行放置皇后，且前 $k-1$ 行的皇后已合法放置于列号数组 $x[1..n]$ 中（即第 $i$ 行皇后位于第 $x[i]$ 列）。判断第 $k$ 行皇后能否放置在第 $j$ 列的条件是：对于所有 $1 \\le i < k$，必须满足（ ）。","o":[{"k":"A","t":"$x[i] \\neq j$"},{"k":"B","t":"$|x[i] - j| \\neq |i - k|$"},{"k":"C","t":"$x[i] \\neq j$且 $|x[i] - j| \\neq |i - k|$"},{"k":"D","t":"$x[i] \\neq j$ 或 $|x[i] - j| \\neq |i - k|$"}],"a":"C","exp":"在 n 皇后问题中，任意两个皇后不能处于同一列、同一主对角线或同一副对角线。条件 x[i] \\\\neq j保证了不在同一列；条件 |x[i] - j| \\\\neq |i - k| 保证了不在同一对角线上（即行差的绝对值不等于列差的绝对值）。由于前 k-1 行已经合法，无需再检查是否同行。因此两者必须同时满足，即使用“且”连接。选项 A 仅考虑了列冲突；选项 B 仅考虑了对角线冲突；选项 D 使用了“或”，会导致只满足一个条件就认为合法，从而产生错误放置。"},{"n":62,"t":"单选题","s":"在0/1 背包问题中，有 $N$ 件物品和一个容量为 $W$ 的背包，第 $i$ 件物品的重量为 $w_i$，价值为 $v_i$。设 $dp[i][j]$ 表示前 $i$ 件物品放入容量为 $j$ 的背包所能获得的最大价值。若将其空间优化为一维数组 $dp[j]$，则内层循环（遍历背包容量 $j$）的正确遍历顺序及其原因是：","o":[{"k":"A","t":"从 $0$ 到 $W$ 正向遍历，以确保每件物品可以被多次选择"},{"k":"B","t":"从 $W$到 $w_i$ 逆序遍历，以防止同一件物品在当前轮次中被重复放入"},{"k":"C","t":"从 $w_i$ 到 $W$ 正向遍历，以保证状态转移时使用的是上一层的旧值"},{"k":"D","t":"从 $W$ 到 $0$ 逆序遍历，因为所有容量小于 $w_i$ 的状态也需要更新"}],"a":"B","exp":"0/1 背包要求每件物品最多选一次。在一维数组优化中，状态转移方程为 dp[j] = \\\\max(dp[j],\\\\; dp[j-w_i] + v_i)。如果正向遍历，当计算 dp[j] 时，dp[j-w_i] 可能已经在当前第 i 件物品的循环中被更新过了，这就导致第 i 件物品被放入了多次（退化为完全背包问题）。逆序遍历可以保证在计算 dp[j]时，使用的 dp[j-w_i] 仍然是上一轮（前 i-1 件物品）的结果，从而保证每件物品只被选取一次。选项 A 是完全背包的做法；选项 C 会导致重复选取；选项 D 中容量小于 w_i 的部分不需要更新，因为放不下第 i 件物品。"},{"n":63,"t":"单选题","s":"一个递归模型由两部分组成，它们是（ ）。","o":[{"k":"A","t":"递归体和对递归体的求解"},{"k":"B","t":"递归出口和递归体"},{"k":"C","t":"递归调用和递归返回"},{"k":"D","t":"递归定义和递归求解"}],"a":"B","exp":"递归模型由递归出口（终止条件）和递归体（原问题与子问题的关系式）两部分组成。"},{"n":64,"t":"单选题","s":"下列关于穷举起点终点法的说法中，错误的是（ ）。","o":[{"k":"A","t":"该方法可以保证找到最大子段和"},{"k":"B","t":"该方法枚举了所有可能的子段"},{"k":"C","t":"该方法的时间复杂度一定为 $O(n^2)$"},{"k":"D","t":"该方法可以通过前缀和进行优化"}],"a":"C","exp":"穷举起点终点法若不使用前缀和优化，每次求和需要 O(n) 时间，总时间复杂度为 O(n^3)；若使用前缀和优化，总时间复杂度为 O(n^2)。因此不能说其时间复杂度一定为 O(n^2)。"},{"n":65,"t":"单选题","s":"求解最长递增子序列（LIS）问题时，定义 $dp[i]$ 为以第 $i$ 个元素结尾的最长递增子序列的长度。对于序列 $a = [10, 9, 2, 5, 3, 7, 101, 18]$，按照 $O(n^2)$ 的动态规划方法，下列关于中间状态及最终结果的描述正确的是：","o":[{"k":"A","t":"$dp[5] = 3$（对应子序列 $[2, 5, 7]$），整个序列的 LIS 长度为 $4$"},{"k":"B","t":"$dp[5] = 4$（对应子序列 $[2, 3, 7, 101]$），整个序列的 LIS 长度为 $5$"},{"k":"C","t":"$dp[3] = 3$（对应子序列 $[2, 5, 3]$），整个序列的 LIS 长度为 $4$"},{"k":"D","t":"$dp[7] = 4$（对应子序列 $[2, 5, 7, 18]$），整个序列的 LIS 长度为 $5$"}],"a":"A","exp":"逐步推演 dp 数组（下标从 0 开始）：dp[0]=1（10）；dp[1]=1（9）；dp[2]=1（2）；dp[3]=2（2, 5）；dp[4]=2（2, 3）；dp[5]=3（前面比 7 小的有 2,5, 3，对应的最大 dp 值为 2，故 dp[5] = 2+1 = 3，如 [2, 5, 7]）；dp[6]=4（[2, 5, 7,101] 或 [2, 3, 7, 101]）；dp[7]=4（[2, 5, 7, 18] 或 [2, 3, 7, 18]）。整个序列的 LIS 长度为 \\\\max(dp) = 4。选项 B 中 dp[5]计算错误且总长度错误；选项 C 中子序列 [2, 5, 3] 不是递增的；选项 D 中总长度应为 4 而非 5。"},{"n":66,"t":"单选题","s":"可行性剪支用于剪去","o":[{"k":"A","t":"不可能产生最优解的分支"},{"k":"B","t":"不满足约束条件的分支"},{"k":"C","t":"已经搜索过的分支"},{"k":"D","t":"深度最大的分支"}],"a":"B","exp":"可行性剪支根据约束条件判断当前部分解是否可行，剪去不可行的分支；最优性剪支用于剪去不可能产生最优解的分支。"},{"n":67,"t":"单选题","s":"一个递归算法必须满足的三个条件中，不包括以下哪一项？","o":[{"k":"A","t":"递归出口"},{"k":"B","t":"递归体"},{"k":"C","t":"每次递归调用后问题规模缩小"},{"k":"D","t":"递归调用的次数必须是偶数"}],"a":"D","exp":"递归算法需满足：有递归出口、有递归体、问题规模逐步缩小并最终达到出口。递归调用次数与奇偶无关。"},{"n":68,"t":"单选题","s":"设计一个递归算法计算非负整数 $n$ 的阶乘 $n!$。下列关于递归算法设计要素的描述中，正确的是（ ）。","o":[{"k":"A","t":"递归基（终止条件）设为 $n = 1$ 时返回 $1$，递推关系为 $n! = n \\times (n-1)!$，即可正确处理所有非负整数输入"},{"k":"B","t":"递归基设为 $n = 0$ 时返回 $1$，递推关系为 $n! = n \\times (n-1)!$，能正确处理所有非负整数输入"},{"k":"C","t":"递归基设为 $n = 0$ 时返回 $0$，递推关系为 $n! = n \\times (n-1)!$，能正确计算 $n \\ge 1$时的阶乘"},{"k":"D","t":"只要定义了递推关系 $n! = n \\times (n-1)!$，无论递归基如何设置，都能保证算法的正确性"}],"a":"B","exp":"根据阶乘的数学定义，0! = 1，且对于 n \\\\ge 1有 n! = n \\\\times (n-1)!。因此，要正确处理所有非负整数（包括 0），递归基必须设为 n = 0 时返回 1。选项 A 的递归基设为 n = 1，当输入 n = 0 时会继续尝试调用 (-1)!，导致无限递归直至栈溢出，无法处理 0 的情况；选项 C 的递归基返回值错误，0! = 1 而非 0，若返回 0 则任何数的阶乘都会因连乘而变为 0；选项 D 忽视了递归基在防止无限递归和确定计算起点中的决定性作用。"},{"n":69,"t":"单选题","s":"分支限界法求解问题时，需要解决的三个关键问题不包括（ ）。","o":[{"k":"A","t":"如何设计限界函数"},{"k":"B","t":"如何选择活结点表"},{"k":"C","t":"如何获取解向量"},{"k":"D","t":"如何对输入数据排序"}],"a":"D","exp":"分支限界法的三个关键问题是限界函数的设计、活结点表的选择以及解向量的获取，输入数据排序不是其核心关键问题。"},{"n":70,"t":"单选题","s":"在使用队列式（FIFO）分支限界法求解问题时，活结点表的更新遵循特定规则。假设当前活结点表中有结点 $N_1, N_2, N_3$（按入队顺序排列），正在扩展 $N_1$ 并生成了子结点 $C_1, C_2$。经过限界函数检验后，$C_1$ 被保留，$C_2$ 被剪枝。此时活结点表的状态及下一个被扩展的结点应为？","o":[{"k":"A","t":"活结点表变为 $C_1, N_2, N_3$，下一个扩展 $C_1$"},{"k":"B","t":"活结点表变为 $N_2, N_3, C_1$，下一个扩展 $N_2$"},{"k":"C","t":"活结点表变为 $N_2, N_3, C_1, C_2$，下一个扩展 $N_2$"},{"k":"D","t":"活结点表变为 $N_2, N_3$，下一个扩展 $N_2$，因为 $C_1$ 需等待下一轮"}],"a":"B","exp":"队列式分支限界法使用先进先出（FIFO）队列管理活结点表。初始队列为 N_1, N_2, N_3。扩展 N_1 时，N_1 出队成为死结点。生成的子结点中，C_2 因不满足限界条件被剪枝丢弃，C_1 满足条件被加入队尾。因此更新后的队列为 N_2, N_3, C_1。根据 FIFO 原则，队首元素 N_2 将是下一个被取出扩展的结点。选项 A 误用了栈或优先队列的逻辑；选项 C 未剔除被剪枝的 C_2；选项 D 未将合法的 C_1 入队。"},{"n":71,"t":"单选题","s":"在 $n$ 皇后问题的递归回溯算法中，若当前放置的皇后与前面已放置的皇后均不冲突，则下一步操作通常是（ ）。","o":[{"k":"A","t":"直接输出当前解并结束算法"},{"k":"B","t":"递归进入下一行继续放置皇后"},{"k":"C","t":"回溯到上一行并改变上一行皇后的列位置"},{"k":"D","t":"删除当前行皇后并重新从第 $1$ 列开始尝试"}],"a":"B","exp":"回溯法按行放置皇后，若当前行皇后与已放置皇后不冲突，则递归进入下一行继续放置；当所有行都放置成功时得到一个解。"},{"n":72,"t":"单选题","s":"在 $n$ 皇后问题的回溯求解中，判断两个皇后是否在同一对角线的常用条件是（ ）。","o":[{"k":"A","t":"$|i-j| = |x_i-x_j|$"},{"k":"B","t":"$i+j = x_i+x_j$"},{"k":"C","t":"$i-j = x_i+x_j$"},{"k":"D","t":"$i+j = |x_i-x_j|$"}],"a":"A","exp":"若皇后分别位于第 i 行第 x_i 列和第 j 行第 x_j 列，同一主对角线满足 i-x_i=j-x_j，同一副对角线满足 i+x_i=j+x_j，等价于 |i-j|=|x_i-x_j|。"},{"n":73,"t":"单选题","s":"分支限界法的标准算法框架中，搜索过程通常按照（ ）方式进行。","o":[{"k":"A","t":"递归"},{"k":"B","t":"迭代"},{"k":"C","t":"回溯"},{"k":"D","t":"分治"}],"a":"B","exp":"分支限界法的标准框架通常采用迭代方式，通过维护活结点表来逐步扩展结点，直到找到最优解或活结点表为空。"},{"n":74,"t":"单选题","s":"分支限界法与回溯法在搜索解空间树时的共同点是（ ）。","o":[{"k":"A","t":"都在解空间树中搜索"},{"k":"B","t":"都采用广度优先搜索"},{"k":"C","t":"都使用优先队列"},{"k":"D","t":"都只求一个解"}],"a":"A","exp":"分支限界法和回溯法都是在问题的解空间树上进行搜索，但搜索策略和活结点表的管理方式不同。"},{"n":75,"t":"单选题","s":"用穷举中心点法统计一个长度为 $n$ 的字符串中回文子串的个数，其时间复杂度为（ ）。","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n\\log n)$"},{"k":"C","t":"$O(n^2)$"},{"k":"D","t":"$O(n^3)$"}],"a":"C","exp":"中心点法需枚举 2n-1 个中心，每个中心向两边扩展最多 O(n) 次，总时间复杂度为 O(n^2)。"},{"n":76,"t":"单选题","s":"在分治法的基本思想中，若某算法将一个规模为 $n$ 的问题划分为 $2$ 个规模为 $\\frac{n}{2}$ 的子问题，且划分与合并步骤的总时间代价为 $\\Theta(n)$，则该算法的时间复杂度 $T(n)$ 满足的递推关系及其解分别为（ ）。","o":[{"k":"A","t":"$T(n) = 2T\\left(\\frac{n}{2}\\right) + \\Theta(n)$，解为 $T(n) = \\Theta(n \\log n)$"},{"k":"B","t":"$T(n) = 2T\\left(\\frac{n}{2}\\right) + \\Theta(1)$，解为 $T(n) = \\Theta(n)$"},{"k":"C","t":"$T(n) = T\\left(\\frac{n}{2}\\right) + \\Theta(n)$，解为 $T(n) = \\Theta(n)$"},{"k":"D","t":"$T(n) = 2T\\left(\\frac{n}{2}\\right) + \\Theta(n)$，解为 $T(n) = \\Theta(n^2)$"}],"a":"A","exp":"根据分治法的主定理（Master Theorem），当问题被划分为 a=2 个子问题，每个子问题规模为 \\\\frac{n}{b}=\\\\frac{n}{2}，且非递归部分代价为 f(n)=\\\\Theta(n) 时，由于 n^{\\\\log_b a} = n^{\\\\log_2 2} = n，属于主定理的第二种情况，因此 T(n) = \\\\Theta(n \\\\log n)。选项 B错误地将合并代价设为常数；选项 C 错误地认为只产生一个子问题；选项 D 对主定理的计算结果有误。"},{"n":77,"t":"单选题","s":"在使用回溯法求解0/1 背包问题时，有两种常见的重量约束变体：变体一要求装入物品的总重量**恰好等于** $W$；变体二要求装入物品的总重量**不超过** $W$ 且价值最大。关于这两种变体在回溯搜索过程中的剪支策略差异，下列说法正确的是：","o":[{"k":"A","t":"变体一中，若当前已选物品重量之和大于 $W$，仅需进行右剪支即可继续搜索"},{"k":"B","t":"变体二中，若当前已选物品重量加上剩余所有物品重量仍小于当前最优解的重量，可以直接剪支"},{"k":"C","t":"变体一中，到达叶子节点时若总重量严格小于 $W$，该路径不能构成可行解，必须回溯"},{"k":"D","t":"变体二在搜索时不需要记录当前总重量，只需要关注价值是否超过当前最优价值"}],"a":"C","exp":"变体一（恰好为 W）要求最终重量严格等于 W。因此，如果在叶子节点处总重量小于 W，说明没有凑够重量，不是可行解，必须回溯，C 正确。A选项中，若当前重量已大于 W，由于物品重量均为正，后续再选只会更大，此时应该触发左剪支（停止向“选”的方向搜索），而不是“仅需右剪支”。B 选项中，变体二的目标是价值最大，用重量去比较最优解的价值属于量纲混淆，且变体二的限界函数通常是基于价值上界（如贪心估计）来剪支的。D 选项错误，变体二虽然不要求恰好装满，但仍受容量 W 的约束，必须记录并判断当前总重量是否超限。"},{"n":78,"t":"单选题","s":"在分支限界法中，限界函数的作用是（ ）。","o":[{"k":"A","t":"计算当前结点的上界或下界，用于剪支"},{"k":"B","t":"确定解向量的长度"},{"k":"C","t":"选择下一个扩展结点"},{"k":"D","t":"对输入数据进行预处理"}],"a":"A","exp":"限界函数用于估算当前结点可能达到的上界或下界，与当前最优解比较，从而决定是否剪去该分支。"},{"n":79,"t":"单选题","s":"在使用分治法寻找序列中第 $k$ 小元素的算法（如 BFPRT 算法 / Median of Medians）中，将 $n$ 个元素每 $5$ 个分为一组，求各组中位数后再求这些中位数的中位数作为划分基准。该策略能够保证在最坏情况下时间复杂度为 $O(n)$ 的核心原因是（ ）。","o":[{"k":"A","t":"每组的元素个数固定为 $5$，使得组内排序时间为常数"},{"k":"B","t":"选出的基准能保证每次划分后，较大的那个子问题的规模不超过原问题规模的某个严格小于 $1$ 的常数倍"},{"k":"C","t":"算法避免了递归调用，完全通过迭代完成"},{"k":"D","t":"该基准一定是整个序列的真正中位数，使得每次都能完美平分"}],"a":"B","exp":"BFPRT 算法的核心在于通过“中位数的中位数”来选取基准。数学上可以证明，这样选出的基准至少大于等于 \\\\frac{3n}{10} 个元素，且小于等于 \\\\frac{3n}{10} 个元素。这意味着每次划分后，最坏情况下子问题的规模不会超过 \\\\frac{7n}{10}。结合寻找基准本身的 O(n) 开销，递推式为 T(n) \\\\leq T\\\\left(\\\\frac{n}{5}\\\\right) + T\\\\left(\\\\frac{7n}{10}\\\\right) + O(n)，从而保证了最坏情况下的线性时间复杂度。选项 A 只是局部事实，不是全局线性的根本原因；选项 C 错误，算法是递归的；选项 D 错误，选出的并非绝对中位数，而是近似中位数。"},{"n":80,"t":"单选题","s":"快速排序在平均情况下的时间复杂度为：","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n\\log n)$"},{"k":"C","t":"$O(n^2)$"},{"k":"D","t":"$O(\\log n)$"}],"a":"B","exp":"快速排序平均情况下每次划分较均匀，递推式近似为 T(n)=2T(n/2)+O(n)，由主定理得 O(n\\\\log n)。"},{"n":81,"t":"单选题","s":"用中心扩展法统计回文串个数时，若当前中心向两边扩展得到的字符不等，则（ ）。","o":[{"k":"A","t":"继续扩展"},{"k":"B","t":"停止以该中心扩展"},{"k":"C","t":"重新选择中心"},{"k":"D","t":"将字符串反转"}],"a":"B","exp":"中心扩展过程中一旦两侧字符不同，该中心能形成的回文串已全部统计，应停止扩展。"},{"n":82,"t":"单选题","s":"对于不带头结点的单链表，递归求链表长度的算法中，递归体应表示为？","o":[{"k":"A","t":"空链表返回 0；否则返回 1 加上头结点之后子链表的长度"},{"k":"B","t":"空链表返回 1；否则返回头结点之后子链表的长度"},{"k":"C","t":"直接返回头结点的数据域"},{"k":"D","t":"返回头结点指针的值"}],"a":"A","exp":"链表长度递归模型：L(NULL)=0，L(p)=1+L(p\\\\to next)，即空链表长度为 0，否则为 1 加子链表长度。"},{"n":83,"t":"单选题","s":"在广度优先搜索基础上加入剪枝的分支限界法中，剪枝通常依据？","o":[{"k":"A","t":"当前结点的层次编号"},{"k":"B","t":"约束条件和限界函数"},{"k":"C","t":"解空间树的结点总数"},{"k":"D","t":"输入数据的排列顺序"}],"a":"B","exp":"分支限界法在搜索过程中利用约束条件剪去不可行分支，利用限界函数剪去不可能产生最优解的分支。"},{"n":84,"t":"单选题","s":"给定数组 $[-2,1, -3, 4, -1, 2, 1, -5, 4]$，使用动态规划求最大连续子序列和时，定义状态 $dp[i]$ 为以第 $i$ 个元素结尾的最大连续子序列和。则状态转移方程及该问题的最终结果分别是：","o":[{"k":"A","t":"$dp[i] = \\max(dp[i-1] + a[i],\\; a[i])$，最终结果为 $6$"},{"k":"B","t":"$dp[i] = dp[i-1] + a[i]$，最终结果为 $6$"},{"k":"C","t":"$dp[i] = \\max(dp[i-1] + a[i],\\; a[i])$，最终结果为 $7$"},{"k":"D","t":"$dp[i] = \\max(dp[i-1],\\; a[i])$，最终结果为 $6$"}],"a":"A","exp":"最大连续子序列和的状态转移方程为 dp[i] = \\\\max(dp[i-1] + a[i],\\\\; a[i])，表示要么将当前元素加入前面的子序列，要么从当前元素重新开始。手动推演：dp[0]=-2，dp[1]=1，dp[2]=-2，dp[3]=4，dp[4]=3，dp[5]=5，dp[6]=6，dp[7]=1，dp[8]=5。全局最大值出现在 dp[6]，即子序列 [4, -1, 2, 1]，和为 6。选项 B 缺少重新开始的判断；选项 C 计算结果错误；选项 D 状态转移方程错误，未体现“连续相加”的含义。"},{"n":85,"t":"单选题","s":"递归算法执行过程中，系统通常使用什么数据结构来保存每次递归调用的返回地址、参数和局部变量？","o":[{"k":"A","t":"队列"},{"k":"B","t":"栈"},{"k":"C","t":"链表"},{"k":"D","t":"树"}],"a":"B","exp":"递归调用采用栈结构保存现场，遵循后进先出原则，分解时入栈，求值时出栈。"},{"n":86,"t":"单选题","s":"在递归调用过程中，关于形参的变化，下列说法正确的是？","o":[{"k":"A","t":"所有递归调用的形参共享同一存储单元"},{"k":"B","t":"每次递归调用都会为本次调用的形参分配新的存储空间"},{"k":"C","t":"形参的值在递归返回后会自动恢复为初始值"},{"k":"D","t":"形参不能作为递归出口的判断条件"}],"a":"B","exp":"递归调用时系统为每次调用建立新的活动记录，形参和局部变量各自独立，因此每次调用都有新的形参存储空间。"},{"n":87,"t":"单选题","s":"某学生在设计单向链表逆置的递归算法时，节点结构为 `struct Node { int data; Node* next; }`。他写出了如下代码框架： ```cpp Node* reverse(Node* head) { if (head == nullptr || head->next == nullptr) return head; Node* newHead = reverse(head->next); // 缺失的核心连接语句 return newHead; } ``` 为了使该递归模型正确工作，缺失的核心连接语句应当是什么？","o":[{"k":"A","t":"`head->next = newHead; newHead->next = nullptr;`"},{"k":"B","t":"`head->next->next = head; head->next = nullptr;`"},{"k":"C","t":"`newHead->next = head; head->next = nullptr;`"},{"k":"D","t":"`head->next = head; newHead = head;`"}],"a":"B","exp":"本题考查基于递归数据结构（链表）设计算法时对递归返回后状态的理解。在递归调用 `reverse(head->next)`返回后，以 `head->next` 为头节点的后续链表已经被成功逆置，`newHead` 指向逆置后的新头节点，而此时 `head->next` 变成了逆置后子链表的尾节点。为了将当前的 `head` 节点接入已逆置的链表末尾，需要让子链表的尾节点（即 `head->next`）的 `next` 指针指向 `head`，也就是执行 `head->next->next = head;`。同时，为了防止链表出现环，必须将 `head` 自身的 `next` 指针置为空，即 `head->next = nullptr;`。选项 A 和 C 错误地修改了 `newHead` 的指向，破坏了已经逆置好的子链表结构；选项 D 会导致节点指向自身形成死循环。此题反映了学生在整合递归假设与实际指针操作时容易产生的认知盲区。"},{"n":88,"t":"单选题","s":"子集和问题要求从集合 $S = \\{s_1, s_2, \\dots, s_n\\}$（元素均为正整数）中找出一个子集，使其元素之和恰好等于目标值 $M$。若使用回溯法按索引递增顺序搜索子集树，并在搜索过程中维护当前子集和 $sum$。为了提高效率，通常会在搜索前对集合 $S$ 进行升序排序。排序后，在第 $k$ 层发现 $sum + s_k > M$ 时，可以得出什么结论并进行何种操作？","o":[{"k":"A","t":"仅对第 $k$ 个元素执行左剪支，继续考察第 $k+1$ 个元素"},{"k":"B","t":"对以当前节点为根的整个子树进行剪支，直接回溯到上一层"},{"k":"C","t":"仅对第 $k$ 个元素执行右剪支，强制选择第 $k$ 个元素"},{"k":"D","t":"无法得出任何结论，必须继续向下搜索直到叶子节点"}],"a":"B","exp":"由于集合 S 已经过升序排序，即 s_k \\\\le s_{k+1} \\\\le \\\\dots \\\\le s_n。如果在第 k 层发现当前和加上最小的待选元素 s_k 都已经大于目标值 M（即 sum + s_k > M），那么加上后续任何一个更大的元素 s_j（j > k）必然也大于 M。这意味着在当前路径下，无论怎么选都无法使总和恰好等于 M（只会超出），因此可以直接将以当前节点为根的整棵子树全部剪掉，立即回溯到上一层，B 正确。A 选项错误，因为不仅不能选 s_k，后续的也不能选，不能仅仅跳过 s_k 继续向右。C 选项逻辑矛盾，既然选了会超过 M，怎么可能强制选择。D 选项忽略了排序带来的强剪支能力。"},{"n":89,"t":"单选题","s":"在排列树回溯中，若当前排列的前缀已不满足约束条件，则应当","o":[{"k":"A","t":"继续搜索该子树"},{"k":"B","t":"剪去该子树"},{"k":"C","t":"交换两个元素后继续"},{"k":"D","t":"输出当前前缀"}],"a":"B","exp":"排列树搜索中，若当前前缀已违反约束条件，则其所有扩展都不可能满足约束，应剪去该子树。"},{"n":90,"t":"单选题","s":"关于分支限界法和回溯法目标结点的比较，下列说法正确的是？","o":[{"k":"A","t":"回溯法一旦找到满足约束的任一解即可结束，分支限界法通常需要找到最优解"},{"k":"B","t":"两者都只要求找到任意一个可行解"},{"k":"C","t":"分支限界法只要求找到任意一个可行解，回溯法必须找到最优解"},{"k":"D","t":"两者都必须在搜索完整棵解空间树后才能结束"}],"a":"A","exp":"回溯法常用于寻找满足约束条件的解，找到即可；分支限界法常用于求解最优化问题，需要找到最优解。"},{"n":91,"t":"单选题","s":"递归算法设计与数学归纳法在思想上的主要共同点是？","o":[{"k":"A","t":"都需要证明结论对无穷多个情况成立"},{"k":"B","t":"都从基本情况出发，并利用规模缩小后的同类问题求解原问题"},{"k":"C","t":"都只能用于数学公式计算"},{"k":"D","t":"都不需要终止条件"}],"a":"B","exp":"数学归纳法有基础步骤和归纳步骤，递归算法有递归出口和递归体，二者都通过规模缩小和基本情况建立求解。"},{"n":92,"t":"单选题","s":"设计一个算法时，通常的正确步骤顺序是（ ）。","o":[{"k":"A","t":"问题分析 → 算法设计 → 正确性证明 → 算法分析 → 编码实现"},{"k":"B","t":"编码实现 → 问题分析 → 算法设计 → 正确性证明 → 算法分析"},{"k":"C","t":"算法设计 → 问题分析 → 编码实现 → 算法分析 → 正确性证明"},{"k":"D","t":"问题分析 → 编码实现 → 算法设计 → 算法分析 → 正确性证明"}],"a":"A","exp":"算法设计的基本步骤一般包括问题分析、算法设计、正确性证明、算法分析和编码实现，顺序不可颠倒。"},{"n":93,"t":"单选题","s":"在 $2^k \\times 2^k$ 棋盘覆盖问题中，分治法的划分方式是：","o":[{"k":"A","t":"将棋盘划分为 4 个 $2^{k-1} \\times 2^{k-1}$ 的子棋盘"},{"k":"B","t":"将棋盘划分为 2 个 $2^{k-1} \\times 2^k$ 的子棋盘"},{"k":"C","t":"将棋盘划分为 $2^k$ 个 $2^k \\times 1$ 的子棋盘"},{"k":"D","t":"将棋盘划分为 3 个大小相等的子棋盘"}],"a":"A","exp":"棋盘覆盖问题将 2^k \\\\times 2^k 棋盘均分为 4 个 2^{k-1} \\\\times 2^{k-1} 子棋盘，特殊方格位于其中一个，其余三个子棋盘交界处用一个 L 型骨牌覆盖，转化为4 个相同子问题。"},{"n":94,"t":"单选题","s":"回溯法算法框架中，在递归调用返回后通常需要执行的操作是（ ）。","o":[{"k":"A","t":"继续深入下一层"},{"k":"B","t":"恢复现场，撤销本次选择"},{"k":"C","t":"直接返回上一层"},{"k":"D","t":"重新初始化整个解空间"}],"a":"B","exp":"回溯法在进入下一层前修改状态，返回后必须撤销修改以恢复现场，保证兄弟分支搜索时状态正确。"},{"n":95,"t":"单选题","s":"用二进制表示法求解集合 $\\{a,b,c\\}$ 的幂集，二进制数 $101$ 对应的子集是（ ）。","o":[{"k":"A","t":"$\\{a,b\\}$"},{"k":"B","t":"$\\{a,c\\}$"},{"k":"C","t":"$\\{b,c\\}$"},{"k":"D","t":"$\\{a,b,c\\}$"}],"a":"B","exp":"按位对应元素，二进制 101 从高位到低位分别表示 a 选、b 不选、c 选，故对应子集为 \\\\{a,c\\\\}。"},{"n":96,"t":"单选题","s":"用回溯法搜索一棵含 $n$ 个元素的排列树，在最坏情况下需要搜索的叶子结点数大约为（ ）。","o":[{"k":"A","t":"$O(2^n)$"},{"k":"B","t":"$O(n!)$"},{"k":"C","t":"$O(n^2)$"},{"k":"D","t":"$O(n\\log n)$"}],"a":"B","exp":"排列树共有 n! 个叶子结点，最坏情况下时间复杂度为 O(n!)。"},{"n":97,"t":"单选题","s":"在算法设计中，分支限界法与回溯法均通过状态空间树进行搜索，但两者的搜索策略与目标存在本质区别。下列关于两者对比的描述中，正确的是？","o":[{"k":"A","t":"回溯法通常采用广度优先搜索寻找最优解，分支限界法通常采用深度优先搜索寻找所有可行解"},{"k":"B","t":"回溯法一般采用深度优先搜索寻找满足约束的所有解或一个解，分支限界法一般采用广度优先或最小耗费优先搜索寻找最优解"},{"k":"C","t":"回溯法需要设计限界函数来剪去非最优子树，而分支限界法仅依赖约束函数进行剪枝"},{"k":"D","t":"两者在搜索过程中活结点表的组织方式完全相同，区别仅在于是否记录完整路径"}],"a":"B","exp":"回溯法（Backtracking）通常以深度优先（DFS）方式遍历状态空间树，目标是找出所有满足约束条件的解或找到一个可行解；而分支限界法（Branch and Bound）通常以广度优先（BFS）或优先队列（最小耗费/最大收益优先）方式搜索，目标是找出满足约束条件的一个最优解。回溯法主要使用约束函数剪枝，分支限界法则同时使用约束函数和限界函数。因此选项 B 正确，A、C、D 均混淆了两种方法的核心特征。"},{"n":98,"t":"单选题","s":"简单装载问题要求将 $n$ 个集装箱装上载重量为 $C$ 的轮船，每个集装箱重量为 $w_i$，目标是尽可能多地利用船的载重（即求总重量不超过 $C$ 的最大子集和）。在使用回溯法遍历子集树时，假设当前处于第 $i$ 层，当前已装重量为 $cw$。关于“左剪支”（即剪去选择第 $i$ 个物品的分支）的触发条件，下列描述正确的是：","o":[{"k":"A","t":"当 $cw + w_i > C$ 时，执行左剪支，不再进入选择第 $i$ 个物品的子树"},{"k":"B","t":"当 $cw + w_i \\le C$ 时，执行左剪支，因为此时不需要再增加重量"},{"k":"C","t":"当剩余所有未考虑物品的重量之和加上 $cw$ 小于当前找到的最优装载量时，执行左剪支"},{"k":"D","t":"当 $w_i > C$ 时，对整个子树进行左剪支"}],"a":"A","exp":"在简单装载问题的子集树中，“左分支”通常约定为选择当前物品（即 x_i = 1）。如果当前已装重量 cw加上第 i 个物品的重量 w_i 超过了船的载重量 C，则该分支不可行，应当剪去这个左分支，这就是左剪支，A 正确。B 选项将左剪支的条件弄反了，满足约束时才应该进入左分支。C 选项描述的是“右剪支”或全局限界剪支的条件（即即使把剩下的全选上也超不过当前最优解，从而放弃进一步搜索），而非左剪支。D 选项仅针对单个超重物品，不够全面，左剪支的判断应基于累积重量 cw + w_i。"},{"n":99,"t":"单选题","s":"在分支限界法的标准算法框架中，获取最终解向量（即最优解的具体方案，而非仅仅是最优值）是一个重要环节。当算法搜索结束并确定最优值后，以下哪种方法是标准框架中常用于追溯完整解向量的机制？","o":[{"k":"A","t":"算法结束后，重新运行一次深度优先搜索来寻找达到最优值的路径"},{"k":"B","t":"在生成子结点时，让每个结点保存从根结点到该结点的完整决策序列，最后直接读取最优叶结点的序列"},{"k":"C","t":"为每个结点设置一个指向其父结点的指针，当找到最优解对应的叶结点后，沿指针逆向回溯至根结点以构建解向量"},{"k":"D","t":"分支限界法只能求出最优解的值，无法在不增加指数级空间的前提下获取具体的解向量"}],"a":"C","exp":"在分支限界法的标准算法框架中，为了在找到最优值的同时能够输出具体的解向量，最常用的空间高效方法是在每个活结点中记录一个指向其父结点的指针以及该结点对应的决策（例如 0/1 背包中第 i 个物品选或不选）。当搜索结束时，定位到产生最优值的叶结点，顺着父指针一路回溯到根结点，即可逆序还原出完整的解向量。选项 A 增加了不必要的时间开销；选项 B 会导致每个结点存储大量冗余信息，空间复杂度过高；选项 D 说法错误，通过指针回溯可以高效获取解向量。"},{"n":100,"t":"单选题","s":"阶乘函数 $n!$ 的递归定义为：当 $n=0$ 时，$0!=1$；当 $n>0$ 时，$n!=n\\times(n-1)!$。计算 $4!$ 时，递归调用链中第一次达到递归出口的调用是？","o":[{"k":"A","t":"$4!$"},{"k":"B","t":"$3!$"},{"k":"C","t":"$1!$"},{"k":"D","t":"$0!$"}],"a":"D","exp":"递归调用依次为 4!\\\\to3!\\\\to2!\\\\to1!\\\\to0!，0!=1 是递归出口，因此第一次达到出口的是 0!。"},{"n":101,"t":"单选题","s":"下列关于递归定义的叙述中，正确的是（ ）。","o":[{"k":"A","t":"递归定义必须包含对自身的引用，并最终能到达基本情况"},{"k":"B","t":"递归定义只能用于数学函数，不能用于数据结构"},{"k":"C","t":"递归定义不需要终止条件"},{"k":"D","t":"递归定义一定比非递归定义效率高"}],"a":"A","exp":"递归定义通过自身引用描述对象，但必须有基本情况保证定义可终止。"},{"n":102,"t":"单选题","s":"用回溯法求解子集和问题时，若当前子集和已经大于目标和，则剪去该分支。该剪枝属于（ ）。","o":[{"k":"A","t":"可行性剪枝"},{"k":"B","t":"最优性剪枝"},{"k":"C","t":"排列剪枝"},{"k":"D","t":"对称剪枝"}],"a":"A","exp":"当前子集和大于目标和时，继续选择元素只会使和更大，不可能得到可行解，因此属于可行性剪枝。"},{"n":103,"t":"单选题","s":"对 $n$ 个元素进行二路归并排序，其时间复杂度为：","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n\\log n)$"},{"k":"C","t":"$O(n^2)$"},{"k":"D","t":"$O(\\log n)$"}],"a":"B","exp":"二路归并排序共需 \\\\lceil \\\\log_2 n \\\\rceil 趟归并，每趟合并的时间为 O(n)，总时间复杂度为 O(n\\\\log n)。"},{"n":104,"t":"单选题","s":"在二叉树中递归求结点个数时，若根结点为 t，则递归体通常为（ ）。","o":[{"k":"A","t":"count(t)=count(t->left)+count(t->right)"},{"k":"B","t":"count(t)=1+count(t->left)+count(t->right)"},{"k":"C","t":"count(t)=count(t->left)*count(t->right)"},{"k":"D","t":"count(t)=1+count(t->left)"}],"a":"B","exp":"二叉树结点总数等于根结点1 加上左子树结点数和右子树结点数。"},{"n":105,"t":"单选题","s":"对长度为 $n$ 的有序序列进行二分查找，查找失败时最多需要比较多少次？","o":[{"k":"A","t":"$n$ 次"},{"k":"B","t":"$\\lceil \\log_2 n \\rceil$ 次"},{"k":"C","t":"$\\lfloor \\log_2 n \\rfloor+1$ 次"},{"k":"D","t":"$\\lceil n/2 \\rceil$ 次"}],"a":"C","exp":"二分查找每次将查找区间缩小一半，最坏情况下比较次数为 \\\\lfloor \\\\log_2 n \\\\rfloor+1，对应判定树的高度。"},{"n":106,"t":"单选题","s":"用回溯法求解简单装载问题，要求在重量和不超过 $W$ 的前提下装入尽可能多的物品。若当前已装重量加上剩余物品总重量不超过当前最优解，则剪去该分支。该剪枝属于（ ）。","o":[{"k":"A","t":"可行性剪枝"},{"k":"B","t":"最优性剪枝"},{"k":"C","t":"约束剪枝"},{"k":"D","t":"排列剪枝"}],"a":"B","exp":"该剪枝用于排除不可能得到更优解的子树，属于最优性剪枝。"},{"n":107,"t":"单选题","s":"回溯法中，在从当前结点返回父结点时，通常需要","o":[{"k":"A","t":"恢复当前结点修改过的状态"},{"k":"B","t":"删除父结点"},{"k":"C","t":"重新初始化整个解空间"},{"k":"D","t":"停止搜索"}],"a":"A","exp":"回溯法在进入下一层前修改状态，返回时需要恢复现场，以保证兄弟分支搜索时状态正确。"},{"n":108,"t":"单选题","s":"队列式分支限界法搜索解空间树时，结点的扩展顺序是（ ）。","o":[{"k":"A","t":"深度优先"},{"k":"B","t":"广度优先"},{"k":"C","t":"最小耗费优先"},{"k":"D","t":"最大效益优先"}],"a":"B","exp":"队列式分支限界法使用队列，按先进先出顺序扩展结点，表现为广度优先搜索。"},{"n":109,"t":"单选题","s":"用回溯法求解“装入背包中物品重量和恰好为 $W$”的问题时，若当前已选物品重量和加上剩余物品总重量小于 $W$，则剪去该分支。该剪枝属于（ ）。","o":[{"k":"A","t":"可行性剪枝"},{"k":"B","t":"最优性剪枝"},{"k":"C","t":"对称剪枝"},{"k":"D","t":"限界剪枝"}],"a":"A","exp":"即使把剩余物品全部装入也无法达到目标和，说明该分支不可能产生可行解，属于可行性剪枝。"},{"n":110,"t":"单选题","s":"在三角形最小路径和问题中，给定一个二维数组表示的三角形，要求自顶向下寻找一条路径使得经过的数字之和最小，每次只能移动到下一行相邻的节点。若采用自底向上的动态规划方法，设 $dp[i][j]$ 为从底层到达第 $i$ 行第 $j$ 列的最小路径和，三角形第 $i$ 行有 $i+1$ 个元素（下标从 $0$ 开始），则正确的状态转移方程是：","o":[{"k":"A","t":"$dp[i][j] = \\text{triangle}[i][j] + \\min(dp[i-1][j-1],\\; dp[i-1][j])$"},{"k":"B","t":"$dp[i][j] = \\text{triangle}[i][j] + \\min(dp[i+1][j],\\; dp[i+1][j+1])$"},{"k":"C","t":"$dp[i][j] = \\min(\\text{triangle}[i][j] + dp[i+1][j],\\; \\text{triangle}[i][j] + dp[i+1][j+1])$"},{"k":"D","t":"$dp[i][j] = \\text{triangle}[i][j] + dp[i+1][j] + dp[i+1][j+1]$"}],"a":"B","exp":"自底向上求解时，第 i 行第 j 列的元素只能由第 i+1 行的第 j 列或第 j+1 列转移而来。因此状态转移方程为 dp[i][j] = \\\\text{triangle}[i][j] + \\\\min(dp[i+1][j],\\\\; dp[i+1][j+1])。选项 A 是自顶向下的转移方程；选项 C 虽然逻辑上与 B 等价，但表述冗余，且在标准教材中通常提取公因子写作 B 的形式，更重要的是 B 是最标准的表达；选项 D 将两条路径的值相加了，不符合题意。注：选项 B 与 C在数学上等价，但 B 为标准形式。为增加区分度，本题中 C 项虽数学等价但非最简规范表达，而实际上严格来说 B 和 C 含义相同，此处设定 B 为标准答案，考查学生对自底向上方向（i+1）以及取 \\\\min 操作的准确掌握。","alt":["C"]},{"n":111,"t":"单选题","s":"使用动态规划求解问题时，必须满足的两个基本性质是（ ）。","o":[{"k":"A","t":"最优子结构和重叠子问题"},{"k":"B","t":"贪心选择性质和无后效性"},{"k":"C","t":"子问题独立和无重叠性"},{"k":"D","t":"递归结构和分治性质"}],"a":"A","exp":"动态规划适用问题需具备最优子结构（全局最优解包含子问题最优解）和重叠子问题（递归求解时会重复计算相同子问题），前者保证正确性，后者保证用表格存储能提升效率。"},{"n":112,"t":"单选题","s":"在算法设计的基本步骤中，通常最先进行的是：","o":[{"k":"A","t":"编写程序代码"},{"k":"B","t":"分析问题并建立数学模型"},{"k":"C","t":"进行时间复杂度分析"},{"k":"D","t":"选择 STL 容器"}],"a":"B","exp":"算法设计一般从理解问题、分析问题并建立数学模型开始，再选择或设计算法，之后才涉及代码实现、复杂度分析和调试。"},{"n":113,"t":"单选题","s":"与分治法相比，动态规划最显著的特征是（ ）。","o":[{"k":"A","t":"把问题分解为若干规模更小的子问题"},{"k":"B","t":"保存已解决子问题的答案以避免重复计算"},{"k":"C","t":"按规模从小到大依次求解子问题"},{"k":"D","t":"要求子问题之间相互独立"}],"a":"B","exp":"动态规划与分治都分解子问题，但分治通常要求子问题独立，而动态规划允许子问题重叠，并通过保存子问题答案（记忆化或表格）避免重复计算，这是其区别于分治的关键特征。"},{"n":114,"t":"单选题","s":"用回溯法求解含 $n$ 个元素的 0/1 背包问题时，其解空间树的类型是（ ）。","o":[{"k":"A","t":"排列树"},{"k":"B","t":"子集树"},{"k":"C","t":"二叉树但非子集树"},{"k":"D","t":"图结构"}],"a":"B","exp":"0/1 背包问题中每个物品只有选或不选两种状态，解空间树是一棵子集树，共有 2^n 个叶子结点。"},{"n":115,"t":"单选题","s":"关于分支限界法与回溯法的对比，下列说法正确的是（ ）。","o":[{"k":"A","t":"回溯法采用广度优先搜索，分支限界法采用深度优先搜索"},{"k":"B","t":"分支限界法的目标通常是找满足约束条件的一个解或最优解，回溯法通常找所有解"},{"k":"C","t":"两者都采用相同的活结点表结构"},{"k":"D","t":"分支限界法不需要剪支"}],"a":"B","exp":"分支限界法通常用于求解最优解或满足约束的一个解，而回溯法通常用于找出满足约束条件的所有解。"},{"n":116,"t":"单选题","s":"在字符串模式匹配（BF）算法中，设主串长度为 $n$，模式串长度为 $m$，最坏情况下的时间复杂度为（ ）。","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(m)$"},{"k":"C","t":"$O(nm)$"},{"k":"D","t":"$O(n+m)$"}],"a":"C","exp":"朴素匹配算法最坏情况下主串每个位置都要与模式串比较到最后一个字符，比较次数为 m(n-m+1)，故时间复杂度为 O(nm)。"},{"n":117,"t":"单选题","s":"队列式分支限界法与优先队列式分支限界法的主要区别在于？","o":[{"k":"A","t":"活结点表的组织方式不同，前者按先进先出，后者按优先级选取"},{"k":"B","t":"前者不需要剪枝，后者必须剪枝"},{"k":"C","t":"前者只能处理子集树，后者只能处理排列树"},{"k":"D","t":"前者不能求最优解，后者一定能求最优解"}],"a":"A","exp":"队列式分支限界法将活结点组织成队列，按先进先出顺序扩展；优先队列式分支限界法按结点的优先级选取扩展结点。"},{"n":118,"t":"单选题","s":"用增量蛮力法求解 $n$ 皇后问题时，按行逐行放置皇后，其搜索空间规模可降为（ ）。","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n^2)$"},{"k":"C","t":"$O(n^n)$"},{"k":"D","t":"$O(n!)$"}],"a":"D","exp":"逐行放置且每行皇后列号互不相同，等价于枚举 n 个列号的排列，搜索空间规模为 O(n!)。"},{"n":119,"t":"单选题","s":"对于递归函数 f(n)，其执行过程中每次递归调用都会（ ）。","o":[{"k":"A","t":"覆盖上一层调用的全部信息"},{"k":"B","t":"在栈中建立新的活动记录"},{"k":"C","t":"直接跳到递归出口"},{"k":"D","t":"释放所有已用栈空间"}],"a":"B","exp":"每次递归调用都会在运行时栈中建立新的活动记录，用于保存参数、局部变量和返回地址等。"},{"n":120,"t":"单选题","s":"在使用动态规划求解问题时，问题必须具备“最优子结构”性质。关于最优子结构的理解，下列说法正确的是：","o":[{"k":"A","t":"问题的最优解包含其所有子问题的最优解"},{"k":"B","t":"问题的最优解可以通过组合其相关子问题的最优解来构造"},{"k":"C","t":"只要问题可以划分为多个子问题，就一定具有最优子结构"},{"k":"D","t":"最优子结构意味着在递归求解过程中必然会出现重叠子问题"}],"a":"B","exp":"最优子结构是指一个问题的最优解包含了其子问题的最优解，且原问题的最优解可以由这些子问题的最优解组合推导而来。选项 A 错误，因为并非所有子问题都需要被用到（例如最长公共子序列中某些分支的子问题不参与最终最优解的构造）。选项 C 错误，可划分不等于具备最优子结构。选项 D 混淆了最优子结构与重叠子问题，两者是动态规划适用的两个独立条件。"},{"n":121,"t":"单选题","s":"设 $X$ 和 $Y$ 是两个长度均为 $n$ 的升序排列数组。利用分治法寻找这两个数组合并后的中位数时，分别取 $X$ 的中位数 $m_X$ 和 $Y$的中位数 $m_Y$。若 $m_X < m_Y$，则可以安全丢弃的部分是（ ）。","o":[{"k":"A","t":"$X$ 中大于 $m_X$ 的部分和 $Y$ 中小于 $m_Y$ 的部分"},{"k":"B","t":"$X$ 中小于 $m_X$ 的部分和 $Y$ 中大于 $m_Y$ 的部分"},{"k":"C","t":"$X$ 中大于 $m_X$ 的部分和 $Y$ 中大于 $m_Y$ 的部分"},{"k":"D","t":"$X$ 中小于 $m_X$ 的部分和 $Y$ 中小于 $m_Y$ 的部分"}],"a":"B","exp":"当 m_X < m_Y时，合并后的中位数必然位于 m_X 和 m_Y 之间（或在它们的邻域内）。因为 X中小于 m_X 的元素必定小于合并后的中位数，而 Y 中大于 m_Y 的元素必定大于合并后的中位数。为了保持两个待考察子数组的长度平衡以便继续分治，我们可以同时丢弃 X 中较小的一半（即小于 m_X 的部分）和 Y 中较大的一半（即大于 m_Y 的部分）。选项 A、C、D 均会导致可能将真正的中位数错误丢弃。"},{"n":122,"t":"单选题","s":"幂集问题与 0/1 背包问题都可以用穷举法求解，它们的共同特点是（ ）。","o":[{"k":"A","t":"每个元素或物品都有选与不选两种状态"},{"k":"B","t":"都要求输出所有排列"},{"k":"C","t":"都只需要比较相邻元素"},{"k":"D","t":"都使用中心扩展法"}],"a":"A","exp":"幂集枚举子集与 0/1 背包枚举选取方案，本质上都对应每个元素选或不选的组合。"},{"n":123,"t":"单选题","s":"用穷举法求解 $n$ 个物品的 0/1 背包问题，若枚举所有物品取舍组合，其时间复杂度为（ ）。","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n^2)$"},{"k":"C","t":"$O(2^n)$"},{"k":"D","t":"$O(n!)$"}],"a":"C","exp":"0/1 背包每个物品有选与不选两种状态，共 2^n 种组合，穷举所有组合的时间复杂度为 O(2^n)。"},{"n":124,"t":"单选题","s":"分支限界法在搜索过程中融合了 BFS 与剪枝策略作为核心优化手段。关于 BFS 与剪枝的结合机制，下列分析正确的是？","o":[{"k":"A","t":"BFS 保证了算法按层遍历，剪枝操作只能在同一层的所有结点全部扩展完成后才能统一执行"},{"k":"B","t":"限界函数提供的界越紧（越接近真实最优值），被剪去的无效分支就越多，BFS 遍历的结点总数就越少"},{"k":"C","t":"剪枝操作会破坏 BFS 的完备性，导致算法可能遗漏全局最优解"},{"k":"D","t":"BFS 策略本身自带剪枝功能，无需额外设计限界函数即可避免搜索空间的指数级膨胀"}],"a":"B","exp":"分支限界法利用 BFS（或基于 BFS 变体的优先队列搜索）系统地遍历状态空间树，同时利用限界函数进行剪枝。限界函数的质量直接影响算法效率：上界越紧（对最大化问题而言越小且越接近真实值），就能越早地使活结点的上界小于等于当前最优值 V_{best}，从而触发剪枝，减少实际扩展的结点数。选项 A 错误，剪枝是在结点出队准备扩展前逐个判断的；选项 C 错误，正确的限界函数保证剪去的是不可能包含最优解的子树，不会破坏完备性；选项 D 错误，BFS 本身不具备剪枝能力，必须依赖限界函数。"},{"n":125,"t":"单选题","s":"在0/1背包问题的分支限界法中，若某结点的上界值不大于当前已知最优解，则该结点（ ）。","o":[{"k":"A","t":"必须继续扩展"},{"k":"B","t":"可以被剪枝"},{"k":"C","t":"一定是最优解"},{"k":"D","t":"需要放入队列等待"}],"a":"B","exp":"若结点上界不超过当前最优解，则该子树不可能产生更优解，可以安全剪枝。"},{"n":126,"t":"单选题","s":"采用分治法在无序序列中寻找第 $k$ 小元素，其平均时间复杂度为：","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n\\log n)$"},{"k":"C","t":"$O(n^2)$"},{"k":"D","t":"$O(\\log n)$"}],"a":"A","exp":"基于快速排序划分思想寻找第 k 小元素，每次只需递归处理一侧子序列，平均时间复杂度为 O(n)。"},{"n":127,"t":"单选题","s":"在二路归并排序的合并函数中，将两个长度均为 $m$ 的有序子数组合并为一个长度为 $2m$ 的有序数组时，关于元素比较次数的描述正确的是（ ）。","o":[{"k":"A","t":"最好情况下比较次数为 $m$，最坏情况下比较次数为 $2m - 1$"},{"k":"B","t":"最好情况下比较次数为 $m - 1$，最坏情况下比较次数为 $2m$"},{"k":"C","t":"无论何种情况，比较次数均严格等于 $2m - 1$"},{"k":"D","t":"最好情况下比较次数为 $0$，最坏情况下比较次数为 $m^2$"}],"a":"A","exp":"在合并两个长度为 m 的有序数组时，最好情况是一个数组的所有元素均小于另一个数组的所有元素，此时只需依次比较 m 次即可将一个数组耗尽，剩余元素直接追加，无需再比较，故最少比较 m次。最坏情况是两个数组的元素交替大小，每次比较只能确定一个元素的最终位置，直到最后剩下两个元素比较一次后，剩余一个元素直接放入，共需比较 2m - 1 次。选项 B 错估了边界条件；选项 C 忽略了最好情况；选项 D 混淆了其他排序的比较特征。"},{"n":128,"t":"单选题","s":"设计递归算法时，若原问题可以分解为多个规模更小的同类子问题，则下一步通常应（ ）。","o":[{"k":"A","t":"确定子问题的解如何组合成原问题的解"},{"k":"B","t":"立即删除所有子问题"},{"k":"C","t":"把所有子问题改为不同算法"},{"k":"D","t":"不再考虑递归出口"}],"a":"A","exp":"递归设计需要明确子问题解与原问题解之间的关系，即递归体。"},{"n":129,"t":"单选题","s":"用优先队列式分支限界法求解0/1背包问题时，优先队列中结点的优先级通常由（ ）决定。","o":[{"k":"A","t":"当前已装入物品的总重量"},{"k":"B","t":"当前已装入物品的总价值"},{"k":"C","t":"当前已装入物品的总价值加上剩余物品的上界估计值"},{"k":"D","t":"当前结点的深度"}],"a":"C","exp":"优先队列式分支限界法通常以结点的上界估计值作为优先级，优先扩展最有可能达到最优解的结点。"},{"n":130,"t":"单选题","s":"在0/1背包问题的分支限界法中，若某结点的上界值小于当前已找到的最优解，则该结点（ ）。","o":[{"k":"A","t":"继续扩展"},{"k":"B","t":"被剪支"},{"k":"C","t":"加入活结点表"},{"k":"D","t":"作为新的最优解"}],"a":"B","exp":"若结点的上界值小于当前最优解，说明该分支不可能产生更优解，因此被剪支。"},{"n":131,"t":"单选题","s":"对于序列 $[-2,1,-3,4,-1,2,1,-5,4]$，其最大连续子序列和为（ ）。","o":[{"k":"A","t":"4"},{"k":"B","t":"5"},{"k":"C","t":"6"},{"k":"D","t":"7"}],"a":"C","exp":"最大连续子序列为 [4,-1,2,1]，其和为 4-1+2+1=6，是全部连续子序列中的最大值。"},{"n":132,"t":"单选题","s":"在利用回溯法求解最大化目标的子集树问题（如 0/1 背包问题）时，除了约束函数触发的剪支外，还会使用限界函数进行“右剪支”（即剪去不选当前物品的分支）。假设当前已获价值为 $cv$，当前最优价值为 $bestv$，从第 $i+1$ 个物品到第 $n$ 个物品能获得的价值上界估计为 $bound(i)$。触发右剪支的条件是：","o":[{"k":"A","t":"$cv + bound(i) > bestv$"},{"k":"B","t":"$cv + bound(i) \\le bestv$"},{"k":"C","t":"$cv > bestv$"},{"k":"D","t":"$bound(i) \\le 0$"}],"a":"B","exp":"右剪支意味着我们决定“不选”当前物品，转而探索剩余的子树。在进入该子树之前，我们需要评估该子树中是否有可能产生比当前已知最优解 bestv更好的解。如果当前已获得的价值 cv 加上剩余物品所能提供的最大价值上界 bound(i) 仍然小于或等于当前最优价值 bestv（即 cv + bound(i) \\\\le bestv），说明即使在这个分支里做到最好，也无法更新最优解，因此可以直接剪去该右分支，B 正确。A 选项是继续搜索右分支的条件，而非剪支条件。C 选项忽略了已获价值可能本身就很大的情况，且不符合限界函数的定义。D 选项过于片面，仅在特定价值非负的情况下有意义，不具备通用性。"},{"n":133,"t":"单选题","s":"使用前缀和数组求最大连续子序列和时，若前缀和数组为 $S$，则子序列 $a_i,\\dots,a_j$ 的和可表示为（ ）。","o":[{"k":"A","t":"$S[j]+S[i-1]$"},{"k":"B","t":"$S[j]-S[i-1]$"},{"k":"C","t":"$S[i]-S[j]$"},{"k":"D","t":"$S[i-1]-S[j]$"}],"a":"B","exp":"前缀和定义 S[k]=\\\\sum_{t=1}^{k}a_t，因此区间和等于 S[j]-S[i-1]。"},{"n":134,"t":"单选题","s":"分支限界法中，若只记录当前最优值而不记录结点来源信息，可能导致？","o":[{"k":"A","t":"无法判断约束条件"},{"k":"B","t":"无法构造出对应的最优解向量"},{"k":"C","t":"限界函数失效"},{"k":"D","t":"活结点表无法清空"}],"a":"B","exp":"解向量需要通过搜索路径信息构造，若只记录最优值而不保存路径或父结点信息，最终只能得到最优值而难以得到具体解向量。"},{"n":135,"t":"单选题","s":"优先队列式分支限界法选择扩展结点的依据是（ ）。","o":[{"k":"A","t":"结点的深度"},{"k":"B","t":"结点的优先级"},{"k":"C","t":"结点的编号"},{"k":"D","t":"结点的入队时间"}],"a":"B","exp":"优先队列式分支限界法根据结点的优先级（通常由限界函数值决定）来选择当前最有利的结点作为扩展结点。"},{"n":136,"t":"单选题","s":"用回溯法求解 $n$ 皇后问题时，通常采用的解空间树类型是（ ）。","o":[{"k":"A","t":"子集树"},{"k":"B","t":"排列树"},{"k":"C","t":"满二叉树"},{"k":"D","t":"最小堆"}],"a":"B","exp":"n 皇后问题中每行皇后所在列互不相同，可看作列号的一个排列，因此解空间树为排列树。"},{"n":137,"t":"单选题","s":"穷举起点终点法求回文串个数时，判断一个子串是否为回文串通常需要（ ）。","o":[{"k":"A","t":"只比较首尾两个字符"},{"k":"B","t":"从两端向中间逐对比较字符"},{"k":"C","t":"只统计字符种类"},{"k":"D","t":"对子串排序后比较"}],"a":"B","exp":"回文串要求正读反读相同，需从两端向中间逐对比较字符是否相等。"},{"n":138,"t":"单选题","s":"在 $2^k \\times 2^k$ 的棋盘覆盖问题中，若预先指定的特殊方格（不可覆盖方格）位于棋盘的左上角象限，则在第一次分治划分时，L型骨牌应当放置在（ ）。","o":[{"k":"A","t":"左上角象限的中心边缘，覆盖其余三个象限各一个方格"},{"k":"B","t":"棋盘的正中心，覆盖右上角、左下角、右下角三个象限靠近中心的各一个方格"},{"k":"C","t":"棋盘的正中心，覆盖左上角、右上角、左下角三个象限靠近中心的各一个方格"},{"k":"D","t":"随机放置于除左上角象限外的任意位置"}],"a":"B","exp":"棋盘覆盖问题的核心思想是将大棋盘分为四个 2^{k-1} \\\\times 2^{k-1} 的小象限。已知特殊方格在左上角象限，那么其余三个象限（右上、左下、右下）都没有特殊方格。为了使这三个象限也能转化为带有特殊方格的子问题，必须在它们靠近棋盘正中心的交界处放置一个 L 型骨牌，使其恰好占据这三个象限各一个方格。这样，这三个被占据的方格就成为了各自象限的“新特殊方格”。选项 A 错误地覆盖了无特殊方格的区域；选项 C 错误地覆盖了已有特殊方格的左上角象限。"},{"n":139,"t":"单选题","s":"分支限界法在搜索解空间树时，与回溯法最本质的区别在于它采用的搜索策略是（ ）。","o":[{"k":"A","t":"深度优先搜索"},{"k":"B","t":"广度优先搜索"},{"k":"C","t":"随机搜索"},{"k":"D","t":"折半查找"}],"a":"B","exp":"分支限界法以广度优先或最小耗费（最大效益）优先的方式搜索解空间树，而回溯法采用深度优先搜索。"},{"n":140,"t":"单选题","s":"关于穷举起点终点法求解最大子段和问题，下列说法正确的是（）。","o":[{"k":"A","t":"该方法需要枚举所有可能的起点和终点，时间复杂度为 $O(n^3)$"},{"k":"B","t":"该方法枚举所有可能的起点和终点，若对每个子段单独求和，时间复杂度为 $O(n^3)$"},{"k":"C","t":"该方法只需枚举起点，不需要枚举终点"},{"k":"D","t":"该方法的时间复杂度一定优于分治法"}],"a":"B","exp":"穷举起点终点法需要枚举所有起点和终点，共 O(n^2) 个子段；若对每个子段单独求和，每次求和需要 O(n)时间，因此总时间复杂度为 O(n^3)。若使用前缀和优化，可将求和降为 O(1)，总复杂度为 O(n^2)。"},{"n":141,"t":"单选题","s":"队列式分支限界法扩展结点的顺序是？","o":[{"k":"A","t":"先进先出"},{"k":"B","t":"后进先出"},{"k":"C","t":"按结点值从小到大"},{"k":"D","t":"随机选择"}],"a":"A","exp":"队列式分支限界法使用队列作为活结点表，按先进先出原则选取下一个扩展结点。"},{"n":142,"t":"单选题","s":"在使用数学归纳法证明递归算法正确性时，假设算法对规模为 $n-1$ 的输入能正确求解。若某学生设计的递归函数中，当 $n=0$ 时直接返回一个固定常量，而当 $n \\geq 1$ 时调用自身处理规模 $n-1$ 的子问题并组合结果。关于该递归模型与数学归纳法的对应关系，下列分析正确的是？","o":[{"k":"A","t":"该递归模型完全符合数学归纳法结构，其中 $n=0$ 对应归纳基础，$n \\geq 1$的分支对应归纳步骤"},{"k":"B","t":"该递归模型缺少对 $n=1$ 的单独处理，因此无法完成从归纳基础到归纳步骤的过渡"},{"k":"C","t":"数学归纳法要求必须验证前两个基础情形（即 $n=0$ 和 $n=1$），该模型仅有一个边界条件，不符合归纳法原理"},{"k":"D","t":"递归调用处理规模 $n-1$ 意味着归纳假设应针对规模 $n+1$ 成立，该模型的归纳方向设置错误"}],"a":"A","exp":"在递归算法设计中，数学归纳法的基础情形（Base Case）对应递归的终止条件（边界条件），而归纳步骤（Inductive Step）对应将规模为 n 的问题转化为规模为 n-1 的子问题并利用归纳假设进行求解的过程。本题中 n=0 作为唯一边界条件是合法的，只要递推关系在 n \\\\geq 1 时能够将问题正确缩小至 n-1，就满足标准的第一数学归纳法结构。选项 B 错误，因为只要 n=1 能通过调用 n=0 得到正确结果，就不需要单独为 n=1 设置边界；选项 C 错误，第一数学归纳法只需验证一个基础情形即可；选项 D 错误，归纳假设针对 n-1 是为了推导 n 的正确性，而非针对 n+1。"},{"n":143,"t":"单选题","s":"某算法执行的基本操作次数满足递推关系 $T(n)=T(n-1)+n$，且 $T(1)=1$，则该算法的时间复杂度为（ ）。","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n\\log n)$"},{"k":"C","t":"$O(n^2)$"},{"k":"D","t":"$O(2^n)$"}],"a":"C","exp":"展开递推式可得 T(n)=1+2+\\\\cdots+n=\\\\frac{n(n+1)}{2}，其增长量级为 O(n^2)。"},{"n":144,"t":"单选题","s":"在建立递归模型时，特殊情况通常被用作（ ）。","o":[{"k":"A","t":"递归出口"},{"k":"B","t":"递归体"},{"k":"C","t":"循环条件"},{"k":"D","t":"函数返回值类型"}],"a":"A","exp":"特殊情况对应问题规模最小或可直接求解的情况，作为递归出口终止递归。"},{"n":145,"t":"单选题","s":"若分治法递推式为 $T(n)=2T(n/2)+n$，且 $T(1)=1$，则 $T(n)$ 等于：","o":[{"k":"A","t":"$n$"},{"k":"B","t":"$n\\log_2 n+n$"},{"k":"C","t":"$n^2$"},{"k":"D","t":"$2^n$"}],"a":"B","exp":"由主定理，a=2，b=2，f(n)=n，满足 f(n)=\\\\Theta(n^{\\\\log_b a})，故 T(n)=\\\\Theta(n\\\\log n)，代入 T(1)=1 可得 T(n)=n\\\\log_2 n+n。"},{"n":146,"t":"单选题","s":"递归算法设计中，原问题与子问题的关系式主要描述的是（ ）。","o":[{"k":"A","t":"如何由子问题的解构造原问题的解"},{"k":"B","t":"如何输出程序运行结果"},{"k":"C","t":"如何选择编程语言"},{"k":"D","t":"如何定义全局变量"}],"a":"A","exp":"递归体给出原问题与规模更小子问题之间的关系，用于由子问题解构造原问题解。"},{"n":147,"t":"单选题","s":"若某算法执行时间满足 $T(n)=3n^2+10n+5$，则其时间复杂度通常记为：","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n^2)$"},{"k":"C","t":"$O(n^3)$"},{"k":"D","t":"$O(1)$"}],"a":"B","exp":"时间复杂度取最高阶项并忽略常数系数，3n^2+10n+5 的最高阶项为 n^2，因此为 O(n^2)。"},{"n":148,"t":"单选题","s":"快速排序算法的平均时间复杂度为 $O(n \\log n)$，但在最坏情况下会退化为 $O(n^2)$。导致这种最坏情况发生的典型输入特征是（）。","o":[{"k":"A","t":"输入数组中的元素完全随机分布"},{"k":"B","t":"输入数组已经按升序或降序排列，且始终选择首元素或尾元素作为基准"},{"k":"C","t":"输入数组中存在大量重复元素，且使用了三路划分策略"},{"k":"D","t":"输入数组的长度恰好是 $2$ 的整数次幂"}],"a":"B","exp":"快速排序的效率高度依赖于基准元素能否将数组均匀划分。如果数组已经有序（或逆序），并且总是选择第一个（或最后一个）元素作为基准，那么每次划分都会产生一个规模为 0 和一个规模为 n-1 的子问题，递推式变为 T(n) = T(n-1) + O(n)，解为 O(n^2)。选项 A 是平均情况；选项 C 中三路划分正是为了解决重复元素导致的退化问题；选项 D 与快排的最坏情况无关，反而有利于归并排序的对齐。"},{"n":149,"t":"单选题","s":"二叉树的后序遍历递归算法中，对非空结点的访问顺序是？","o":[{"k":"A","t":"先访问根结点，再递归遍历左子树，最后递归遍历右子树"},{"k":"B","t":"先递归遍历左子树，再访问根结点，最后递归遍历右子树"},{"k":"C","t":"先递归遍历左子树，再递归遍历右子树，最后访问根结点"},{"k":"D","t":"先递归遍历右子树，再递归遍历左子树，最后访问根结点"}],"a":"C","exp":"后序遍历的顺序为左子树、右子树、根结点，因此先递归遍历左子树，再递归遍历右子树，最后访问根结点。"},{"n":150,"t":"单选题","s":"已知递归函数 $g(n)$ 定义为：$g(0)=1$，$g(n)=n\\cdot g(n-1)$，则 $g(4)$ 的值是（ ）。","o":[{"k":"A","t":"6"},{"k":"B","t":"12"},{"k":"C","t":"24"},{"k":"D","t":"120"}],"a":"C","exp":"由递归定义可得 g(4)=4\\\\cdot g(3)=4\\\\cdot3\\\\cdot g(2)=4\\\\cdot3\\\\cdot2\\\\cdot g(1)=4\\\\cdot3\\\\cdot2\\\\cdot1\\\\cdot g(0)=24。"},{"n":151,"t":"单选题","s":"若递归算法缺少递归出口，最可能导致的结果是（ ）。","o":[{"k":"A","t":"算法自动转为非递归"},{"k":"B","t":"无限递归，最终导致栈溢出"},{"k":"C","t":"算法结果一定正确"},{"k":"D","t":"算法时间复杂度降为 $O(1)$"}],"a":"B","exp":"递归出口用于终止递归，缺少时递归无法正常结束，会不断压栈并导致栈溢出。"},{"n":152,"t":"单选题","s":"快速排序在最坏情况下的时间复杂度为：","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n\\log n)$"},{"k":"C","t":"$O(n^2)$"},{"k":"D","t":"$O(\\log n)$"}],"a":"C","exp":"当每次划分都极不平衡（如基准为最大或最小元素）时，递推式为 T(n)=T(n-1)+O(n)，累加得 O(n^2)。"},{"n":153,"t":"单选题","s":"用回溯法求解0/1背包问题时，右剪支的条件通常是","o":[{"k":"A","t":"当前重量超过背包容量"},{"k":"B","t":"当前价值加上剩余物品价值上界不超过当前最优值"},{"k":"C","t":"当前价值小于0"},{"k":"D","t":"剩余物品重量为0"}],"a":"B","exp":"右剪支即不选当前物品的分支，若其价值上界不超过当前最优值，则剪去该分支。"},{"n":154,"t":"单选题","s":"对比二路归并排序和快速排序的时间复杂度特性，下列说法正确的是（ ）。","o":[{"k":"A","t":"两者的最坏时间复杂度均为 $O(n \\log n)$"},{"k":"B","t":"快速排序的最坏时间复杂度为 $O(n^2)$，而归并排序的最坏时间复杂度仍为 $O(n \\log n)$"},{"k":"C","t":"归并排序在任何情况下的实际运行时间都严格优于快速排序"},{"k":"D","t":"快速排序的平均时间复杂度为 $O(n \\log n)$，而归并排序的平均时间复杂度为 $O(n^2)$"}],"a":"B","exp":"二路归并排序无论输入数据的初始状态如何，其划分和合并过程都是固定的，时间复杂度始终为 O(n \\\\log n)。而快速排序的性能受基准选择和输入数据分布影响，最坏情况下（如已排序且选端点为基准）退化为 O(n^2)，但其平均时间复杂度为 O(n \\\\log n)，且由于常数因子小、缓存命中率高，实际应用中通常比归并排序更快。选项 A 错认了快排的最坏情况；选项 C 错认了实际运行效率；选项 D错认了归并排序的平均复杂度。"},{"n":155,"t":"单选题","s":"在分支限界法中，活结点表的数据结构选择直接决定了搜索策略。比较队列式（FIFO）分支限界法与优先队列式分支限界法，下列说法准确的是？","o":[{"k":"A","t":"队列式分支限界法总是比优先队列式分支限界法更快找到全局最优解"},{"k":"B","t":"优先队列式分支限界法根据限界函数的值决定下一个扩展结点，能更快地逼近最优解从而提升整体剪枝效率"},{"k":"C","t":"队列式分支限界法不需要设计限界函数，仅依靠 FIFO 队列即可自动实现最优解搜索"},{"k":"D","t":"优先队列式分支限界法本质上等同于深度优先搜索，只是每次选择深度最大的结点优先扩展"}],"a":"B","exp":"队列式分支限界法按照先进先出（FIFO）原则选择下一个扩展结点，相当于广度优先搜索（BFS），它不考虑结点的优劣程度；而优先队列式分支限界法根据每个结点的优先级（通常由限界函数计算得出，如最大上界优先）来选择下一个扩展结点，这种“最优化”导向使得算法能更快找到较优的可行解，进而收紧当前的界（V_{best}），导致更多的活结点因达不到新界而被剪枝，从而提升整体搜索效率。选项 A 过于绝对且通常不成立；选项 C 错误，队列式也需要限界函数来剪枝；选项 D 错误，优先队列式不是 DFS。"},{"n":156,"t":"单选题","s":"快速排序中，划分函数（Partition）的主要作用是：","o":[{"k":"A","t":"将序列中所有元素按大小排序"},{"k":"B","t":"以某个基准元素为界，将序列划分为左右两个子序列"},{"k":"C","t":"将序列均分为两个等长子序列"},{"k":"D","t":"找出序列中的最大元素"}],"a":"B","exp":"划分函数选取一个基准元素，经过一趟划分后，基准左侧元素均不大于基准，右侧元素均不小于基准，从而将原问题分解为两个子问题。"},{"n":157,"t":"单选题","s":"0/1 背包问题的动态规划递推式 $f(i,c)=\\max\\{f(i-1,c),f(i-1,c-w_i)+v_i\\}$ 中，第二个选项表示（ ）。","o":[{"k":"A","t":"不选第 $i$ 个物品时的最大价值"},{"k":"B","t":"选择第 $i$ 个物品时的最大价值"},{"k":"C","t":"选择第 $i$ 个物品但容量不变时的最大价值"},{"k":"D","t":"前 $i$ 个物品总重量不超过 $c$ 的方案数"}],"a":"B","exp":"第二项 f(i-1,c-w_i)+v_i 表示装入第 i 个物品后，剩余容量 c-w_i 由前 i-1 个物品取得最大价值，再加上第 i 个物品的价值。"},{"n":158,"t":"单选题","s":"用二进制表示法求解 $n$ 个元素的幂集问题，其时间复杂度为（ ）。","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n^2)$"},{"k":"C","t":"$O(2^n)$"},{"k":"D","t":"$O(n!)$"}],"a":"C","exp":"幂集共有 2^n 个子集，二进制表示法需枚举 0 到 2^n-1 共 2^n 个状态，故时间复杂度为 O(2^n)。"},{"n":159,"t":"单选题","s":"二分查找体现了分治法的哪种策略？","o":[{"k":"A","t":"将问题分解为多个规模相近的子问题分别求解"},{"k":"B","t":"每次只对其中一个子问题继续求解，舍弃其余子问题"},{"k":"C","t":"将问题分解后并行求解所有子问题"},{"k":"D","t":"将子问题的解逐步合并得到原问题的解"}],"a":"B","exp":"二分查找每次将查找区间缩小一半，只保留可能包含目标的那一半继续查找，属于分治法中的减治策略。"},{"n":160,"t":"单选题","s":"对于序列 $(-2,\\,11,\\,-4,\\,13,\\,-5,\\,-2)$，用穷举法求最大连续子序列和，其值为（ ）。","o":[{"k":"A","t":"18"},{"k":"B","t":"20"},{"k":"C","t":"22"},{"k":"D","t":"24"}],"a":"B","exp":"连续子序列 (11,-4,13) 的和为 20，是全部连续子序列中的最大值。"},{"n":161,"t":"单选题","s":"Hanoi 塔问题中，将 $n$ 个盘子从 A 柱借助 B 柱移动到 C 柱的递归算法，其递归出口是？","o":[{"k":"A","t":"$n=0$"},{"k":"B","t":"$n=1$"},{"k":"C","t":"$n=2$"},{"k":"D","t":"没有递归出口"}],"a":"B","exp":"Hanoi 问题的递归出口是只剩一个盘子时，直接将该盘子从起始柱移动到目标柱，即 n=1。"},{"n":162,"t":"单选题","s":"在使用分治策略设计归并排序算法时，开发者已经完成了将数组递归地划分为最小单元（分解），并将子单元有序合并（解决与合并）的逻辑编写。根据算法设计的基本步骤，如果在处理大规模数据时程序发生了栈溢出或内存耗尽，最可能在哪个步骤中被忽略？","o":[{"k":"A","t":"问题建模阶段未明确输入数据的类型"},{"k":"B","t":"确定递归基（边界条件）及评估资源消耗约束的阶段"},{"k":"C","t":"选择程序设计语言进行编码的阶段"},{"k":"D","t":"对输出结果进行格式化展示的阶段"}],"a":"B","exp":"算法设计的基本步骤通常包括：问题分析与建模、算法策略选择与设计（含确定边界条件）、算法描述、正确性与复杂度分析等。栈溢出是因为递归深度过大，内存耗尽可能因为合并时未合理管理临时空间。这些问题属于在设计阶段未充分考虑边界条件（如何时停止递归）以及对时间和空间复杂度（资源消耗约束）的评估不足。选项A、C、D均不是导致此类运行时资源崩溃的根本设计缺陷。"},{"n":163,"t":"单选题","s":"分支限界法中，剪支操作的主要目的是（ ）。","o":[{"k":"A","t":"增加搜索路径"},{"k":"B","t":"减少无效搜索，提高算法效率"},{"k":"C","t":"保证找到所有可行解"},{"k":"D","t":"改变解空间树的结构"}],"a":"B","exp":"剪支通过限界函数判断某些分支不可能包含最优解，从而剪去这些分支，减少搜索量，提高效率。"},{"n":164,"t":"单选题","s":"下列关于递归的说法中，正确的是（ ）。","o":[{"k":"A","t":"递归必须有递归出口，否则无法正确结束"},{"k":"B","t":"递归调用必须出现在函数最后一行"},{"k":"C","t":"递归程序一定比非递归程序效率高"},{"k":"D","t":"递归模型只能包含一个递归出口"}],"a":"A","exp":"递归模型通常由递归出口和递归体组成，若没有递归出口，递归过程无法正常终止；递归调用不要求位于函数最后一行，递归也不一定比非递归效率高，且递归出口可以不止一个。"},{"n":165,"t":"单选题","s":"用增量蛮力法求解 $n$ 个元素的全排列问题，其时间复杂度为（ ）。","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n^2)$"},{"k":"C","t":"$O(2^n)$"},{"k":"D","t":"$O(n!)$"}],"a":"D","exp":"全排列共有 n! 个排列，增量蛮力法逐个构造并输出所有排列，时间复杂度为 O(n!)。"},{"n":166,"t":"单选题","s":"基于归纳思想设计递归算法时，通常先考虑（ ）。","o":[{"k":"A","t":"规模最小或最简单的情况如何求解"},{"k":"B","t":"如何输出所有中间结果"},{"k":"C","t":"如何避免使用函数"},{"k":"D","t":"如何把递归改为循环"}],"a":"A","exp":"归纳思想从基本情况出发，再假设较小规模问题可解，构造较大规模问题的解。"},{"n":167,"t":"单选题","s":"借助前缀和数组求最大连续子序列和，设序列长度为 $n$，其时间复杂度为（ ）。","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n^2)$"},{"k":"C","t":"$O(n\\log n)$"},{"k":"D","t":"$O(n^3)$"}],"a":"B","exp":"前缀和可以在 O(1) 内得到任意区间和，但仍需枚举 O(n^2) 对起点和终点，故总时间复杂度为 O(n^2)。"},{"n":168,"t":"单选题","s":"用穷举起点终点法求最大连续子序列和，设序列长度为 $n$，其时间复杂度为（ ）。","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n\\log n)$"},{"k":"C","t":"$O(n^2)$"},{"k":"D","t":"$O(n^3)$"}],"a":"D","exp":"枚举起点和终点共 O(n^2) 对，若对每对区间再累加求和需 O(n)，总复杂度为 O(n^3)。"},{"n":169,"t":"单选题","s":"若一个算法在运行过程中所需的辅助空间大小不随问题规模 $n$ 变化而改变，则其空间复杂度通常记为（ ）。","o":[{"k":"A","t":"$O(1)$"},{"k":"B","t":"$O(n)$"},{"k":"C","t":"$O(n^2)$"},{"k":"D","t":"$O(\\log n)$"}],"a":"A","exp":"辅助空间为常量，不随问题规模变化，因此空间复杂度为 O(1)。"},{"n":170,"t":"单选题","s":"对于不带头结点的单链表，若 p 为空，则递归求表长的出口通常返回（ ）。","o":[{"k":"A","t":"0"},{"k":"B","t":"1"},{"k":"C","t":"-1"},{"k":"D","t":"p->data"}],"a":"A","exp":"空链表长度为 0，因此递归出口应返回 0。"},{"n":171,"t":"单选题","s":"第二数学归纳法与第一数学归纳法的主要区别是（ ）。","o":[{"k":"A","t":"第二数学归纳法在归纳步骤中假设所有小于 n 的情况都成立"},{"k":"B","t":"第二数学归纳法不需要基础情况"},{"k":"C","t":"第二数学归纳法只能证明递归出口"},{"k":"D","t":"第二数学归纳法不能用于递归算法证明"}],"a":"A","exp":"第二数学归纳法在证明 n 时假设所有小于 n 的正整数情况均成立，适合处理依赖多个子问题的递归。"},{"n":172,"t":"单选题","s":"在基于归纳思想设计寻找数组 $A[0..n-1]$ 中最大值的递归算法时，一种策略是假设已经知道前 $n-1$ 个元素 $A[0..n-2]$ 的最大值，然后将其与 $A[n-1]$ 比较得出整体最大值。另一种策略是将数组分为两半 $A[0..\\lfloor n/2 \\rfloor - 1]$和 $A[\\lfloor n/2 \\rfloor..n-1]$，分别求出两半的最大值后再进行比较。关于这两种基于归纳思想的递归策略，下列分析正确的是？","o":[{"k":"A","t":"第一种策略属于强归纳法，第二种策略属于弱归纳法，因此第二种策略的执行效率必然更高"},{"k":"B","t":"两种策略均利用了归纳假设，但第一种策略每次将问题规模减小 $1$，第二种策略每次将问题规模减半，两者在最坏情况下的时间复杂度均为 $O(n)$"},{"k":"C","t":"第二种策略由于划分了两个子问题，其递归调用的总次数多于第一种策略，因此第二种策略的时间复杂度为 $O(n \\log n)$"},{"k":"D","t":"第一种策略只能用于求最大值，不能用于求最小值；而第二种策略具有通用性，可用于任何满足交换律的归约操作"}],"a":"B","exp":"基于归纳思想的递归算法设计中，第一种策略对应弱归纳法（假设 n-1 成立推导 n），每次递归规模减 1，共需 n-1 次比较，时间复杂度为 O(n)。第二种策略对应分治归纳（假设规模减半的子问题成立来推导原问题），虽然递归树的深度变为 \\\\log_2 n，但每一层的比较次数总和仍与元素个数成正比，总比较次数同样为 n-1 次，时间复杂度依然是 O(n)。选项 A 错误，强弱归纳法并不直接决定执行效率的高低，且两者的渐近时间复杂度相同；选项 C 错误，第二种策略的时间复杂度不是 O(n \\\\log n)，因为其合并操作（一次比较）的时间复杂度为 O(1)，根据主定理可得 T(n) = 2T(n/2) + O(1) = O(n)；选项 D 错误，第一种策略同样可以用于求最小值或其他二元可归约操作。"},{"n":173,"t":"单选题","s":"在分支限界法中使用父结点指针构造解向量时，通常从哪个结点开始回溯？","o":[{"k":"A","t":"根结点"},{"k":"B","t":"当前最优解对应的叶结点"},{"k":"C","t":"第一个入队结点"},{"k":"D","t":"最后一个出队结点"}],"a":"B","exp":"最优解对应的叶结点保存了完整路径信息，从该叶结点沿父指针回溯到根结点即可构造解向量。"},{"n":174,"t":"单选题","s":"使用前缀和求最大连续子序列和时，若当前前缀和为 $S[j]$，要使区间和最大，应减去（ ）。","o":[{"k":"A","t":"前面最大的前缀和"},{"k":"B","t":"前面最小的前缀和"},{"k":"C","t":"当前前缀和"},{"k":"D","t":"最后一个前缀和"}],"a":"B","exp":"区间和为 S[j]-S[i-1]，固定 S[j] 时减去之前最小的前缀和可得到最大区间和。"},{"n":175,"t":"单选题","s":"在优先队列式分支限界法中，若使用最大堆来实现活结点表以求解最大化问题，堆的排序关键字应选择什么才能保证搜索效率最高？","o":[{"k":"A","t":"结点在状态空间树中的深度，深度越浅优先级越高"},{"k":"B","t":"结点限界函数计算出的收益上界，上界越大的结点优先级越高"},{"k":"C","t":"结点当前已获得的部分解的实际收益，实际收益越大的结点优先级越高"},{"k":"D","t":"随机分配的关键字，以保证搜索过程的均匀分布"}],"a":"B","exp":"优先队列式分支限界法的核心在于“最优化”导向的搜索。对于最大化问题，为了使算法尽快找到一个较大的可行解（从而收紧 V_{best} 以增强后续剪枝效果），应当优先扩展那些最有希望达到高收益的结点。因此，通常将限界函数计算出的收益上界作为最大堆的排序关键字，上界越大的结点优先级越高。选项 A 退化为 BFS；选项 C 仅看当前收益属于贪心短视，忽略了剩余潜力，不如上界准确；选项 D 无意义。"},{"n":176,"t":"单选题","s":"递归算法设计中，确定递归关系后还需重点考虑（ ）。","o":[{"k":"A","t":"递归出口和参数传递"},{"k":"B","t":"变量的命名规则"},{"k":"C","t":"注释的格式"},{"k":"D","t":"代码的行数"}],"a":"A","exp":"确定递归关系后，需要明确递归出口以保证终止，并合理设计参数传递以正确分解问题。"},{"n":177,"t":"单选题","s":"求编辑距离时，设 $dp[i][j]$ 表示将 $A$ 的前 $i$ 个字符转换为 $B$ 的前 $j$ 个字符的最少操作数。当 $A[i]\\ne B[j]$ 时，转移方程为（ ）。","o":[{"k":"A","t":"$dp[i][j]=1+\\min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1])$"},{"k":"B","t":"$dp[i][j]=1+\\max(dp[i-1][j],dp[i][j-1],dp[i-1][j-1])$"},{"k":"C","t":"$dp[i][j]=dp[i-1][j-1]$"},{"k":"D","t":"$dp[i][j]=dp[i-1][j]+dp[i][j-1]$"}],"a":"A","exp":"删除、插入、替换分别对应 dp[i-1][j]、dp[i][j-1]、dp[i-1][j-1]，当前字符不同时需加一次操作，因此取三者最小值加 1。"},{"n":178,"t":"单选题","s":"优先队列式分支限界法中，活结点表的组织方式通常采用（ ）。","o":[{"k":"A","t":"先进先出队列"},{"k":"B","t":"后进先出栈"},{"k":"C","t":"最小堆或最大堆"},{"k":"D","t":"链表"}],"a":"C","exp":"优先队列式分支限界法通常用堆来实现优先队列，按照结点的优先级（如限界函数值）选择扩展结点。"},{"n":179,"t":"单选题","s":"二路归并排序的合并函数在合并两个有序子序列时，为保证结果有序，每次应：","o":[{"k":"A","t":"比较两个子序列当前首元素，取较小者放入结果序列"},{"k":"B","t":"比较两个子序列当前尾元素，取较大者放入结果序列"},{"k":"C","t":"随机选取一个子序列的元素放入结果序列"},{"k":"D","t":"先将第一个子序列全部复制后再复制第二个子序列"}],"a":"A","exp":"合并函数通过比较两个有序子序列的当前首元素，每次取较小者输出，保证合并结果仍然有序。"},{"n":180,"t":"单选题","s":"设 $dp[i]$ 表示以第 $i$ 个元素结尾的最大连续子序列和，则状态转移方程为（ ）。","o":[{"k":"A","t":"$dp[i]=\\max(dp[i-1],a[i])$"},{"k":"B","t":"$dp[i]=\\max(dp[i-1]+a[i],a[i])$"},{"k":"C","t":"$dp[i]=dp[i-1]+a[i]$"},{"k":"D","t":"$dp[i]=\\max(dp[i-1],dp[i-1]+a[i])$"}],"a":"B","exp":"以 i 结尾的子序列要么接在前一个以 i-1 结尾的最优子序列之后，要么从 a[i] 重新开始，因此取 dp[i-1]+a[i] 与 a[i] 的较大值。"},{"n":181,"t":"单选题","s":"在求解整数拆分问题（将正整数 $n$ 拆分为至少两个正整数的和，使乘积最大）时，设 $dp[i]$ 表示正整数 $i$ 拆分后的最大乘积。对于 $n=4$，下列关于状态转移过程及最终结果的描述，正确的是：","o":[{"k":"A","t":"$dp[4] = \\max_{1 \\le j < 4} (j \\times (4-j))$，结果为 $4$"},{"k":"B","t":"$dp[4] = \\max_{1 \\le j < 4} (\\max(j \\times (4-j),\\; j \\times dp[4-j]))$，结果为 $4$"},{"k":"C","t":"$dp[4] = \\max_{1 \\le j < 4} (\\max(j \\times (4-j),\\; j \\times dp[4-j]))$，结果为 $6$"},{"k":"D","t":"$dp[4] = dp[2] \\times dp[2]$，结果为 $4$"}],"a":"B","exp":"整数拆分的状态转移需要考虑两部分：一部分是将 i 拆分为 j 和 i-j 后不再继续拆分（乘积为 j \\\\times (i-j)），另一部分是将 i-j 继续拆分（乘积为 j \\\\times dp[i-j]）。因此状态转移方程为 dp[i] = \\\\max_{1 \\\\le j < i} (\\\\max(j \\\\times (i-j),\\\\; j \\\\times dp[i-j]))。当 n=4 时，dp[2]=1，dp[3]=2，dp[4] 的最优拆分为 2+2，乘积为 2 \\\\times 2 = 4。选项 A 遗漏了继续拆分子问题的情况；选项 C 结果计算错误；选项 D 的状态转移形式不完整，且 dp[2]=1 会导致结果错误。"},{"n":182,"t":"单选题","s":"在动态规划中，下列关于状态转移方程的说法正确的是？","o":[{"k":"A","t":"状态转移方程描述了如何从子问题的最优解构造原问题的最优解"},{"k":"B","t":"状态转移方程必须使用递归方式实现"},{"k":"C","t":"状态转移方程只适用于线性问题"},{"k":"D","t":"状态转移方程与边界条件无关"}],"a":"A","exp":"状态转移方程刻画了状态之间的递推关系，即如何由子问题的最优解得到原问题的最优解。它可以用递归或迭代实现，适用于各类问题，且必须结合边界条件才能完整定义。"},{"n":183,"t":"单选题","s":"对比回溯法在求解“生成集合 $\\{1, 2, \\dots, n\\}$ 的所有子集”与“生成集合 $\\{1, 2, \\dots, n\\}$ 的所有全排列”时的解空间树结构。在不进行任何剪支的情况下，两棵树的叶子节点数量以及搜索树中总的节点访问规模（含内部节点和叶子节点）的数量级关系是：","o":[{"k":"A","t":"子集树叶子节点为 $2^n$，排列树叶子节点为 $n!$；当 $n \\ge 4$ 时，排列树的叶子节点数严格大于子集树"},{"k":"B","t":"子集树叶子节点为 $n!$，排列树叶子节点为 $2^n$；子集树的总节点数始终大于排列树"},{"k":"C","t":"两者的叶子节点数均为 $2^n$，但排列树的内部节点更多"},{"k":"D","t":"两者的叶子节点数均为 $n!$，但子集树的分支因子更小"}],"a":"A","exp":"子集树中每个元素有选或不选 2 种状态，n 个元素共有 2^n 个叶子节点。排列树中第 1 层有 n 种选择，第 2 层有 n-1 种，依此类推，共有 n!个叶子节点。比较 2^n 与 n!：当 n=1, 2,3 时，2^n \\\\ge n!（分别为 2>1, 4>2, 8>6）；但当 n=4 时，2^4 =16 < 4! =24，此后随着 n 增大，n! 的增长速度远快于 2^n，故当 n \\\\ge 4 时排列树的叶子节点数严格大于子集树，A 正确。B 选项将两者的叶子节点数完全说反了。C 和 D 选项均错误地认为两者的叶子节点数相同，违背了基本的组合数学常识。"},{"n":184,"t":"单选题","s":"在一个数字三角形中，从顶部出发，每次只能移动到下一行相邻的两个位置，求到达底边的最小路径和。设 $dp[i][j]$ 表示到达第 $i$ 行第 $j$ 列的最小路径和，则转移方程正确的是（ ）。","o":[{"k":"A","t":"$dp[i][j]=a[i][j]+\\max(dp[i-1][j-1],dp[i-1][j])$"},{"k":"B","t":"$dp[i][j]=a[i][j]+\\min(dp[i-1][j-1],dp[i-1][j])$"},{"k":"C","t":"$dp[i][j]=a[i][j]+dp[i-1][j-1]+dp[i-1][j]$"},{"k":"D","t":"$dp[i][j]=\\min(dp[i-1][j-1],dp[i-1][j])$"}],"a":"B","exp":"到达 (i,j) 只能来自上一行的 (i-1,j-1) 或 (i-1,j)，求最小路径和应取两者较小值再加上当前元素 a[i][j]。"},{"n":185,"t":"单选题","s":"下列问题中，最适合直接采用递归方法求解的是（ ）。","o":[{"k":"A","t":"求一个整数数组中所有元素之和"},{"k":"B","t":"求二叉树的高度"},{"k":"C","t":"交换两个整数的值"},{"k":"D","t":"判断一个整数是否为偶数"}],"a":"B","exp":"二叉树高度可自然地分解为左右子树高度的递归求解，具有明显的递归结构；其他选项通常可直接用循环或简单操作完成。"},{"n":186,"t":"单选题","s":"队列式分支限界法标准框架中，搜索开始时通常将哪个结点加入活结点队列？","o":[{"k":"A","t":"根结点"},{"k":"B","t":"第一个叶结点"},{"k":"C","t":"最后一个叶结点"},{"k":"D","t":"任意中间结点"}],"a":"A","exp":"分支限界法从解空间树的根结点开始搜索，初始活结点表通常只包含根结点。"},{"n":187,"t":"单选题","s":"用回溯法构造表达式问题（如给定数字集合，在每个数字前选择加号或减号使表达式值等于目标值）时，其解空间树通常为（ ）。","o":[{"k":"A","t":"排列树"},{"k":"B","t":"子集树"},{"k":"C","t":"最小生成树"},{"k":"D","t":"哈夫曼树"}],"a":"B","exp":"每个数字前有加号或减号两种选择，整体对应一棵子集树。"},{"n":188,"t":"单选题","s":"用分治法求解最大连续子序列和问题时，将序列从中间划分后，最大连续子序列和可能出现在：","o":[{"k":"A","t":"仅左半部分"},{"k":"B","t":"仅右半部分"},{"k":"C","t":"左半部分、右半部分或跨越中点"},{"k":"D","t":"仅跨越中点"}],"a":"C","exp":"分治法求解最大连续子序列和时，最优解要么完全在左半部分，要么完全在右半部分，要么跨越中点，三者取最大即可。"},{"n":189,"t":"单选题","s":"某开发团队正在设计一个复杂的图路由系统，需要频繁地在设计初期修改节点连接逻辑并与非技术背景的项目经理沟通。在选择算法描述方式时，以下哪项分析最为合理？","o":[{"k":"A","t":"应直接使用 C++ 代码描述，因为只有源代码能被编译器验证逻辑正确性"},{"k":"B","t":"应使用伪代码描述，因为它既具备类似代码的结构化特征便于程序员理解，又屏蔽了具体语法细节便于与非技术人员沟通"},{"k":"C","t":"应使用纯自然语言描述，因为自然语言的歧义性有助于激发更多的设计灵感"},{"k":"D","t":"应仅使用传统流程图描述，因为流程图是唯一能够表达循环和分支结构的工具"}],"a":"B","exp":"伪代码结合了自然语言的易读性和编程语言的结构性，非常适合在算法设计初期进行逻辑推演以及跨角色沟通。选项A中，直接用具体代码描述在设计初期过于繁琐且不利于非技术人员理解；选项C中，自然语言的“歧义性”是算法描述的致命缺点，算法要求确定性；选项D错误，除了流程图，伪代码、N-S图等都能表达循环和分支结构，且复杂图的流程图会变得极其庞大难以维护。"},{"n":190,"t":"单选题","s":"对序列 $\\{5, 1, 4, 2, 8\\}$ 进行升序排序。若分别采用简单选择排序和冒泡排序（均按标准算法实现：简单选择排序每趟在未排序区间找最小元素并与首元素交换；冒泡排序相邻比较逆序则交换，每趟将当前最大值沉底），在完成第一趟排序后，两个序列的状态分别是（ ）。","o":[{"k":"A","t":"简单选择排序：$\\{1, 5, 4, 2, 8\\}$；冒泡排序：$\\{1, 4, 2, 5, 8\\}$"},{"k":"B","t":"简单选择排序：$\\{1, 5, 4, 2, 8\\}$；冒泡排序：$\\{1, 2, 4, 5, 8\\}$"},{"k":"C","t":"简单选择排序：$\\{1, 2, 4, 5, 8\\}$；冒泡排序：$\\{1, 4, 2, 5, 8\\}$"},{"k":"D","t":"简单选择排序：$\\{1, 4, 2, 5, 8\\}$；冒泡排序：$\\{1, 5, 4, 2, 8\\}$"}],"a":"A","exp":"对于简单选择排序，第一趟在整个序列中寻找最小值 1（位于索引 1），将其与第一个位置（索引 0）的元素 5 交换，得到 \\\\{1, 5, 4, 2, 8\\\\}。对于冒泡排序，第一趟依次比较相邻元素并交换：比较 5 和 1，交换得 \\\\{1, 5, 4, 2, 8\\\\}；比较 5 和 4，交换得 \\\\{1, 4, 5, 2, 8\\\\}；比较 5 和 2，交换得 \\\\{1, 4, 2, 5, 8\\\\}；比较 5 和 8，不交换。最终第一趟结束后的序列为 \\\\{1, 4, 2, 5, 8\\\\}，最大值 8 已沉底。选项 B 的冒泡排序结果实际上是第二趟结束后的状态；选项 C 的简单选择排序结果是整个排序完成后的状态；选项 D 将两种排序的第一趟结果颠倒了。"},{"n":191,"t":"单选题","s":"将字符串 $\\text{cat}$ 转换为 $\\text{dog}$，允许插入、删除和替换一个字符，最少操作次数是（ ）。","o":[{"k":"A","t":"2"},{"k":"B","t":"3"},{"k":"C","t":"4"},{"k":"D","t":"5"}],"a":"B","exp":"可依次把 c 替换为 d、把 a 替换为 o、把 t 替换为 g，共 3 次操作，且长度相同的情况下至少需要 3 次替换。"},{"n":192,"t":"单选题","s":"使用分治法求解最大连续子序列和问题时，将数组从中间划分为左右两半。最大连续子序列和可能出现的位置不包括以下哪种情况的简单加和？（ ）","o":[{"k":"A","t":"完全位于左半部分的某个连续子序列"},{"k":"B","t":"完全位于右半部分的某个连续子序列"},{"k":"C","t":"跨越中点，由左半部分包含中点的最大后缀和与右半部分紧邻中点右侧的最大前缀和相加得到"},{"k":"D","t":"将左半部分的全局最大子序列和与右半部分的全局最大子序列和直接相加"}],"a":"D","exp":"分治法求解最大连续子序列和时，最优解只有三种可能：完全在左半部分、完全在右半部分、或者跨越中点。跨越中点的情况必须是从中点向左延伸的最大后缀和加上从中点向右延伸的最大前缀和（选项 C 描述正确）。选项 D 将左右两部分各自独立的最大子序列和直接相加是错误的，因为这两个子序列不一定相邻，更不一定能构成一个连续的跨越中点的子序列，这违背了“连续性”的约束条件。"},{"n":193,"t":"单选题","s":"用穷举法求解 $n$ 皇后问题，若枚举棋盘上所有可能的皇后放置方案，其搜索空间规模为（ ）。","o":[{"k":"A","t":"$O(n)$"},{"k":"B","t":"$O(n^2)$"},{"k":"C","t":"$O(n^n)$"},{"k":"D","t":"$O(n!)$"}],"a":"C","exp":"每行皇后可放在 n 列中的任意一列，共 n 行，故穷举方案数为 n^n，即搜索空间规模为 O(n^n)。"},{"n":194,"t":"单选题","s":"排列树解空间中叶子结点的个数为","o":[{"k":"A","t":"2^n"},{"k":"B","t":"n"},{"k":"C","t":"n!"},{"k":"D","t":"n^2"}],"a":"C","exp":"排列树对应n个元素的全排列，叶子结点数为n!。"},{"n":195,"t":"单选题","s":"用回溯法求解 $n$ 皇后问题时，判断第 $i$ 行皇后与第 $j$ 行皇后是否冲突，需要满足的条件不包括（ ）。","o":[{"k":"A","t":"两皇后不在同一列"},{"k":"B","t":"两皇后不在同一主对角线"},{"k":"C","t":"两皇后不在同一副对角线"},{"k":"D","t":"两皇后不在同一行"}],"a":"D","exp":"n 皇后问题按行放置皇后，每行只放一个，因此同一行冲突天然不存在，不需要额外判断。"},{"n":196,"t":"单选题","s":"分支限界法搜索解空间树时，每个活结点（ ）机会成为扩展结点。","o":[{"k":"A","t":"只有一次"},{"k":"B","t":"有两次"},{"k":"C","t":"有多次"},{"k":"D","t":"没有"}],"a":"A","exp":"在分支限界法中，每个活结点只有一次机会成为扩展结点，一旦成为扩展结点，就一次性产生其所有儿子结点。"},{"n":197,"t":"单选题","s":"下列描述中，最符合穷举法常用框架的是（ ）。","o":[{"k":"A","t":"先排序，再对有序序列二分查找"},{"k":"B","t":"遍历解空间中的每个候选解，判断其是否满足约束条件并更新最优解"},{"k":"C","t":"每次选择当前看起来最优的局部方案"},{"k":"D","t":"把原问题划分为重叠子问题并保存子问题结果"}],"a":"B","exp":"穷举法框架的核心是遍历解空间、对候选解进行约束判断并记录满足条件或更优的解。"},{"n":198,"t":"单选题","s":"对比使用伪代码和使用传统流程图来描述同一个包含多重嵌套条件和循环的复杂算法，以下哪项关于两者适用场景的分析是正确的？","o":[{"k":"A","t":"流程图在处理多重嵌套时更加清晰，因为图形化表示总能减少认知负担"},{"k":"B","t":"伪代码在处理多重嵌套时更具优势，因为它采用文本缩进结构，避免了流程图中连线交叉导致的“面条式”混乱"},{"k":"C","t":"两者在描述复杂逻辑时没有任何区别，完全取决于个人喜好"},{"k":"D","t":"流程图可以直接被编译器转化为机器码，而伪代码不行"}],"a":"B","exp":"当算法包含多重嵌套的条件和循环时，传统流程图会产生大量的箭头连线，极易造成交叉和视觉混乱（即“面条式”图表），降低可读性。伪代码通过文本的层级缩进来表达控制流，结构清晰，易于维护和修改，更适合描述复杂算法。选项A错误，流程图在简单逻辑下直观，但在复杂嵌套下反而增加认知负担；选项C错误，两者各有优劣和适用场景；选项D错误，流程图和伪代码都是人类可读的描述工具，都不能直接被编译器编译。"},{"n":199,"t":"单选题","s":"动态规划求解问题的正确步骤顺序是（ ）。","o":[{"k":"A","t":"定义状态→确定边界→建立状态转移方程→计算并构造最优解"},{"k":"B","t":"建立状态转移方程→定义状态→确定边界→计算并构造最优解"},{"k":"C","t":"定义状态→建立状态转移方程→确定边界→计算并构造最优解"},{"k":"D","t":"确定边界→定义状态→建立状态转移方程→计算并构造最优解"}],"a":"C","exp":"动态规划一般先划分阶段并定义状态，再建立状态转移方程，然后确定边界条件，最后自底向上计算并记录决策以构造最优解。"},{"n":200,"t":"单选题","s":"在使用回溯法求解 0/1 背包问题（目标为总重量不超过 $W$ 的前提下最大化总价值）时，为了尽早找到较优的解以提高右剪支的效率，通常会采用特定的搜索启发式策略。下列哪种预处理与搜索顺序的结合最能有效地提升回溯法的整体剪支性能？","o":[{"k":"A","t":"将物品按重量从小到大排序，优先搜索不选当前物品的分支"},{"k":"B","t":"将物品按单位重量价值（价值/重量）从大到小排序，优先搜索选择当前物品的分支（左分支）"},{"k":"C","t":"将物品按价值从大到小排序，优先搜索不选当前物品的分支（右分支）"},{"k":"D","t":"随机打乱物品顺序，交替搜索左分支和右分支以避免陷入局部最优"}],"a":"B","exp":"在 0/1 背包问题的回溯法中，尽早找到一个高价值的可行解可以显著提高 bestv 的值，从而使限界函数 cv + bound(i) \\\\le bestv 更容易成立，进而更频繁地触发右剪支。将物品按单位重量价值从大到小排序（贪心策略），并优先沿着“选择物品”的左分支向下搜索，能够最快地到达一个高质量的叶子节点，获得一个接近最优解的初始 bestv。这是经典的回溯法优化手段，B 正确。A 选项按重量排序无法保证快速获得高价值解。C 选项仅按价值排序忽略了重量约束，可能导致很快超重而无法形成好的可行解，且优先右分支会延迟找到好解。D 选项的随机化破坏了贪心启发的确定性优势，不利于系统性剪支。"},{"n":201,"t":"多选题","s":"设计递归算法时，确定递归出口需要考虑的因素包括（ ）。","o":[{"k":"A","t":"问题规模缩小到何种程度时可直接求解"},{"k":"B","t":"递归调用的参数是否最终会趋向递归出口"},{"k":"C","t":"递归出口是否覆盖所有可直接求解的边界情况"},{"k":"D","t":"递归出口必须放在递归体之后"}],"a":"ABC","exp":"递归出口应覆盖可直接求解的边界情况，并保证递归调用参数逐步趋向出口，从而避免无限递归。递归出口在代码中的位置不固定，可放在递归体之前或之后。"},{"n":202,"t":"多选题","s":"关于动态规划与分治法的比较，下列说法正确的有（ ）。","o":[{"k":"A","t":"两者都要求问题具有最优子结构"},{"k":"B","t":"分治法的子问题通常相互独立"},{"k":"C","t":"动态规划的子问题允许重叠"},{"k":"D","t":"动态规划一定比递归算法效率低"}],"a":"ABC","exp":"动态规划和分治法都基于最优子结构；分治子问题独立，动态规划子问题重叠；动态规划通过避免重复计算通常效率更高，故 D 错误。"},{"n":203,"t":"多选题","s":"分支限界法与回溯法的区别包括（ ）。","o":[{"k":"A","t":"搜索方式不同"},{"k":"B","t":"活结点存储方式不同"},{"k":"C","t":"目标侧重可能不同"},{"k":"D","t":"两者完全等价且无差别"}],"a":"ABC","exp":"两者在搜索方式、活结点组织、目标侧重等方面存在差异，并非完全等价。"},{"n":204,"t":"多选题","s":"在算法设计的基本步骤中，通常包括下列哪些环节？（ ）","o":[{"k":"A","t":"理解问题并建立模型"},{"k":"B","t":"选择或设计算法策略"},{"k":"C","t":"描述算法并分析其正确性和效率"},{"k":"D","t":"直接跳过验证并投入运行"}],"a":"ABC","exp":"算法设计通常包括问题理解、模型建立、算法设计、描述、正确性与效率分析等；跳过验证不符合严谨设计流程。"},{"n":205,"t":"多选题","s":"关于分支限界法的基本思想，下列说法正确的有？","o":[{"k":"A","t":"分支限界法是一种在问题的解空间树上进行搜索的算法"},{"k":"B","t":"分支限界法通过限界函数（上界或下界）来剪去不可能包含最优解的分支"},{"k":"C","t":"分支限界法一定能在多项式时间内求出最优解"},{"k":"D","t":"分支限界法常用于求解组合优化问题，如0-1背包问题"}],"a":"ABD","exp":"分支限界法在解空间树上搜索，利用限界函数剪枝，广泛用于组合优化问题。其最坏时间复杂度通常为指数级，不能保证多项式时间，故C错误。"},{"n":206,"t":"多选题","s":"关于算法的时间复杂度和空间复杂度，下列说法正确的有（ ）。","o":[{"k":"A","t":"时间复杂度通常表示为输入规模 $n$ 的函数"},{"k":"B","t":"空间复杂度只包括输入数据所占空间"},{"k":"C","t":"渐进时间复杂度关注 $n$ 增大时运行时间的增长趋势"},{"k":"D","t":"原地算法的辅助空间通常为 $O(1)$"}],"a":"ACD","exp":"空间复杂度包括输入、辅助变量和递归栈等空间；原地算法辅助空间通常为 O(1)。"},{"n":207,"t":"多选题","s":"关于伪代码的描述，下列说法正确的有（ ）。","o":[{"k":"A","t":"伪代码介于自然语言和程序设计语言之间"},{"k":"B","t":"伪代码便于表达算法逻辑，不强调具体语法细节"},{"k":"C","t":"伪代码通常不能被计算机直接执行"},{"k":"D","t":"伪代码必须严格遵循某一种编程语言的语法"}],"a":"ABC","exp":"伪代码用于清晰表达算法思想，语法相对灵活，通常不能直接由计算机执行，也不要求严格遵循某种编程语言。"},{"n":208,"t":"多选题","s":"关于分治法与递归的关系，下列说法正确的有？","o":[{"k":"A","t":"分治法通常借助递归实现"},{"k":"B","t":"递归算法不一定采用分治思想"},{"k":"C","t":"分治法也可用迭代方式实现"},{"k":"D","t":"分治法必须使用递归且不能迭代"}],"a":"ABC","exp":"分治常用递归实现，但递归不一定是分治；部分分治算法也可用迭代或栈模拟实现。"},{"n":209,"t":"多选题","s":"分支限界法求解最优化问题时，活结点表可能采用（ ）。","o":[{"k":"A","t":"FIFO队列"},{"k":"B","t":"优先队列"},{"k":"C","t":"最小堆"},{"k":"D","t":"邻接矩阵"}],"a":"ABC","exp":"活结点表可用FIFO队列、优先队列、最小堆等结构组织；邻接矩阵是图的存储结构。"},{"n":210,"t":"多选题","s":"关于 Hanoi 塔问题的递归求解，下列说法正确的有（ ）。","o":[{"k":"A","t":"当盘子数 $n=1$ 时，可以直接将该盘从起始柱移动到目标柱"},{"k":"B","t":"当 $n>1$ 时，可以先将上面 $n-1$ 个盘从起始柱移动到辅助柱"},{"k":"C","t":"当 $n>1$ 时，再将最大的盘从起始柱移动到目标柱"},{"k":"D","t":"Hanoi 塔问题不能用递归方法求解"}],"a":"ABC","exp":"Hanoi 塔问题的递归思路是：先将 n-1 个盘借助目标柱移动到辅助柱，再将最大盘移动到目标柱，最后将 n-1 个盘借助起始柱移动到目标柱。n=1 时直接移动。"},{"n":211,"t":"多选题","s":"下列问题中，适合用穷举法求解的有（ ）。","o":[{"k":"A","t":"求100以内的所有完数"},{"k":"B","t":"找出满足a+b=c且a,b,c均为1~20整数的所有三元组"},{"k":"C","t":"求解大规模线性规划的最优解"},{"k":"D","t":"判断一个较小范围内是否存在满足特定条件的整数解"}],"a":"ABD","exp":"小范围整数枚举、完数、三元组问题适合穷举；大规模线性规划通常用单纯形法等专门算法，不适合穷举。"},{"n":212,"t":"多选题","s":"在设计最大连续子序列和的动态规划算法时，需要考虑的要素包括（ ）。","o":[{"k":"A","t":"状态定义：$dp[i]$ 表示以第 $i$ 个元素结尾的最大和"},{"k":"B","t":"状态转移方程"},{"k":"C","t":"边界条件与初始值"},{"k":"D","t":"计算顺序：按 $i$ 从小到大递推"}],"a":"ABCD","exp":"动态规划算法设计需要明确状态定义、状态转移方程、边界条件和计算顺序，四者缺一不可。"},{"n":213,"t":"多选题","s":"关于分支限界法中的限界函数，下列说法正确的有（ ）。","o":[{"k":"A","t":"用于判断是否剪枝"},{"k":"B","t":"可提高算法效率"},{"k":"C","t":"通常需要给出上界或下界估计"},{"k":"D","t":"限界函数越复杂越好"}],"a":"ABC","exp":"限界函数用于剪枝并估计界值，能提高效率；但并非越复杂越好，需要兼顾计算开销。"},{"n":214,"t":"多选题","s":"关于递归算法执行过程，下列说法正确的有（ ）。","o":[{"k":"A","t":"递归调用时会为每层调用分配相应的栈空间"},{"k":"B","t":"递归返回时通常按照后进先出的顺序逐层返回"},{"k":"C","t":"递归过程中形参和局部变量通常随每层调用独立保存"},{"k":"D","t":"递归调用层次越深，一定越节省存储空间"}],"a":"ABC","exp":"递归执行依赖系统栈保存每层调用的现场信息，返回时按后进先出顺序进行；每层调用的形参和局部变量通常相互独立。递归层次越深，一般占用栈空间越多，而不是越节省。"},{"n":215,"t":"多选题","s":"使用分支限界法时，为提高效率可采取的措施有（ ）。","o":[{"k":"A","t":"设计较好的限界函数"},{"k":"B","t":"尽早剪枝"},{"k":"C","t":"合理组织活结点表"},{"k":"D","t":"完全枚举所有结点且不剪枝"}],"a":"ABC","exp":"较好的限界函数、尽早剪枝、合理组织活结点表均有助于提高分支限界法效率。"},{"n":216,"t":"多选题","s":"动态规划求解最大连续子序列和时，下列状态转移写法正确的有（ ）。","o":[{"k":"A","t":"$dp[i] = \\max(dp[i-1] + a[i], a[i])$"},{"k":"B","t":"$dp[i] = a[i] + \\max(dp[i-1], 0)$"},{"k":"C","t":"$dp[i] = \\max(dp[i-1], a[i])$"},{"k":"D","t":"$dp[i] = a[i] + dp[i-1]$（当 dp[i-1] < 0 时不重新开始）"}],"a":"AB","exp":"A 与 B 等价，均表示若前一项为负则从当前元素重新开始；C 未累加当前元素，D 未在 dp[i-1] < 0 时重置，均错误。"},{"n":217,"t":"多选题","s":"关于分治法的基本思想，下列说法正确的有？","o":[{"k":"A","t":"将原问题分解为若干个规模较小的子问题"},{"k":"B","t":"子问题与原问题形式相同，可递归求解"},{"k":"C","t":"将各子问题的解合并得到原问题的解"},{"k":"D","t":"分治法一定比直接求解效率高"}],"a":"ABC","exp":"分治法三步为分解、递归求解、合并；效率取决于子问题平衡性与合并代价，并非必然优于直接求解。"},{"n":218,"t":"多选题","s":"影响递归算法递归深度的因素包括（ ）。","o":[{"k":"A","t":"问题规模 $n$ 的大小"},{"k":"B","t":"每次递归调用时问题规模缩小的程度"},{"k":"C","t":"递归出口的位置和条件"},{"k":"D","t":"源程序文件的存储路径"}],"a":"ABC","exp":"递归深度与问题规模、规模缩小速度以及递归出口条件有关。源程序文件存储路径不会影响递归深度。"},{"n":219,"t":"多选题","s":"关于穷举法（蛮力法），下列说法正确的有：","o":[{"k":"A","t":"穷举法适用于解空间有限且可枚举的问题"},{"k":"B","t":"穷举法一定能保证找到最优解"},{"k":"C","t":"穷举法的时间复杂度通常较高"},{"k":"D","t":"穷举法不需要遍历所有候选解即可得出结论"}],"a":"ABC","exp":"穷举法通过遍历所有候选解来求解，解空间有限时可保证找到最优解，但时间复杂度通常较高。选项D与穷举法基本思想矛盾。"},{"n":220,"t":"多选题","s":"关于穷举法和分治法的比较，下列说法正确的有：","o":[{"k":"A","t":"穷举法通过枚举所有候选解来求解问题"},{"k":"B","t":"分治法通过将问题分解为子问题来降低求解难度"},{"k":"C","t":"对于同一问题，分治法通常比穷举法更高效"},{"k":"D","t":"穷举法和分治法都不能保证找到问题的正确解"}],"a":"ABC","exp":"穷举法枚举所有解，分治法分解求解后合并；分治法通常能降低时间复杂度。两种方法在解空间完整枚举或正确分解的前提下都能保证正确性。"},{"n":221,"t":"多选题","s":"关于最大连续子序列和问题，下列说法正确的有（ ）。","o":[{"k":"A","t":"该问题可以用动态规划在 $O(n)$ 时间内求解"},{"k":"B","t":"$dp[i]$ 表示以第 $i$ 个元素结尾的最大连续子序列和"},{"k":"C","t":"该问题的最优解一定包含序列的第一个元素"},{"k":"D","t":"该问题的最终答案是所有 $dp[i]$ 中的最大值"}],"a":"ABD","exp":"最大连续子序列和可用动态规划在线性时间求解，dp[i] 定义为以第 i 个元素结尾的最大和，最终取所有 dp[i] 的最大值；最优解不一定包含第一个元素，故 C 错误。"},{"n":222,"t":"多选题","s":"穷举法适用于下列哪些场景（ ）。","o":[{"k":"A","t":"解空间规模较小且可以明确界定"},{"k":"B","t":"需要验证某个命题在有限范围内是否成立"},{"k":"C","t":"作为其他算法的基准用于验证正确性"},{"k":"D","t":"解空间规模极大且无任何约束可利用时仍优先选用"}],"a":"ABC","exp":"穷举法适合小规模、可界定解空间、验证性场景或作为基准；解空间极大且无约束时穷举不可行，应选择更高效算法。"},{"n":223,"t":"多选题","s":"使用回溯法求解 $n$ 皇后问题时，下列属于合法剪枝条件的有？","o":[{"k":"A","t":"当前列已被占用"},{"k":"B","t":"当前位置与已有皇后在同一主对角线"},{"k":"C","t":"当前位置与已有皇后在同一副对角线"},{"k":"D","t":"当前行编号为偶数"}],"a":"ABC","exp":"n皇后问题要求任意两个皇后不同列、不同主对角线、不同副对角线，因此A、B、C均为剪枝条件；行编号奇偶性与合法性无关。"},{"n":224,"t":"多选题","s":"关于分治法及其典型应用，下列说法正确的有：","o":[{"k":"A","t":"分治法的基本思想是将原问题分解为若干规模较小的子问题，分别求解后合并"},{"k":"B","t":"二路归并排序是分治法的典型应用，其合并操作是算法的关键步骤"},{"k":"C","t":"快速排序通过选取基准元素将数组划分为两部分，体现了分治思想"},{"k":"D","t":"分治法分解出的子问题必须与原问题完全相同且不能独立求解"}],"a":"ABC","exp":"分治法将问题分解为规模更小的同类子问题，独立求解后合并；归并排序和快速排序都是典型的分治算法。选项D中子问题应可独立求解。"},{"n":225,"t":"多选题","s":"关于回溯法的基本思想，下列说法正确的有（ ）。","o":[{"k":"A","t":"回溯法是一种系统地搜索问题解的方法"},{"k":"B","t":"回溯法在搜索过程中动态产生解空间树"},{"k":"C","t":"回溯法在任一时刻只保存从根到当前结点的路径"},{"k":"D","t":"回溯法必须遍历整个解空间树"}],"a":"ABC","exp":"回溯法系统搜索解，动态产生解空间树，只保存当前路径。D项错误，因为剪枝可以避免遍历整个解空间树。"},{"n":226,"t":"多选题","s":"设计分支限界法限界函数时，通常需要考虑？","o":[{"k":"A","t":"问题是最小化还是最大化"},{"k":"B","t":"限界值计算是否足够快速"},{"k":"C","t":"限界函数是否能够有效区分有希望和无希望的结点"},{"k":"D","t":"限界函数必须精确等于子树最优解"}],"a":"ABC","exp":"限界函数需根据优化方向给出上界或下界，计算应快速且能有效剪枝；不要求精确等于子树最优解，否则代价过高。"},{"n":227,"t":"多选题","s":"关于动态规划算法，下列说法正确的有（）。","o":[{"k":"A","t":"动态规划把原问题分解为若干子问题，先求解子问题"},{"k":"B","t":"动态规划要求问题具有最优子结构性质"},{"k":"C","t":"动态规划的子问题必须相互独立，不能重叠"},{"k":"D","t":"动态规划通常需要保存已解决的子问题的答案"}],"a":"ABD","exp":"动态规划的核心是分解子问题、最优子结构和重叠子问题，并保存子问题答案避免重复计算；子问题相互独立是分治法的特征，故 C 错误。"},{"n":228,"t":"多选题","s":"关于算法与程序的关系，下列说法正确的有哪些？","o":[{"k":"A","t":"算法是解决问题的步骤"},{"k":"B","t":"程序是算法的具体实现"},{"k":"C","t":"一个算法只能对应一个程序"},{"k":"D","t":"同一个算法可以用不同语言实现"}],"a":"ABD","exp":"算法是解决问题的步骤，程序是算法的具体实现；同一个算法可以用不同程序设计语言实现，因此一个算法不一定只对应一个程序。"},{"n":229,"t":"多选题","s":"一个问题适合采用分治法求解，通常需要满足的条件有？","o":[{"k":"A","t":"问题可分解为规模较小的同类子问题"},{"k":"B","t":"子问题可独立求解"},{"k":"C","t":"子问题的解可合并为原问题的解"},{"k":"D","t":"子问题之间必须存在大量公共重叠部分"}],"a":"ABC","exp":"分治法要求可分解、子问题独立、可合并；若子问题大量重叠，通常更适合动态规划。"},{"n":230,"t":"多选题","s":"关于回溯法中的剪枝函数，下列说法正确的有？","o":[{"k":"A","t":"约束函数用于剪去不满足约束条件的子树"},{"k":"B","t":"限界函数用于剪去不可能产生最优解的子树"},{"k":"C","t":"剪枝函数可以降低搜索空间规模"},{"k":"D","t":"剪枝函数会改变问题的解空间"}],"a":"ABC","exp":"约束函数和限界函数都是剪枝函数，可减少无效搜索；剪枝不改变原问题的解空间，只是避免搜索不可能产生解或最优解的分支。"},{"n":231,"t":"多选题","s":"关于递归算法时间复杂度分析，下列说法正确的有（ ）。","o":[{"k":"A","t":"递归树方法可以通过逐层求和估算时间复杂度"},{"k":"B","t":"主定理适用于所有递归式"},{"k":"C","t":"代入法可以用于验证递归式的解"},{"k":"D","t":"递归式 $T(n)=T(n-1)+1$ 的解为 $\\Theta(n)$"}],"a":"ACD","exp":"主定理只适用于特定形式递归式；递归树、代入法均为常用分析方法。"},{"n":232,"t":"多选题","s":"关于穷举法与搜索算法的关系，下列说法正确的有（ ）。","o":[{"k":"A","t":"深度优先搜索可以看作一种带系统枚举顺序的穷举"},{"k":"B","t":"广度优先搜索按层枚举状态，也属于穷举思想的应用"},{"k":"C","t":"回溯法在穷举基础上加入剪枝，可减少无效枚举"},{"k":"D","t":"分支限界法与穷举法完全无关"}],"a":"ABC","exp":"DFS、BFS都是系统枚举解空间的搜索方式；回溯法通过剪枝优化穷举；分支限界法也是在搜索空间上加入限界剪枝，与穷举思想相关，故D错误。"},{"n":233,"t":"多选题","s":"关于递归与栈的关系，下列说法正确的有（ ）。","o":[{"k":"A","t":"递归调用依赖系统栈保存返回地址和局部变量"},{"k":"B","t":"可以用显式栈模拟递归过程"},{"k":"C","t":"递归深度与系统栈空间使用密切相关"},{"k":"D","t":"递归调用不需要任何栈结构支持"}],"a":"ABC","exp":"递归调用依赖系统调用栈保存现场，递归深度越大栈空间使用越多；也可以用显式栈模拟递归过程。因此递归需要栈结构支持。"},{"n":234,"t":"多选题","s":"关于回溯法的基本思想，下列说法正确的有？","o":[{"k":"A","t":"回溯法按深度优先方式搜索解空间树"},{"k":"B","t":"回溯法在搜索过程中可以剪枝"},{"k":"C","t":"回溯法一定能找到所有可行解"},{"k":"D","t":"回溯法不需要记录当前搜索路径"}],"a":"ABC","exp":"回溯法采用深度优先搜索，并通过剪枝提高效率；在完整搜索解空间且不遗漏的情况下可以找到所有可行解，同时需要记录当前路径以便回溯。"},{"n":235,"t":"多选题","s":"设计递归算法时，通常需要满足的条件包括（ ）。","o":[{"k":"A","t":"存在递归出口，即最小规模问题可以直接求解"},{"k":"B","t":"原问题可以分解为规模更小的同类子问题"},{"k":"C","t":"递归调用必须使问题规模最终趋向递归出口"},{"k":"D","t":"递归过程中必须使用全局变量保存所有中间结果"}],"a":"ABC","exp":"递归算法设计一般要求有递归出口、问题可分解为同类子问题，并且递归调用能使问题规模不断缩小并最终到达出口。全局变量并非递归的必要条件。"},{"n":236,"t":"多选题","s":"下列哪些属于算法应具备的基本特征？（ ）","o":[{"k":"A","t":"有穷性"},{"k":"B","t":"确定性"},{"k":"C","t":"可行性"},{"k":"D","t":"无限循环性"}],"a":"ABC","exp":"算法通常应具有有穷性、确定性、可行性、输入和输出等特征；无限循环性违背有穷性。"},{"n":237,"t":"多选题","s":"下列哪些因素可能影响算法实际运行时间？","o":[{"k":"A","t":"输入规模"},{"k":"B","t":"输入数据的具体分布"},{"k":"C","t":"编程语言和编译优化"},{"k":"D","t":"算法的渐进复杂度"}],"a":"ABCD","exp":"实际运行时间受输入规模、数据分布、实现环境和算法复杂度等多种因素影响。"},{"n":238,"t":"多选题","s":"回溯法的递归算法框架中通常包含的步骤有（ ）。","o":[{"k":"A","t":"判断是否到达叶子结点"},{"k":"B","t":"遍历当前结点的所有子结点"},{"k":"C","t":"对每个子结点进行剪枝判断"},{"k":"D","t":"对每个可行子结点递归搜索"}],"a":"ABCD","exp":"回溯法递归框架包括：判断是否到达叶子结点、遍历子结点、剪枝判断、递归搜索可行子结点。四个选项均正确。"},{"n":239,"t":"多选题","s":"在分支限界法中，限界函数的作用包括？","o":[{"k":"A","t":"估计当前结点所代表子树中可能达到的最优解值"},{"k":"B","t":"剪去不可能产生最优解的子树"},{"k":"C","t":"保证算法一定能在多项式时间内结束"},{"k":"D","t":"提高搜索效率，减少无效搜索"}],"a":"ABD","exp":"限界函数用于估计子树最优解上界或下界，从而剪枝并提高效率，但不能保证多项式时间，最坏情况仍可能指数级。"},{"n":240,"t":"多选题","s":"关于穷举法（枚举法）的基本思想，下列说法正确的有（ ）。","o":[{"k":"A","t":"穷举法通过遍历问题所有可能的解空间来寻找满足条件的解"},{"k":"B","t":"穷举法一定能找到问题的最优解，前提是解空间被完整枚举"},{"k":"C","t":"穷举法的时间复杂度通常与解空间规模无关"},{"k":"D","t":"穷举法实现简单，但往往效率较低，需要结合剪枝等优化手段"}],"a":"ABD","exp":"穷举法完整遍历解空间，若解空间有限且完整枚举，可保证找到最优解；其时间复杂度通常随解空间规模增长而增大，故C错误；实现简单但效率低，常需剪枝优化。"},{"n":241,"t":"判断题","s":"一个递归算法如果没有正确的终止条件，将会导致无限递归，通常会引起栈溢出。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"答案解析：递归算法是通过自身调用来解决问题的。如果没有终止条件，函数会不断地调用自身，每次调用都会在程序的栈空间中占用一定的内存来保存当前函数的状态（包括局部变量、返回地址等）。随着递归的不断进行，栈空间最终会被耗尽，导致栈溢出。"},{"n":242,"t":"判断题","s":"平均时间复杂度是指算法在所有可能输入下的运行时间的算术平均值。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"平均时间复杂度通常按输入分布对运行时间加权求平均，反映一般情况下的性能。"},{"n":243,"t":"判断题","s":"尾递归是指递归调用是函数执行的最后一个操作，某些编译器可对其进行优化。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"尾递归调用后无其他操作，可复用当前栈帧，部分编译器支持尾递归优化。"},{"n":244,"t":"判断题","s":"分支限界法中的优先队列是按照节点在解空间树中的深度来确定优先级的。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：在分支限界法中，优先队列的优先级通常是根据限界函数计算出的节点对应的部分解的上界或下界来确定的，而不是根据节点在解空间树中的深度。这样可以优先搜索那些更有可能产生最优解的分支。"},{"n":245,"t":"判断题","s":"分治法可以用来解决0/1背包问题。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：分治法不适合用来解决 0/1 背包问题，核心原因是 0/1 背包的子问题不满足分治法的核心要求 ——子问题独立性。"},{"n":246,"t":"判断题","s":"递归算法的执行过程通常体现为先逐层分解入栈，再逐层求值出栈。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"递归调用时先不断分解并保存现场，到达递归出口后，再按后进先出的顺序逐层返回并计算结果。"},{"n":247,"t":"判断题","s":"分治法与动态规划都要求子问题相互独立，因此两者可以互相替代。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"分治法要求子问题独立，动态规划适用于子问题重叠的情况，两者适用场景不同。"},{"n":248,"t":"判断题","s":"回溯法的解空间树中，每个结点代表问题的一个可能的部分解。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"解空间树的结点对应搜索过程中形成的部分解状态，根结点为空解，叶子结点对应完整解。"},{"n":249,"t":"判断题","s":"所有能用动态规划解决的问题，都可以用分治法解决，只是时间复杂度更高。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"分治法要求子问题相互独立，而有些动态规划问题的子问题高度重叠，分治法会因重复计算导致时间复杂度极高，甚至无法实用。"},{"n":250,"t":"判断题","s":"算法是求解问题的一系列计算步骤。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对"},{"n":251,"t":"判断题","s":"图的深度优先遍历和广度优先遍历，本质上都是基于蛮力法思路。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"答案解析："},{"n":252,"t":"判断题","s":"分支限界法和回溯法一样，在搜索解空间树时都会遍历所有节点。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：分支限界法和回溯法都不需要遍历所有节点。分支限界法通过限界函数剪去不可能产生最优解的分支，回溯法通过剪枝操作避免对不符合约束条件的子树进行搜索，它们都是为了减少不必要的搜索，提高效率。"},{"n":253,"t":"判断题","s":"动态规划的 “无后效性” 是指子问题的求解顺序不会影响最终结果。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"无后效性的定义是：子问题的解一旦确定，不受后续决策的影响，与求解顺序无关是分治法的特点之一。"},{"n":254,"t":"判断题","s":"穷举法在解决问题过程中不会利用问题本身的任何特性来优化计算。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"答案解析：这是蛮力法的本质特点。它不考虑问题是否有特殊的结构、规律或者优化的可能性，只是单纯地逐一尝试所有可能的情况来找到问题的解。"},{"n":255,"t":"判断题","s":"所有的递归算法都可以用一个简单的循环来替代，以实现相同的功能。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：虽然许多递归算法可以转换为迭代（使用循环）的形式，但并不是所有递归算法都能简单地用循环替代。有些递归算法具有复杂的调用结构和状态保存要求，例如涉及到树的深度优先遍历、图的递归搜索等，将其转换为迭代形式可能需要手动模拟栈来保存函数调用的状态和中间结果，这是比较复杂的操作。"},{"n":256,"t":"判断题","s":"计算算法的时间复杂度属于事后分析估算的方法。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：事前分析估算"},{"n":257,"t":"判断题","s":"一个可以用分治法解决的问题，其分解后的子问题必须是完全相同的。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：分治法要求分解后的子问题与原问题类型相同，但不要求完全相同。子问题的规模通常会变小，并且它们在形式上和原问题类似，例如在归并排序中，分解后的子问题也是排序问题，但数据规模变小了，并且具体的数据内容不同。"},{"n":258,"t":"判断题","s":"对于任何递归算法，都可以很容易地转换为等价的迭代算法。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：虽然许多递归算法可以转换为迭代算法，但有些递归算法转换起来非常复杂。例如，一些具有复杂递归结构和多层递归调用的算法，在转换为迭代算法时，需要手动模拟栈来处理函数调用的状态，这并不容易实现。"},{"n":259,"t":"判断题","s":"分支限界法需要用栈来存储结点的数据结构。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析："},{"n":260,"t":"判断题","s":"递归算法的空间复杂度主要取决于递归的深度，递归深度越深，空间复杂度越高。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"答案解析：在递归过程中，每一层递归调用都会在栈中占用一定的空间来存储函数的局部变量、参数和返回地址等信息。所以递归深度直接影响了空间复杂度，递归深度越深，需要的栈空间就越大，空间复杂度也就越高。"},{"n":261,"t":"判断题","s":"最大连续子序列和问题可以用分治法在 $O(n\\log n)$ 时间内求解，也可以用动态规划在 $O(n)$ 时间内求解。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"分治法将序列从中点划分并分别处理左右及跨越中点的情形，时间复杂度为 O(n\\\\log n)；动态规划一次线性扫描即可完成，时间复杂度为 O(n)。"},{"n":262,"t":"判断题","s":"$O(1)$ 表示算法执行时间是一个固定不变的常数，与问题规模无关。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"O(1) 表示常数时间复杂度，执行时间不随问题规模 n 的增长而增长。"},{"n":263,"t":"判断题","s":"若两个算法的时间复杂度均为 O(nlogn)，则在任意输入规模下，两者的实际运行时间都相同。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错"},{"n":264,"t":"判断题","s":"穷举法的空间复杂度通常比其他复杂算法（如分治法）要低。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：蛮力法的空间复杂度不一定比其他复杂算法低。虽然有些蛮力法实现可能只需要较少的额外空间，但在某些情况下，例如需要存储所有可能的情况或中间结果时，蛮力法的空间复杂度可能会很高，而分治法和动态规划等算法在设计良好的情况下可以有效地控制空间复杂度。"},{"n":265,"t":"判断题","s":"有“通用的解题法”之称的算法是蛮力法。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：回溯法"},{"n":266,"t":"判断题","s":"回溯法采用深度优先搜索策略，所以它在遍历解空间树时，一定会遍历完整个树。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：虽然回溯法是基于深度优先搜索策略，但它通过剪枝操作可以避免遍历某些不可能产生解或者不符合要求的子树，不会必然遍历完整个解空间树。如果在搜索过程中发现当前路径不可能产生有效解，就会回溯到上一个节点，尝试其他分支。"},{"n":267,"t":"判断题","s":"动态规划的状态转移方程用于描述不同状态之间的递推关系。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"状态转移方程刻画了如何由已有状态计算新状态，是动态规划算法的核心组成部分。"},{"n":268,"t":"判断题","s":"回溯法中的限界函数和约束函数的作用是相同的。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"答案解析：都是为了避免无效搜索"},{"n":269,"t":"判断题","s":"算法的正确性是指算法对于所有合法的输入都能在有限的时间内输出正确的结果。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"答案解析：这是算法正确性的基本定义。一个正确的算法应该能够处理各种符合要求的输入情况，并在一定时间内（不会无限循环）产生符合预期的输出。"},{"n":270,"t":"判断题","s":"分治法求解问题时，合并步骤的代价一定小于分解和求解子问题的代价。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"合并步骤的代价取决于具体问题，不一定小于分解和求解子问题的代价。"},{"n":271,"t":"判断题","s":"对于一个给定的问题，穷举法的实现方式是唯一的。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：对于一个问题，蛮力法的实现方式不唯一。例如，在搜索一个二维矩阵中的特定元素时，可以逐行逐列地搜索，也可以按照对角线或者其他规则进行搜索，这些不同的搜索方式都属于蛮力法。"},{"n":272,"t":"判断题","s":"两个不同的算法解决相同的问题，它们的时间复杂度相同，则这两个算法的运行效率完全相同。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：时间复杂度只是一个渐近的表示，它忽略了常数因子、低阶项以及实际运行中的硬件和软件环境等因素。即使两个算法时间复杂度相同，它们在实际运行中的效率可能因为这些因素而不同，例如一个算法可能有较大的常数因子，导致在实际运行中比另一个算法慢。"},{"n":273,"t":"判断题","s":"常见的解空间树有子集树和排列树两种类型。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"答案解析："},{"n":274,"t":"判断题","s":"在分支限界法中，每个节点都有机会成为扩展节点，但只有满足限界条件的节点才会被扩展。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"节点成为扩展节点前需通过限界函数判断，满足条件才继续扩展其子节点。"},{"n":275,"t":"判断题","s":"算法的时间复杂度只与算法中的循环结构有关。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：算法的时间复杂度不仅与循环结构有关，还与递归调用的次数、基本操作的执行次数等因素有关。例如，一个包含大量递归调用的算法，其时间复杂度由递归的深度和每次递归执行的操作数量决定；即使没有循环，一个算法中多个顺序执行的复杂基本操作（如高次幂运算）也会影响时间复杂度。"},{"n":276,"t":"判断题","s":"分治法中的子问题规模越小，算法的时间复杂度就一定越低。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：虽然一般来说，子问题规模越小，在一定程度上可能会降低时间复杂度，但还需要考虑分解和合并子问题的成本。如果分解和合并操作非常复杂，其复杂度可能会随着子问题规模的减小而增加，抵消甚至超过子问题规模减小带来的好处，导致算法的时间复杂度未必降低。"},{"n":277,"t":"判断题","s":"最大子数组问题可以使用分治法求解，将数组分为左右两半，分别求左半、右半和跨越中点的最大子数组，再取三者最大值。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"最大子数组问题的分治解法正是分别处理左半、右半和跨越中点三种情况。"},{"n":278,"t":"判断题","s":"穷举法中的“穷举”意味着必须按照固定顺序枚举，不能改变枚举顺序。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"穷举法强调枚举所有可能情况，枚举顺序可以根据实现需要调整。"},{"n":279,"t":"判断题","s":"算法可以有零个或多个输入。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"算法允许没有输入，例如直接输出常数的算法，但必须有输出。"},{"n":280,"t":"判断题","s":"算法是解决问题的一系列清晰指令，它必须在有限步骤内终止。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"算法的基本特征包括有穷性、确定性、可行性、输入和输出，其中有穷性要求算法在有限步骤内终止。"},{"n":281,"t":"判断题","s":"0-1背包问题可以使用分支限界法求解，其中限界函数通常基于贪心算法的上界估计。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"0-1背包问题常用分支限界法，限界函数通过贪心法计算剩余物品的上界价值。"},{"n":282,"t":"判断题","s":"在回溯法中，约束函数用于剪去不满足约束条件的子树，限界函数用于剪去不能得到最优解的子树。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"约束函数剪去不可行解分支，限界函数剪去不可能产生最优解的分支，二者共同提高搜索效率。"},{"n":283,"t":"判断题","s":"对于一个问题，只要它存在重叠子问题，就可以用动态规划求解。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"动态规划需要同时满足重叠子问题和最优子结构两个性质，仅有重叠子问题不足以用动态规划求解。"},{"n":284,"t":"判断题","s":"一个问题只要具有最优子结构，就一定能直接使用动态规划求解，无需考虑子问题是否重叠。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"动态规划通常同时需要最优子结构和子问题重叠等条件；若子问题不重叠，分治等策略可能更合适，不能仅凭最优子结构断言可直接使用动态规划。"},{"n":285,"t":"判断题","s":"回溯法需要借助队列这种结构来保存从根结点到当前扩展结点的路径。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：栈"},{"n":286,"t":"判断题","s":"所有具有递归结构的问题都可以用分治法来解决。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：虽然分治法通常具有递归结构，但不是所有具有递归结构的问题都适合用分治法解决。有些递归问题可能没有明显的子问题划分方式，或者子问题之间的关系不符合分治法要求的独立求解和合并解的特点，可能更适合用其他算法，如动态规划或简单的递归算法来解决。"},{"n":287,"t":"判断题","s":"如果一个问题可以自然地分解为相似的子问题，那么这个问题一定适合用递归算法解决。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：虽然问题能分解为相似子问题是递归算法的一个重要特征，但还需要考虑其他因素。例如，子问题之间的依赖关系是否会导致复杂的计算或状态保存问题，以及是否存在更高效的非递归算法来解决该问题。有些问题虽然可以用递归描述，但可能由于性能原因（如过高的时间或空间复杂度），更适合用其他算法来解决。"},{"n":288,"t":"判断题","s":"使用分支限界法可以找到0/1背包问题的最优解。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"答案解析："},{"n":289,"t":"判断题","s":"棋盘覆盖问题中，使用分治法将 $2^k\\times 2^k$ 的棋盘划分为四个 $2^{k-1}\\times 2^{k-1}$ 的子棋盘，并利用一个 L 型骨牌覆盖汇合处。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"棋盘覆盖是分治法的经典应用，通过划分并放置 L 型骨牌使每个子棋盘都含有一个特殊方格。"},{"n":290,"t":"判断题","s":"回溯法求解全排列问题时，若当前数字已在已选排列中出现，则无需继续搜索该分支。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"全排列问题要求每个数字仅出现一次，若当前数字已在已选排列中出现则违反约束，可立即剪枝回溯。"},{"n":291,"t":"判断题","s":"在分析算法时间复杂度时，通常关注最坏情况下的时间性能。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"最坏情况分析能保证算法在任何输入下的运行时间上界，是常用的分析方式。"},{"n":292,"t":"判断题","s":"回溯法在问题的解空间树中按活结点优先策略从根结点出发搜索。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：深度优先搜索"},{"n":293,"t":"判断题","s":"二分查找既可以用递归实现，也可以用迭代实现，二者时间复杂度相同。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"递归和迭代实现二分查找的时间复杂度均为 O(\\\\log n)，只是空间开销可能不同。"},{"n":294,"t":"判断题","s":"回溯法在最坏情况下的时间复杂度一定是指数级别的。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"答案解析：回溯法在最坏情况下，可能需要遍历整个解空间树，而很多问题的解空间树大小是指数级增长的（如n个元素的全排列问题，解空间大小为n!），所以时间复杂度通常是指数级别的。不过，在实际应用中，通过有效的剪枝操作可以改善这种情况。"},{"n":295,"t":"判断题","s":"在分支限界法中，一旦找到一个可行解，就可以立即停止搜索。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"分支限界法需要找到最优解，找到一个可行解后仍需继续搜索以确认最优性。"},{"n":296,"t":"判断题","s":"动态规划算法与分治法类似，其基本思想也是将待求解问题分解成若干个子问题，先求解子问题，然后从这些子问题的解得到原问题的解。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"动态规划与分治法都具有将原问题分解为子问题求解的思想，但动态规划的子问题通常相互重叠，需要保存已解决的子问题答案以避免重复计算。"},{"n":297,"t":"判断题","s":"算法的 “输出” 特性要求算法必须至少有一个输出，无输出的步骤集合不能称为算法。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对"},{"n":298,"t":"判断题","s":"归并排序的合并操作需要比较两个有序子数组的元素，并按顺序合并成一个有序数组。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"归并排序的核心合并步骤即依次比较两个有序子数组的首元素，按序放入结果数组。"},{"n":299,"t":"判断题","s":"穷举中心点法求回文串个数时，中心点只能是单个字符。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"回文串的中心可以是单个字符，也可以是两个相邻字符之间的空隙，因此中心点有 2n-1 个。"},{"n":300,"t":"判断题","s":"穷举法是一种不需要任何问题先验知识的算法设计方法。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"答案解析：蛮力法的特点就是简单直接地尝试所有可能的解决方案，不需要对问题的结构、规律等有深入的先验知识。它不依赖于问题是否具有特殊的性质（如最优子结构、贪心选择性质等），直接通过穷举所有情况来求解。"},{"n":301,"t":"判断题","s":"穷举法在求解问题时，会系统地枚举所有可能的候选解，并逐一检验是否满足约束条件。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"穷举法的基本思想就是枚举全部候选解并逐一验证，因此该说法正确。"},{"n":302,"t":"判断题","s":"对于计算斐波那契数列的问题，使用递归算法比使用迭代算法更高效。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：对于斐波那契数列，简单的递归算法存在大量重复计算的问题。例如，计算 F (n) 需要计算 F (n - 1) 和 F (n - 2)，而计算 F (n - 1) 又需要计算 F (n - 2) 和 F (n - 3)，这样 F (n - 2) 会被多次重复计算。迭代算法通过循环从底部开始计算斐波那契数列，避免了这种重复计算，通常比简单递归算法更高效。"},{"n":303,"t":"判断题","s":"流程图和伪代码都可以用来描述算法，但伪代码通常不能被计算机直接执行。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"流程图和伪代码都是算法描述工具；伪代码主要用于表达逻辑，通常不能直接执行。"},{"n":304,"t":"判断题","s":"对于一个具有多项式时间复杂度的最优化问题，分支限界法一定能在多项式时间内找到最优解。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：虽然问题本身具有多项式时间复杂度，但分支限界法在搜索解空间树时，由于其搜索策略和限界函数的有效性等因素，不一定能在多项式时间内找到最优解。在最坏情况下，它可能仍然需要遍历指数级别的解空间部分，特别是对于 NP - 完全问题等复杂情况。"},{"n":305,"t":"判断题","s":"在回溯法中，约束函数用于判断当前节点是否已经到达叶子节点。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：在回溯法中，约束函数用于判断当前节点所代表的部分解是否满足问题的约束条件，而不是判断是否到达叶子节点。判断是否到达叶子节点是通过解空间树的结构和搜索深度来确定的。"},{"n":306,"t":"判断题","s":"在分支限界法中，一旦找到一个可行解，就可以停止搜索，因为这个解一定是最优解。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"错","exp":"答案解析：在分支限界法中，找到一个可行解后不能停止搜索。因为这个可行解不一定是最优解，需要继续搜索解空间树，通过限界函数判断其他分支是否有可能产生更优的解，直到可以确定已经找到了最优解或者确定没有更优解存在。"},{"n":307,"t":"判断题","s":"用动态规划求最大连续子序列和时，定义 $dp[i]$ 为以第 $i$ 个元素结尾的最大连续子序列和，则状态转移方程为 $dp[i]=\\max\\{dp[i-1]+a[i],\\ a[i]\\}$。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"以第 i 个元素结尾的子序列要么接在前一个最优子序列之后，要么从 a[i] 重新开始，取二者较大值即为转移方程。"},{"n":308,"t":"判断题","s":"回溯法在搜索过程中，若当前扩展结点不能向纵深方向移动，则成为死结点，需要回溯到最近的活结点。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"这是回溯法深度优先搜索的基本机制：死结点无法继续扩展时，回溯到最近的活结点继续搜索。"},{"n":309,"t":"判断题","s":"阶乘问题可以定义为 $n!=n\\times(n-1)!$，并规定 $0!=1$，因此适合用递归描述。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"阶乘具有明显的递归定义：n! 依赖于 (n-1)!，且 0!=1 可作为递归出口。"},{"n":310,"t":"判断题","s":"能用动态规划求解的问题必须具有最优子结构性质，即问题的最优解包含其子问题的最优解。","o":[{"k":"对","t":"对"},{"k":"错","t":"错"}],"a":"对","exp":"最优子结构是动态规划适用性的核心前提之一，只有问题的最优解可由子问题最优解构造时，才能自底向上递推求解。"},{"n":311,"t":"算法设计题","s":"最大连续子序列和问题:给定 一个整数组成的序列a={-2,11,-4,13,-5,-2}，求其中最大连续子序列的和。连续子序列指序列中一段连续的元素；本实验约定允许由 0 个元素构成的空子序列，因此最大连续子序列和至少为 0，若所有区间和都小于 0，结果取 0。请用穷举法实现，最后将其最大连续子序列和打印出来。","o":[],"a":"","ref":"【参考代码（穷举法，允许空子序列）】\n```cpp\n#include <iostream>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int a[] = {-2, 11, -4, 13, -5, -2};\n    int n = 6, best = 0;             // 空子序列保证答案至少为 0\n    for (int i = 0; i < n; i++) {\n        int sum = 0;\n        for (int j = i; j < n; j++) {\n            sum += a[j];             // 枚举起点 i、终点 j\n            best = max(best, sum);\n        }\n    }\n    cout << best << endl;            // 输出 20\n    return 0;\n}\n```\n【结果】最大连续子序列为 `11, -4, 13`，最大和为 **20**。时间复杂度 O(n²)，空间复杂度 O(1)。"},{"n":312,"t":"算法设计题","s":"有一个三位数，个位数字c比百位数字a大，百位数字a又比十位数字b大，并且各位数字之和等于各位数字相乘之积。设计一个算法，用穷举法求此三位数并输出。","o":[],"a":"","ref":"【思路】百位 a∈[1,9]，十位 b∈[0,9]，个位 c∈[0,9]，枚举并判断 `c>a>b` 且 `a+b+c == a*b*c`。\n```cpp\nfor (int a = 1; a <= 9; a++)\n    for (int b = 0; b <= 9; b++)\n        for (int c = 0; c <= 9; c++)\n            if (c > a && a > b && a + b + c == a * b * c)\n                cout << 100*a + 10*b + c << \" \";\n```\n【结果】**213**（2+1+3 = 2×1×3 = 6）。"},{"n":313,"t":"算法设计题","s":"给定一个含n个整数的递增有序数组a，采用二分查找方法在数组a中找到整数target的对应下标，若没有找到则返回-1。写出程序后分析该算法的时间复杂度。","o":[],"a":"","ref":"【参考代码】\n```cpp\nint binarySearch(int a[], int n, int target) {\n    int low = 0, high = n - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if (a[mid] == target) return mid;\n        else if (a[mid] < target) low = mid + 1;\n        else high = mid - 1;\n    }\n    return -1;\n}\n```\n【复杂度】每次把待查区间缩小一半，最多比较 ⌊log₂n⌋+1 次；时间复杂度 **O(log n)**，迭代实现空间复杂度 O(1)。"},{"n":314,"t":"算法设计题","s":"给定一个含n个整数的数组a，采用二路归并排序方法实现该数组中所有元素的递增排序。需要写出递归调用的函数与合并函数，并写出该算法的时间复杂度。","o":[],"a":"","ref":"【参考代码】\n```cpp\nvoid merge(int a[], int tmp[], int l, int mid, int r) {\n    int i = l, j = mid + 1, k = l;\n    while (i <= mid && j <= r)\n        tmp[k++] = (a[i] <= a[j]) ? a[i++] : a[j++];\n    while (i <= mid) tmp[k++] = a[i++];\n    while (j <= r)   tmp[k++] = a[j++];\n    for (int t = l; t <= r; t++) a[t] = tmp[t];\n}\nvoid mergeSort(int a[], int tmp[], int l, int r) {\n    if (l >= r) return;                  // 递归出口：只剩 1 个元素\n    int mid = l + (r - l) / 2;\n    mergeSort(a, tmp, l, mid);           // 排左半\n    mergeSort(a, tmp, mid + 1, r);       // 排右半\n    merge(a, tmp, l, mid, r);            // 合并两个有序段\n}\n```\n【复杂度】递推式 `T(n)=2T(n/2)+O(n)`，时间复杂度 **O(n log n)**；需要辅助数组，空间复杂度 O(n)。"},{"n":315,"t":"算法设计题","s":"有n个重量分别为w1、w2、…wn的物品（物品编号为1~n），它们的价值分别为v1、v2、…vn，给定一个容量为W的背包。设计从这些物品中选取一部分物品放入该背包，使得背包中物品重量和恰好为W的方案，每个物品要么选中要么不选中，要求选中的物品不仅能够放到背包中，而且具有最大的价值maxv。 请采用回溯法（剪支）求解该问题，写出dfs递归函数即可。最优装包方案保存到已定义的全局变量x数组中，最优装包方案的价值和保存到已定义的变量maxv中。","o":[],"a":"","ref":"【思路】`dfs(i, cw, cv)`：考虑第 i 件物品，当前重量 cw、当前价值 cv。\n- 剪支：`cw > W` 直接返回；若 `cw + w[i] <= W` 才走左分支（选）；右分支不选；\n- 叶结点 `i > n` 时，只有 `cw == W` 才是有效方案，更新 `maxv` 和最优解数组 `x`。\n```cpp\nint n, W, w[N], v[N], x[N], maxv = -1;\nvoid dfs(int i, int cw, int cv) {\n    if (cw > W) return;                      // 可行性剪支\n    if (i > n) {\n        if (cw == W && cv > maxv) {\n            maxv = cv;\n            for (int k = 1; k <= n; k++)\n                /* 保存最优方案，如 bestx[k] = x[k] */;\n        }\n        return;\n    }\n    if (cw + w[i] <= W) {                    // 选第 i 件\n        x[i] = 1;\n        dfs(i + 1, cw + w[i], cv + v[i]);\n    }\n    x[i] = 0;                                // 不选第 i 件\n    dfs(i + 1, cw, cv);\n}\n```\n【说明】本题要求“重量和恰好为 W”，因此叶结点必须判断 `cw == W`；还可以用剩余物品价值上界做最优性剪支（`cv + 剩余价值 <= maxv` 时剪枝）。"},{"n":316,"t":"算法设计题","s":"有n个集装箱要装上一艘载重量为W的轮船，其中集装箱i(1≤i≤n)的重量为wi。不考虑集装箱的体积限制，现要从这些集装箱中选出重量和小于等于W并且重量和尽可能大的一个最优装船方案。例如，n=5，W=10，w={5,2,6,4,3}时，其最佳装载方案是(1,1,0,0,1)或(0,0,1,1,0)，即装载的集装箱重量和达到最大值10。请采用回溯法（剪支）求解该问题，写出dfs递归函数即可。最优装船方案保存到已定义的全局变量x数组中，最优装船方案的重量和保存到已定义的变量maxw中。","o":[],"a":"","ref":"【思路】`dfs(i, cw, r)`：`r` 表示第 i 件及之后所有物品的总重量，用来做最优性剪支。\n```cpp\nint n, W, w[N], x[N], maxw = 0;\nvoid dfs(int i, int cw, int r) {\n    if (i > n) {\n        if (cw > maxw) {\n            maxw = cw;\n            for (int k = 1; k <= n; k++)\n                /* 保存最优装载方案 bestx[k] = x[k] */;\n        }\n        return;\n    }\n    r -= w[i];\n    if (cw + w[i] <= W) {                    // 左分支：装入第 i 件\n        x[i] = 1;\n        dfs(i + 1, cw + w[i], r);\n    }\n    if (cw + r > maxw) {                     // 右分支：不装；剩余全装也超不过 maxw 则剪枝\n        x[i] = 0;\n        dfs(i + 1, cw, r);\n    }\n    r += w[i];                               // 回溯恢复 r\n}\n```\n【示例结果】n=5，W=10，w={5,2,6,4,3} 时最大装载重量为 **10**，方案 (1,1,0,0,1) 或 (0,0,1,1,0)。"},{"n":317,"t":"算法设计题","s":"求解子集和问题：给定n个不同的正整数集合w=（w1，w2，…，wn）和一个正整数W，要求打印出w的所有子集s，使该子集中所有元素的和为W。例如，当n=4时，w=（11，13，24，7），W=31，则满足要求的子集为（11，13，7）和（24，7）。请采用回溯法（剪支）求解该问题，写出dfs递归函数即可，对于满足条件的子集可以利用已定义好的dispasolution( )函数打印出来。","o":[],"a":"","exp":"无标准答案，符合条件即可。","ref":"【思路】逐个物品考虑选/不选，维护当前和 `sum`；当 `sum == W` 时输出一个解并返回。\n```cpp\nint n, W, w[N], x[N], sum = 0;\nvoid dfs(int i) {\n    if (sum == W) {                          // 找到一个子集\n        dispasolution();                     // 打印当前 x 对应的子集\n        return;\n    }\n    if (i > n || sum > W) return;             // 越界或可行性剪支\n    x[i] = 1; sum += w[i];                   // 选第 i 个元素\n    dfs(i + 1);\n    sum -= w[i];                             // 回溯恢复\n    x[i] = 0;                                // 不选第 i 个元素\n    dfs(i + 1);\n}\n```\n【示例】w=(11,13,24,7)，W=31 时输出 **(11,13,7)** 和 **(24,7)**。可先对 w 排序并增加剩余和剪枝来优化。"},{"n":318,"t":"算法设计题","s":"对于给定的含有n个元素的无序序列a[low…high]，请采用分治法设计一个算法，求这个序列中最大元素maxe和最小元素mine。","o":[],"a":"","ref":"【分治思路】把序列 `a[low..high]` 从中间分成左右两半，递归求出左半的 max/min 与右半的 max/min，合并时取两者的较大/较小值。\n```cpp\nvoid findMaxMin(int a[], int low, int high, int &maxe, int &mine) {\n    if (low == high) {                       // 只有一个元素\n        maxe = mine = a[low];\n        return;\n    }\n    if (low == high - 1) {                   // 两个元素\n        maxe = max(a[low], a[high]);\n        mine = min(a[low], a[high]);\n        return;\n    }\n    int mid = low + (high - low) / 2;\n    int max1, min1, max2, min2;\n    findMaxMin(a, low, mid, max1, min1);\n    findMaxMin(a, mid + 1, high, max2, min2);\n    maxe = max(max1, max2);\n    mine = min(min1, min2);\n}\n```\n【复杂度】比较次数约为 3n/2−2，时间复杂度 **O(n)**；递归栈空间 O(log n)。"},{"n":319,"t":"简答题","s":"简述动态规划算法的基本思想，并说明动态规划求解问题需要满足哪几个性质。","o":[],"a":"","ref":"动态规划的基本思想：把原问题分解为若干重叠子问题，按阶段定义状态，写出状态转移方程，从边界条件出发按规模从小到大（或记忆化搜索）求解并保存子问题的解，避免重复计算，最后从子问题的最优解构造原问题的最优解。\n\n通常需要满足三个性质：\n1. **最优子结构**：问题的最优解包含其子问题的最优解；\n2. **重叠子问题**：不同子问题会反复出现，适合用表格/数组保存结果；\n3. **无后效性**：某状态一旦确定，后续决策不会影响该状态（当前状态只与之前状态有关）。"},{"n":320,"t":"简答题","s":"请简述算法的定义，并说明算法应具备哪些基本特征以及算法设计的基本步骤。","o":[],"a":"","ref":"**算法定义**：算法是解决某一特定问题的一系列清晰、有限的指令序列，对合法输入能在有限时间内给出确定的输出。\n\n**五个基本特征**：有穷性、确定性、可行性、输入（零个或多个）、输出（至少一个）。\n\n**算法设计基本步骤**：\n1. 问题分析并建立数学模型；\n2. 选择或设计算法策略；\n3. 描述算法（伪代码/流程图/自然语言）；\n4. 证明正确性；\n5. 分析时间与空间复杂度；\n6. 编码实现并调试测试。"},{"n":321,"t":"简答题","s":"简述二路归并排序中合并函数的作用，并说明合并两个有序序列的基本过程。","o":[],"a":"","exp":"合并函数是归并排序的关键步骤，通过双指针比较实现两个有序序列的线性合并，时间复杂度为 O(n)。","ref":"合并函数 `merge` 的作用：把两个已经有序的子序列 `a[l..mid]` 和 `a[mid+1..r]` 合并为一个完整有序序列，是归并排序的关键步骤。\n\n基本过程：\n1. 设两个指针 i、j 分别指向左右两段的第一个元素，k 指向辅助数组当前位置；\n2. 比较 `a[i]` 与 `a[j]`，把较小者复制到 `tmp[k]`，相应指针后移；\n3. 当其中一段取完后，把另一段剩余元素依次复制到 `tmp`；\n4. 将 `tmp[l..r]` 复制回原数组 `a[l..r]`。\n\n每次合并的时间复杂度为 O(n)，整个归并排序为 O(n log n)。"},{"n":322,"t":"简答题","s":"简述分治法的基本思想，并说明二路归并排序和快速排序如何体现分治思想。","o":[],"a":"","ref":"分治法基本思想：将规模为 n 的原问题分解为若干个规模较小、形式相同的子问题；递归求解子问题；再将子问题的解合并得到原问题的解。步骤为“分解—求解—合并”。\n\n- **二路归并排序**：把数组从中间分成两半分别递归排序（分解+求解），再用 `merge` 合并两个有序段（合并）。\n- **快速排序**：选基准元素，通过一次划分把数组分成“小于基准”和“大于基准”两部分（分解），再对左右两部分递归排序（求解），划分后天然有序，无需显式合并。"},{"n":323,"t":"简答题","s":"算法是否允许没有输入？算法是否允许没有输出？请分别说明理由。","o":[],"a":"","exp":"结论与关键依据：输入可以为空，输出不能为空。输入性允许零个或多个输入；输出性要求至少有一个输出。","ref":"- **允许没有输入**：输入可以是零个或多个。例如求 1+2+…+100 的固定值、输出一个固定常量，这类算法不需要外部输入参数。\n- **不允许没有输出**：算法必须至少产生一个输出（结果），否则无法体现问题求解的结果，也不符合算法“有输出”的基本特征；即使输出为空集或提示信息，也必须有一个明确的输出。"},{"n":324,"t":"简答题","s":"设某算法的执行时间的递推式为： T(n)=1 当n=1 T(n)=T(n/2)+n2 当n>1 求该递推式所表达的时间复杂度","o":[],"a":"","ref":"递推式：`T(n)=T(n/2)+n²`（n=1 时 T(1)=1）。\n\n展开：`T(n) = n² + (n/2)² + (n/4)² + … ≈ n²(1 + 1/4 + 1/16 + …) = O(n²)`。\n\n也可用主定理：a=1，b=2，n^(log_b a)=n^0=1，f(n)=n² 远大于 n^(log_b a)，因此 **T(n)=O(n²)**（更精确为 Θ(n²)）。"},{"n":325,"t":"简答题","s":"简述分治法的基本思想，并说明使用分治法求解问题时通常需要满足哪些条件。","o":[],"a":"","exp":"分治法遵循分解、求解、合并三个步骤。适用条件包括子问题独立、形式相同、可合并，以及递归分解能有效降低问题规模。","ref":"分治法基本思想：将原问题分解为若干规模较小、相互独立且与原问题形式相同的子问题；递归求解各子问题；再将子问题的解合并成原问题的解。\n\n通常需要满足的条件：\n1. 原问题可分解为若干规模较小的同类子问题；\n2. 子问题相互独立，可分别求解；\n3. 子问题的解可以合并为原问题的解；\n4. 子问题规模缩小到一定程度时可以直接求解（递归出口）；\n5. 分解与合并的代价不能过高，整体效率优于直接求解。"},{"n":326,"t":"简答题","s":"设某算法的执行时间的递推式为： T(n)=1 当n=1 T(n)=2T(n/2)+n2 当n>1 求该递推式所表达的时间复杂度","o":[],"a":"","ref":"递推式：`T(n)=2T(n/2)+n²`，T(1)=1。\n\n主定理：a=2，b=2，n^(log_b a)=n；f(n)=n² 比 n^(log_b a) 增长更快，属于 Case 3，且 a f(n/b)=2·(n/2)²=n²/2 ≤ c·n²（c=1/2<1），满足正则条件。\n\n因此 **T(n)=Θ(n²)**。"},{"n":327,"t":"简答题","s":"请简述算法的五个基本特征，并说明其中“有限性”与“可行性”的区别。","o":[],"a":"","exp":"依据算法基本特征的定义作答。有限性针对整体执行过程必须终止，可行性针对每一步操作可实现，二者关注层面不同。","ref":"算法的五个基本特征：**有穷性、确定性、可行性、输入、输出**。\n\n- **有限性（有穷性）**：算法必须在执行有限条指令、经过有限时间后终止，不能无限循环。\n- **可行性**：算法中的每一步操作都必须是可执行的，能够通过已实现的基本运算在有限时间内完成，并且是解决问题所必需的。\n- 区别：有限性强调“整个过程能结束”；可行性强调“每一步操作能具体做到”。"},{"n":328,"t":"简答题","s":"简述设计递归算法通常需要满足的三个基本条件。","o":[],"a":"","ref":"设计递归算法通常需要满足三个基本条件：\n1. **递归出口**：规模小到一定程度时可以直接求解，不再递归；\n2. **递归体**：原问题可以分解为规模更小的同类子问题，并给出由子问题解构造原问题解的递推关系；\n3. **规模收敛（终止性）**：每次递归调用的问题规模都严格缩小，且最终能够到达递归出口。"},{"n":329,"t":"简答题","s":"简述分支限界法的基本思想，并说明其标准算法框架中活结点表的两种常见组织方式。","o":[],"a":"","exp":"分支限界法通过限界函数剪枝并以活结点表管理待扩展结点。队列式按FIFO扩展，优先队列式按限界值优先扩展，后者通常搜索效率更高。","ref":"分支限界法基本思想：在解空间树上搜索，按广度优先或最小耗费/最大效益优先扩展活结点；对每个结点利用限界函数估计其子树可能达到的最优值上界/下界，剪去不可能产生最优解的分支；当活结点表为空或队首界限不优于当前最优值时终止，从而得到最优解。\n\n活结点表的两种常见组织方式：\n1. **队列式（FIFO）**：按先进先出顺序扩展结点，即广度优先搜索；\n2. **优先队列式**：用最小堆/最大堆，按限界函数值（优先级）选取最有利的结点扩展。"},{"n":330,"t":"简答题","s":"请从搜索方式、活结点存储结构和解向量获取方式三个方面，比较分支限界法与回溯法的主要区别。","o":[],"a":"","exp":"回溯法为深度优先、栈式存储、路径恢复式记录解；分支限界法为广度或优先队列式搜索、队列或优先队列存储、结点保存路径或父指针构造解。","ref":"| 比较项 | 回溯法 | 分支限界法 |\n|---|---|---|\n| 搜索方式 | 深度优先搜索（递归/栈式回溯） | 广度优先（FIFO队列）或最小耗费/最大效益优先（优先队列） |\n| 活结点存储结构 | 递归栈保存当前路径上的结点；不维护全局活结点表 | 队列或优先队列（最小堆/最大堆）维护活结点表 |\n| 解向量获取方式 | 递归路径/解向量数组直接记录当前选择，回溯时恢复现场 | 结点保存父指针，找到最优叶结点后沿父指针从叶到根回溯构造解向量 |\n| 求解目标 | 常求所有解或满足约束的任一解 | 通常求最优解 |"},{"n":331,"t":"简答题","s":"简述回溯法中约束函数和限界函数的区别。","o":[],"a":"","ref":"- **约束函数**：判断当前结点/部分解是否满足问题的约束条件，用于剪去**不合法、不可行**的子树（可行性剪枝）。\n- **限界函数**：估计当前结点子树能达到的最优值上界或下界，与当前已知最优值比较，剪去**不可能产生更优解**的子树（最优性剪枝）。\n- 简记：约束函数管“能不能做”，限界函数管“值不值得做”。"},{"n":332,"t":"简答题","s":"什么是分治法中的 “分解” 步骤？在有序序列查找元素的问题中，为什么通常只需要递归求解其中一个子问题，而不需要同时求解所有子问题？","o":[],"a":"","exp":"分治法通过缩小问题规模提高查找效率，二分查找每次将查找区间减半，时间复杂度为 O(\\\\log n)。","ref":"分治法中的“分解”步骤：把原问题划分为若干个规模较小、形式相同的子问题（如把数组从中点分成左右两半）。\n\n在有序序列中查找元素时（如二分查找）：每次将 `target` 与中间元素比较后，根据有序性可以确定 `target` 只可能在左半部分或右半部分中的一个；另一半一定不包含目标，因此只需递归求解其中一个子问题，无需同时求解所有子问题，也无需合并步骤。"},{"n":333,"t":"简答题","s":"请比较队列式分支限界法和优先队列式分支限界法的特点，并说明优先队列式通常按什么标准选取扩展结点。","o":[],"a":"","exp":"关键依据：队列式按FIFO，优先队列式按限界函数值优先级，后者通常搜索效率更高。","ref":"- **队列式分支限界法**：活结点表采用 FIFO 队列，按先进先出（广度优先）顺序扩展结点；实现简单，但找到最优解可能较慢，需要搜索较多结点。\n- **优先队列式分支限界法**：活结点表采用优先队列（最小堆/最大堆），根据限界函数的估计值（优先级）选取最有利的结点优先扩展；通常能更快逼近最优解、提高剪枝效率，但需要维护堆，空间和实现成本较高。\n- 扩展结点的选取标准：最大化问题取上界最大的结点（最大堆），最小化问题取下界最小的结点（最小堆）。"},{"n":334,"t":"简答题","s":"设某算法的执行时间的递推式为： T(n)=1 当n=1 T(n)=4T(n/2)+n2 当n>1 求该递推式所表达的时间复杂度","o":[],"a":"","ref":"递推式：`T(n)=4T(n/2)+n²`，T(1)=1。\n\n主定理：a=4，b=2，n^(log_b a)=n^2；f(n)=n² 与 n^(log_b a) 同阶，属于 Case 2。\n\n因此 **T(n)=Θ(n² log n)**。"},{"n":335,"t":"简答题","s":"请结合递归模型的两个核心组成部分，简述设计一个求解正整数阶乘n!的递归算法的完整步骤，并说明每个步骤对应的作用。","o":[],"a":"","exp":"递归模型由递归边界和递归体两部分构成，设计阶乘递归时必须先明确终止条件防止无限递归，再建立大问题到小问题的分解关系，最后转换为可执行的递归逻辑，符合递归算法设计的基本流程。","ref":"递归模型的两个核心部分是**递归出口**和**递归体**。设计 n! 的递归算法：\n\n1. **确定递归出口**：规定 `0! = 1`（也可用 `1! = 1`），用于终止递归并给出最小规模问题的直接解。\n2. **建立递归体**：当 n>0 时，`n! = n × (n-1)!`，把规模为 n 的问题转化为规模为 n-1 的同类子问题。\n3. **确定参数与返回值**：函数 `int fact(int n)` 接收非负整数 n，返回 n!；每次递归参数减 1，保证最终到达 n=0。\n4. **写出代码并验证**：检查 n=0 返回 1，n>0 返回 `n * fact(n-1)`。\n\n```cpp\nint fact(int n) {\n    if (n == 0) return 1;       // 递归出口\n    return n * fact(n - 1);     // 递归体\n}\n```"},{"n":336,"t":"简答题","s":"动态规划和分治法都把大问题拆成子问题，二者主要区别是什么？","o":[],"a":"","ref":"动态规划和分治法的区别：\n1. **子问题关系**：分治法分解出的子问题通常相互独立、不重叠；动态规划的子问题通常相互重叠，会被重复求解多次。\n2. **是否保存子问题解**：分治法直接递归求解子问题，不保存已解结果；动态规划用数组/表格或记忆化保存子问题的解，避免重复计算。\n3. **求解顺序**：分治法通常自顶向下递归；动态规划通常按规模从小到大递推（也可自顶向下记忆化）。\n4. **适用条件**：分治法要求子问题独立且可合并；动态规划要求最优子结构、重叠子问题和无后效性。"},{"n":337,"t":"简答题","s":"分支限界法求解最优化问题时，通常需要解决哪三个关键问题？","o":[],"a":"","exp":"结论与关键依据：三个关键问题分别是限界函数设计、活结点表选择、解向量获取。","ref":"分支限界法求解最优化问题通常需要解决的三个关键问题：\n1. **如何设计限界函数**：给出当前结点子树可能达到的最优值上界/下界，用于判断是否剪枝；\n2. **如何组织活结点表**：选择队列（FIFO）还是优先队列（最小堆/最大堆），决定结点的扩展顺序；\n3. **如何获取解向量**：通常在结点中保存指向父结点的指针，找到最优叶结点后从叶到根回溯构造完整解向量。"},{"n":338,"t":"简答题","s":"某同学在实现汉诺塔问题的递归算法时，忘记编写递归终止条件（即当盘子数量n=1时直接将盘子从源柱移动到目标柱的逻辑），请问运行该算法会出现什么问题？请结合递归的定义和递归模型的要求说明原因。","o":[],"a":"","exp":"递归边界是递归模型不可或缺的组成部分，缺失边界会导致递归无法终止引发栈溢出；汉诺塔的递归逻辑符合将大问题拆解为同构子问题的递归设计思路。","ref":"程序会出现**无限递归（栈溢出），最终崩溃或无法正常结束**。\n\n原因：\n1. 缺少递归出口：递归模型必须包含递归出口和递归体，否则不构成正确的递归定义；\n2. `n=1` 时仍继续调用 `n-1=0`，之后可能继续传入负数，永远无法达到终止条件；\n3. 每层递归调用都会在系统栈中保存返回地址和局部变量，递归深度无限增长，最终耗尽栈空间，产生 **stack overflow**。"}];
+const TYPE_COUNTS = {"单选题": 200, "多选题": 40, "判断题": 70, "算法设计题": 8, "简答题": 20};
+const TYPES = ['单选题','多选题','判断题','算法设计题','简答题'];
+const TYPE_CLASS = {'单选题':'single','多选题':'multi','判断题':'judge','算法设计题':'design','简答题':'short'};
+const LS_KEY = 'algo_review_v2';
+const TOTAL = BANK.length;
+
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {}; } catch(e) { saved = {}; }
+const state = {
+  mastered: saved.mastered || {},
+  wrong: saved.wrong || {},
+  bookmarks: saved.bookmarks || {},
+  stats: saved.stats || {answered:0, correct:0},
+  reset(){this.mastered={};this.wrong={};this.bookmarks={};this.stats={answered:0,correct:0};this.persist();}
+  ,persist(){localStorage.setItem(LS_KEY, JSON.stringify({mastered:this.mastered,wrong:this.wrong,bookmarks:this.bookmarks,stats:this.stats}));}
+};
+const ui = {
+  view: 'flash', type: 'all', status: 'all', q: '', page: 1, bankAnswer: true,
+  flashDeck: [], flashIdx: 0, flashReveal: false,
+  quizDeck: [], quizIdx: 0, quizSel: [], quizSubmitted: false, quizRevealRef: false,
+  shuffle: false, wrongDeckBuilt: false
+};
+const NAV = [
+  {id:'flash', ico:'背', label:'背诵卡片', desc:'回忆 → 翻面 → 标记'},
+  {id:'quiz', ico:'练', label:'自测刷题', desc:'当堂作答，立即判分'},
+  {id:'bank', ico:'库', label:'全题库', desc:'筛选、搜索、速览'},
+  {id:'wrong', ico:'错', label:'错题本', desc:'集中攻克易错题'}
+];
+const PAGE_TITLE = {flash:['背诵卡片','先回忆，再看答案——用主动回忆把题库背下来'], quiz:['自测刷题','像考试一样作答，提交后立即查看答案与解析'], bank:['全题库','338 道题的完整题库，可筛选、搜索、标记掌握情况'], wrong:['错题本','把做错过的题单独拎出来，反复消化']};
+const $ = s => document.querySelector(s);
+const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const bankById = n => BANK.find(q => q.n === n);
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+function typeName(t){ return t; }
+function badge(t){ return `<span class="badge ${TYPE_CLASS[t]||'single'}">${esc(t)}</span>`; }
+function isObjective(q){ return q.o && q.o.length > 0; }
+function answerKeys(q){
+  if(!q.a) return [];
+  if(q.t === '判断题') return [q.a];
+  return q.a.split('');
+}
+function isCorrect(q, sel){
+  if(!isObjective(q)) return false;
+  const need = answerKeys(q);
+  const got = q.t === '判断题' ? sel : sel.slice().sort();
+  const expected = need.slice().sort();
+  if(got.length !== expected.length) return false;
+  if(got.join('') === expected.join('')) return true;
+  if(q.alt){
+    for(const alt of q.alt){
+      const arr = alt.split('').sort();
+      if(got.join('') === arr.join('')) return true;
+    }
+  }
+  return false;
+}
+function answerText(q){
+  if(!q.a) return '';
+  if(q.t === '判断题') return `参考答案：${q.a}`;
+  const parts = answerKeys(q).map(k => {
+    const o = q.o.find(x=>x.k===k);
+    return o ? `${k}. ${o.t}` : k;
+  });
+  return `参考答案：<b>${q.a}</b>　${parts.map(esc).join('；')}`;
+}
+function expHtml(q){
+  if(q.exp) return `<div class="ans-exp"><b>📖 解析</b>${esc(q.exp)}</div>`;
+  if(q.note) return `<div class="ans-note">💡 ${esc(q.note)}</div>`;
+  return '';
+}
+function renderRef(text){
+  if(!text) return '';
+  let s = esc(text);
+  const parts = [];
+  const re = /```(\w*)\n([\s\S]*?)```/g;
+  let last = 0, m;
+  while((m = re.exec(text))){
+    if(m.index > last) parts.push(esc(text.slice(last, m.index)));
+    parts.push(`<pre class="code">${esc(m[2].replace(/\n$/,''))}</pre>`);
+    last = m.index + m[0].length;
+  }
+  if(last < text.length) parts.push(esc(text.slice(last)));
+  let out = parts.join('');
+  out = out.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  return out;
+}
+function typeset(){
+  if(window.MathJax && window.MathJax.typesetPromise){
+    MathJax.typesetPromise([$('#view')]).catch(()=>{});
+  }
+}
+function filteredList(){
+  const q = ui.q.trim().toLowerCase();
+  return BANK.filter(item => {
+    if(ui.type !== 'all' && item.t !== ui.type) return false;
+    if(ui.status === 'unmastered' && state.mastered[item.n]) return false;
+    if(ui.status === 'bookmarked' && !state.bookmarks[item.n]) return false;
+    if(ui.status === 'wrong' && !state.wrong[item.n]) return false;
+    if(q){
+      const hay = [item.s, ...item.o.map(o=>o.t), item.a, item.exp||'', item.note||'', item.ref||''].join(' ').toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+function shuffleArr(a){
+  const arr = a.slice();
+  for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  return arr;
+}
+function buildFlashDeck(keepIndex){
+  const ids = filteredList().map(q=>q.n);
+  ui.flashDeck = ui.shuffle ? shuffleArr(ids) : ids;
+  ui.flashReveal = false;
+  if(!keepIndex) ui.flashIdx = 0;
+  if(ui.flashIdx >= ui.flashDeck.length) ui.flashIdx = Math.max(0, ui.flashDeck.length-1);
+}
+function buildQuizDeck(keepIndex){
+  const ids = filteredList().map(q=>q.n);
+  ui.quizDeck = ui.shuffle ? shuffleArr(ids) : ids;
+  ui.quizSubmitted = false; ui.quizSel = []; ui.quizRevealRef = false;
+  if(!keepIndex) ui.quizIdx = 0;
+  if(ui.quizIdx >= ui.quizDeck.length) ui.quizIdx = Math.max(0, ui.quizDeck.length-1);
+}
+function updateStats(){
+  const m = Object.keys(state.mastered).length;
+  const w = Object.keys(state.wrong).length;
+  const b = Object.keys(state.bookmarks).length;
+  $('#sideMastered').textContent = `${m} / ${TOTAL}`;
+  $('#sideWrong').textContent = w;
+  $('#sideBookmark').textContent = b;
+  $('#sideProgress').style.width = `${Math.round(m/TOTAL*100)}%`;
+}
+function renderNav(){
+  const w = Object.keys(state.wrong).length;
+  $('#nav').innerHTML = NAV.map(n=>`
+    <button class="nav-btn ${ui.view===n.id?'active':''}" data-view="${n.id}">
+      <span class="nav-ico">${n.ico}</span>
+      <span>${n.label}</span>
+      ${n.id==='wrong' && w ? `<span class="nav-tag">${w}</span>` : ''}
+    </button>`).join('');
+  $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{ setView(b.dataset.view); });
+}
+function statusChips(){
+  const statuses = [
+    ['all','全部'], ['unmastered','未掌握'], ['bookmarked','收藏'], ['wrong','错题']
+  ];
+  return statuses.map(([k,label])=>{
+    let cnt = 0;
+    if(k==='unmastered') cnt = TOTAL - Object.keys(state.mastered).length;
+    if(k==='bookmarked') cnt = Object.keys(state.bookmarks).length;
+    if(k==='wrong') cnt = Object.keys(state.wrong).length;
+    return `<button class="chip ${ui.status===k?'active':''}" data-status="${k}">${label}${k==='all'?'':` <span class="cnt">${cnt}</span>`}</button>`;
+  }).join('');
+}
+function renderToolbar(){
+  const typeChips = [`<button class="chip ${ui.type==='all'?'active':''}" data-type="all">全部 <span class="cnt">${TOTAL}</span></button>`]
+    .concat(TYPES.map(t=>`<button class="chip ${ui.type===t?'active':''}" data-type="${t}">${t} <span class="cnt">${TYPE_COUNTS[t]||0}</span></button>`)).join('');
+  let html = '';
+  if(ui.view === 'flash' || ui.view === 'quiz'){
+    html = `
+      <div class="search-wrap"><span class="search-ico">⌕</span><input id="searchInput" placeholder="搜索题干 / 选项 / 关键词…" value="${esc(ui.q)}"></div>
+      <button class="btn small ${ui.shuffle?'primary':''}" id="shuffleBtn">⇄ ${ui.shuffle?'乱序中':'顺序'}</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;width:100%">${typeChips}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;width:100%">${statusChips()}</div>
+    `;
+  } else if(ui.view === 'bank'){
+    html = `
+      <div class="search-wrap"><span class="search-ico">⌕</span><input id="searchInput" placeholder="搜索题目、选项、答案…" value="${esc(ui.q)}"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;width:100%">${typeChips}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${statusChips()}
+        <button class="btn small ghost" id="bankAnsBtn">${ui.bankAnswer?'隐藏答案':'显示答案'}</button>
+      </div>
+    `;
+  } else if(ui.view === 'wrong'){
+    html = `
+      <div class="search-wrap"><span class="search-ico">⌕</span><input id="searchInput" placeholder="在错题中搜索…" value="${esc(ui.q)}"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;width:100%">${typeChips}</div>
+      <button class="btn small primary" id="quizWrongBtn">▷ 用错题刷题</button>
+    `;
+  }
+  $('#toolbar').innerHTML = html;
+  $('#toolbar').querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{ ui.type=b.dataset.type; ui.page=1; refreshDeck(false); render(); });
+  $('#toolbar').querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>{ ui.status=b.dataset.status; ui.page=1; refreshDeck(false); render(); });
+  const si = $('#searchInput');
+  if(si){
+    si.oninput = (e)=>{ ui.q = e.target.value; ui.page=1; refreshDeck(true); render(); };
+    si.onkeydown = (e)=>{ if(e.key==='Escape'){ ui.q=''; render(); } };
+  }
+  const sh = $('#shuffleBtn');
+  if(sh) sh.onclick = ()=>{ ui.shuffle = !ui.shuffle; refreshDeck(false); render(); };
+  const ba = $('#bankAnsBtn');
+  if(ba) ba.onclick = ()=>{ ui.bankAnswer = !ui.bankAnswer; render(); };
+  const qw = $('#quizWrongBtn');
+  if(qw) qw.onclick = ()=>{
+    if(!Object.keys(state.wrong).length){ toast('错题本还是空的，先去刷题吧'); return; }
+    ui.status = 'wrong'; ui.type = 'all'; ui.q=''; ui.view='quiz'; buildQuizDeck(false); render();
+  };
+}
+function refreshDeck(keepIndex){
+  if(ui.view==='flash') buildFlashDeck(keepIndex);
+  if(ui.view==='quiz') buildQuizDeck(keepIndex);
+}
+function setView(v){
+  ui.view = v; ui.page = 1;
+  if(v==='quiz') ui.status = 'all';
+  if(v==='wrong') { ui.status='wrong'; ui.type='all'; }
+  if(v==='flash') { ui.status='all'; }
+  if(v==='bank') ui.status='all';
+  if(!ui.q) ui.q='';
+  refreshDeck(false);
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderHeader(){
+  const [t, sub] = PAGE_TITLE[ui.view];
+  $('#pageTitle').textContent = t;
+  $('#pageSub').textContent = sub;
+  let chips = '';
+  if(ui.view === 'quiz'){
+    const acc = state.stats.answered ? Math.round(state.stats.correct / state.stats.answered * 100) : 0;
+    chips = `<div class="stat-pill"><b>${state.stats.answered}</b>已作答</div><div class="stat-pill"><b>${acc}%</b>正确率</div>`;
+  } else if(ui.view === 'flash'){
+    chips = `<div class="stat-pill"><b>${Object.keys(state.mastered).length}</b>已掌握</div><div class="stat-pill"><b>${TOTAL - Object.keys(state.mastered).length}</b>待背</div>`;
+  } else if(ui.view === 'bank'){
+    chips = `<div class="stat-pill"><b>${filteredList().length}</b>当前筛选结果</div>`;
+  } else if(ui.view === 'wrong'){
+    chips = `<div class="stat-pill"><b>${Object.keys(state.wrong).length}</b>道错题</div>`;
+  }
+  $('#topChips').innerHTML = chips;
+}
+
+/* ---------- flash view ---------- */
+function renderFlash(){
+  if(ui.flashDeck.length === 0){
+    const hasFilter = ui.type!=='all' || ui.status!=='all' || ui.q.trim();
+    renderEmpty(hasFilter ? '这个筛选条件下暂时没有题目' : '太棒了，这里的题都背完了', hasFilter ? '可以切换题型或恢复“全部”继续复习。' : '可以切到“自测刷题”检验一下掌握情况，或者重置筛选。');
+    return;
+  }
+  const q = bankById(ui.flashDeck[ui.flashIdx]);
+  const revealed = ui.flashReveal;
+  const keys = answerKeys(q);
+  const optHtml = q.o.map(o=>{
+    const isAns = keys.includes(o.k);
+    const cls = revealed && isAns ? 'correct' : (revealed ? 'dim' : '');
+    return `<div class="opt ${cls}">
+      <span class="key">${esc(o.k)}</span>
+      <span class="opt-text">${esc(o.t)}</span>
+      ${revealed && isAns ? '<span class="opt-mark">✓</span>' : ''}
+    </div>`;
+  }).join('');
+  const ansBlock = !revealed ? '' : (isObjective(q) ? `
+    <div class="answer-panel">
+      <div class="ans-head">✓ 官方参考答案</div>
+      <div class="ans-body">${answerText(q)}</div>
+      ${expHtml(q)}
+    </div>` : `
+    <div class="answer-panel">
+      <div class="ans-head">✎ 参考解答</div>
+      <div class="ref-box">${renderRef(q.ref||'暂无参考答案')}</div>
+      ${q.exp?`<div class="ans-exp"><b>📖 评分要点</b>${esc(q.exp)}</div>`:''}
+    </div>`);
+  const bookmarked = !!state.bookmarks[q.n];
+  const mastered = !!state.mastered[q.n];
+  $('#view').innerHTML = `
+    <div class="session-head">
+      <div class="deck-position"><span class="deck-dot"></span>卡片 <b>${ui.flashIdx+1}</b> / ${ui.flashDeck.length}　·　已掌握 ${Object.keys(state.mastered).length}/${TOTAL}</div>
+      <div class="hint"><kbd>空格</kbd> 翻面　<kbd>←</kbd> <kbd>→</kbd> 切换</div>
+    </div>
+    <div class="q-card">
+      <div class="q-meta">
+        <span class="q-no">Q<b>${q.n}</b></span>
+        ${badge(q.t)}
+        <button class="icon-btn ${bookmarked?'on':''}" id="bookmarkBtn">${bookmarked?'★ 已收藏':'☆ 收藏'}</button>
+      </div>
+      <div class="stem">${esc(q.s)}</div>
+      <div class="options">${optHtml}</div>
+      ${ansBlock}
+      <div class="card-actions">
+        <div class="group">
+          <button class="btn" id="prevBtn" ${ui.flashIdx===0?'disabled':''}>← 上一题</button>
+          <button class="btn ghost" id="nextBtn" ${ui.flashIdx>=ui.flashDeck.length-1?'disabled':''}>下一题 →</button>
+        </div>
+        <div class="group">
+          ${!revealed
+            ? `<button class="btn coral" id="revealBtn">显示答案 <kbd style="background:rgba(255,255,255,.2);border-color:transparent;color:#fff">空格</kbd></button>`
+            : `<button class="btn" id="againBtn">还不熟</button>
+               <button class="btn primary" id="knowBtn">${mastered?'继续保持 ✓':'记住了 ✓'}</button>`}
+        </div>
+      </div>
+    </div>`;
+  $('#bookmarkBtn').onclick = ()=>{ toggleBookmark(q.n); render(); };
+  $('#prevBtn').onclick = ()=>{ if(ui.flashIdx>0){ ui.flashIdx--; ui.flashReveal=false; render(); } };
+  $('#nextBtn').onclick = ()=>{ if(ui.flashIdx<ui.flashDeck.length-1){ ui.flashIdx++; ui.flashReveal=false; render(); } };
+  const rb = $('#revealBtn'); if(rb) rb.onclick = ()=>{ ui.flashReveal = true; render(); };
+  const ab = $('#againBtn'); if(ab) ab.onclick = ()=>{ state.wrong[q.n]=(state.wrong[q.n]||0)+1; delete state.mastered[q.n]; state.persist(); nextFlash(); };
+  const kb = $('#knowBtn'); if(kb) kb.onclick = ()=>{ state.mastered[q.n]=true; delete state.wrong[q.n]; state.persist(); nextFlash(); };
+  typeset();
+}
+function nextFlash(){
+  if(ui.flashIdx < ui.flashDeck.length-1){ ui.flashIdx++; ui.flashReveal=false; render(); }
+  else { ui.flashReveal=false; render(); }
+}
+
+/* ---------- quiz view ---------- */
+function renderQuiz(){
+  if(ui.quizDeck.length === 0){
+    renderEmpty('这个筛选条件下暂时没有题目', '可以切换题型或恢复“全部”继续刷题。');
+    return;
+  }
+  const q = bankById(ui.quizDeck[ui.quizIdx]);
+  const submitted = ui.quizSubmitted;
+  const sel = ui.quizSel;
+  const correct = submitted && isCorrect(q, sel);
+  const keys = answerKeys(q);
+  let optionsHtml = '';
+  if(isObjective(q)){
+    optionsHtml = q.o.map(o=>{
+      let cls = '';
+      if(!submitted && sel.includes(o.k)) cls = 'selected';
+      if(submitted){
+        if(keys.includes(o.k)) cls = 'correct';
+        else if(sel.includes(o.k)) cls = 'wrong';
+        else cls = 'dim';
+      }
+      let mark = '';
+      if(submitted && keys.includes(o.k)) mark = '✓';
+      if(submitted && sel.includes(o.k) && !keys.includes(o.k)) mark = '✕';
+      const disabled = submitted ? 'disabled' : '';
+      return `<button class="opt ${cls}" data-key="${esc(o.k)}" ${disabled}>
+        <span class="key">${esc(o.k)}</span>
+        <span class="opt-text">${esc(o.t)}</span>
+        ${mark?`<span class="opt-mark">${mark}</span>`:''}
+      </button>`;
+    }).join('');
+  }
+  let panel = '';
+  if(submitted){
+    if(isObjective(q)){
+      panel = `<div class="answer-panel ${correct?'':'wrong-panel'}">
+        <div class="ans-head">${correct?'✓ 回答正确':'✕ 回答错误'}</div>
+        <div class="ans-body">${answerText(q)}</div>
+        ${expHtml(q)}
+      </div>`;
+    } else if(ui.quizRevealRef){
+      panel = `<div class="answer-panel"><div class="ans-head">✎ 参考解答</div><div class="ref-box">${renderRef(q.ref||'')}</div>${q.exp?`<div class="ans-exp"><b>📖 评分要点</b>${esc(q.exp)}</div>`:''}</div>`;
+    }
+  }
+  const isMulti = q.t === '多选题';
+  const showRef = !isObjective(q);
+  const canSubmit = isObjective(q) ? sel.length>0 : true;
+  $('#view').innerHTML = `
+    <div class="session-head">
+      <div class="deck-position"><span class="deck-dot"></span>第 <b>${ui.quizIdx+1}</b> / ${ui.quizDeck.length} 题　·　本轮正确率 ${state.stats.answered?Math.round(state.stats.correct/state.stats.answered*100):0}%</div>
+      <div class="hint">${isMulti?'多选题：可选择多个选项':showRef?'主观题：先自己想一想，再看参考解答':'单选题 / 判断题：选中一个选项'}</div>
+    </div>
+    <div class="q-card">
+      <div class="q-meta">
+        <span class="q-no">Q<b>${q.n}</b></span>
+        ${badge(q.t)}
+        ${state.mastered[q.n]?'<span class="badge judge">已掌握</span>':''}
+        <button class="icon-btn ${state.bookmarks[q.n]?'on':''}" id="bookmarkBtn">${state.bookmarks[q.n]?'★ 已收藏':'☆ 收藏'}</button>
+      </div>
+      <div class="stem">${esc(q.s)}</div>
+      ${isObjective(q)?`<div class="options">${optionsHtml}</div>`:`<div class="hint" style="margin:6px 0 4px">这是一道${q.t}，建议先独立写出思路/代码，再核对参考答案。</div>`}
+      ${panel}
+      <div class="card-actions">
+        <div class="group">
+          <button class="btn" id="prevQuizBtn" ${ui.quizIdx===0?'disabled':''}>← 上一题</button>
+          ${submitted?`<button class="btn" id="nextQuizBtn">下一题 →</button>`:''}
+        </div>
+        <div class="group">
+          ${showRef && !submitted
+            ? `<button class="btn coral" id="revealRefBtn">查看参考解答</button>`
+            : (!submitted ? `<button class="btn primary" id="submitQuizBtn" ${canSubmit?'':'disabled'}>${isMulti?'提交答案':'提交答案'}</button>` : `<button class="btn primary" id="nextQuizBtn2">${ui.quizIdx>=ui.quizDeck.length-1?'完成本轮':'下一题 →'}</button>`)}
+        </div>
+      </div>
+    </div>`;
+  $('#bookmarkBtn').onclick = ()=>{ toggleBookmark(q.n); render(); };
+  $('#view').querySelectorAll('.opt[data-key]').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(ui.quizSubmitted) return;
+      const k = btn.dataset.key;
+      if(isMulti){
+        if(ui.quizSel.includes(k)) ui.quizSel = ui.quizSel.filter(x=>x!==k);
+        else ui.quizSel.push(k);
+      } else ui.quizSel = [k];
+      render();
+    };
+  });
+  const pb = $('#prevQuizBtn'); if(pb) pb.onclick = ()=>{ if(ui.quizIdx>0){ ui.quizIdx--; resetQuizAnswer(); render(); } };
+  const sb = $('#submitQuizBtn'); if(sb) sb.onclick = submitQuiz;
+  const rr = $('#revealRefBtn'); if(rr) rr.onclick = ()=>{ ui.quizSubmitted=true; ui.quizRevealRef=true; state.stats.answered++; state.stats.correct++; state.persist(); render(); };
+  const nx1 = $('#nextQuizBtn'); if(nx1) nx1.onclick = nextQuiz;
+  const nx2 = $('#nextQuizBtn2'); if(nx2) nx2.onclick = nextQuiz;
+  typeset();
+}
+function resetQuizAnswer(){ ui.quizSubmitted=false; ui.quizSel=[]; ui.quizRevealRef=false; }
+function submitQuiz(){
+  const q = bankById(ui.quizDeck[ui.quizIdx]);
+  if(isObjective(q)){
+    if(!ui.quizSel.length) return;
+    ui.quizSubmitted = true;
+    const ok = isCorrect(q, ui.quizSel);
+    state.stats.answered++; if(ok) state.stats.correct++;
+    if(ok){ delete state.wrong[q.n]; } else { state.wrong[q.n]=(state.wrong[q.n]||0)+1; delete state.mastered[q.n]; }
+    state.persist(); render();
+  }
+}
+function nextQuiz(){
+  resetQuizAnswer();
+  if(ui.quizIdx < ui.quizDeck.length-1){ ui.quizIdx++; render(); }
+  else {
+    toast('本轮完成！🎉');
+    ui.quizIdx = 0; ui.shuffle = false; buildQuizDeck(false); render();
+  }
+}
+
+/* ---------- bank list ---------- */
+function renderBank(isWrongView){
+  const list = filteredList();
+  if(list.length === 0){
+    renderEmpty(isWrongView?'错题本还是空的':'没有找到符合条件的题目', isWrongView?'做题时答错的题会自动收进这里。':'换一个关键词或题型试试。');
+    return;
+  }
+  const per = 20;
+  const pages = Math.max(1, Math.ceil(list.length/per));
+  if(ui.page > pages) ui.page = pages;
+  const slice = list.slice((ui.page-1)*per, ui.page*per);
+  const cards = slice.map(q=>{
+    const keys = answerKeys(q);
+    const mastered = !!state.mastered[q.n];
+    const bookmarked = !!state.bookmarks[q.n];
+    const wrong = !!state.wrong[q.n];
+    const showAns = ui.bankAnswer || isWrongView;
+    let opts = '';
+    if(q.o.length){
+      opts = `<div class="bank-opts">${q.o.map(o=>{
+        const cls = showAns ? (keys.includes(o.k)?'is-answer':'') : '';
+        return `<div class="bank-opt ${cls}">${esc(o.k)}. ${esc(o.t)}</div>`;
+      }).join('')}</div>`;
+    }
+    let ans = '';
+    if(q.o.length){
+      ans = showAns ? `<div class="bank-answer">答案：${esc(q.a)}　${keys.map(k=>`${k}. ${esc((q.o.find(o=>o.k===k)||{}).t||'')}`).join('；')}</div>`
+                    : `<div class="bank-answer muted">答案已隐藏，点击上方“显示答案”查看</div>`;
+    } else {
+      ans = `<div class="bank-answer">主观题：保留参考解答，建议先自己作答再对照</div>`;
+    }
+    const exp = showAns ? expHtml(q) : '';
+    const ref = (!q.o.length && showAns && q.ref) ? `<div class="ref-box" style="margin-top:11px">${renderRef(q.ref)}</div>` : '';
+    return `<article class="bank-card" data-n="${q.n}">
+      <div class="bank-top">
+        <span class="q-no">Q<b>${q.n}</b></span>
+        ${badge(q.t)}
+        ${wrong?'<span class="badge design">错题</span>':''}
+        ${mastered?'<span class="badge judge">已掌握</span>':''}
+        <div class="bank-tools">
+          <button class="icon-btn ${bookmarked?'on':''}" data-act="bookmark">${bookmarked?'★':'☆'}</button>
+          <button class="icon-btn ${mastered?'on':''}" data-act="master">${mastered?'✓ 已掌握':'标记掌握'}</button>
+          ${wrong?`<button class="icon-btn" data-act="unwrong">移出错题</button>`:''}
+        </div>
+      </div>
+      <div class="bank-stem">${esc(q.s)}</div>
+      ${opts}
+      ${ans}${ref}${exp}
+    </article>`;
+  }).join('');
+  const pag = pages>1 ? `<div class="pagination">
+      <button class="page-btn" id="prevPage" ${ui.page===1?'disabled':''}>← 上一页</button>
+      <span class="hint">第 ${ui.page} / ${pages} 页 · 共 ${list.length} 题</span>
+      <button class="page-btn" id="nextPage" ${ui.page===pages?'disabled':''}>下一页 →</button>
+    </div>` : `<div class="pagination"><span class="hint">共 ${list.length} 题</span></div>`;
+  $('#view').innerHTML = `<div class="list-grid">${cards}</div>${pag}`;
+  $('#view').querySelectorAll('.bank-tools button').forEach(b=>{
+    b.onclick = (e)=>{
+      const card = b.closest('.bank-card'); const n = Number(card.dataset.n);
+      const act = b.dataset.act;
+      if(act==='bookmark'){ toggleBookmark(n); }
+      if(act==='master'){ if(state.mastered[n]) delete state.mastered[n]; else { state.mastered[n]=true; delete state.wrong[n]; } state.persist(); }
+      if(act==='unwrong'){ delete state.wrong[n]; state.persist(); toast('已移出错题本'); }
+      render();
+    };
+  });
+  const pp = $('#prevPage'); if(pp) pp.onclick = ()=>{ ui.page--; render(); window.scrollTo({top:0,behavior:'smooth'}); };
+  const np = $('#nextPage'); if(np) np.onclick = ()=>{ ui.page++; render(); window.scrollTo({top:0,behavior:'smooth'}); };
+  typeset();
+}
+function renderEmpty(title, desc){
+  $('#view').innerHTML = `<div class="empty"><div class="big">✦</div><h3>${esc(title)}</h3><div>${esc(desc)}</div></div>`;
+}
+function toggleBookmark(n){
+  if(state.bookmarks[n]) delete state.bookmarks[n]; else state.bookmarks[n]=true;
+  state.persist(); updateStats(); renderNav();
+}
+
+/* ---------- main render ---------- */
+function render(){
+  renderHeader(); renderToolbar(); updateStats(); renderNav();
+  if(ui.view==='flash') renderFlash();
+  else if(ui.view==='quiz') renderQuiz();
+  else if(ui.view==='bank') renderBank(false);
+  else if(ui.view==='wrong') renderBank(true);
+}
+$('#resetBtn').onclick = ()=>{
+  if(confirm('确定要重置所有复习进度吗？掌握、错题、收藏都会清空。')){
+    state.reset(); buildFlashDeck(false); buildQuizDeck(false); ui.q=''; ui.type='all'; ui.status='all'; toast('进度已重置'); render();
+  }
+};
+document.addEventListener('keydown', (e)=>{
+  if(['INPUT','TEXTAREA','SELECT'].includes((e.target.tagName||'').toUpperCase())) return;
+  if(ui.view==='flash'){
+    if(e.code==='Space'){ e.preventDefault(); if(!ui.flashReveal){ ui.flashReveal=true; render(); } else { nextFlash(); } }
+    if(e.key==='ArrowLeft' && ui.flashIdx>0){ ui.flashIdx--; ui.flashReveal=false; render(); }
+    if(e.key==='ArrowRight' && ui.flashIdx<ui.flashDeck.length-1){ ui.flashIdx++; ui.flashReveal=false; render(); }
+  } else if(ui.view==='quiz'){
+    const q = bankById(ui.quizDeck[ui.quizIdx]);
+    if(!q) return;
+    if(/^[1-9]$/.test(e.key) && isObjective(q) && !ui.quizSubmitted){
+      const idx = Number(e.key)-1; const o = q.o[idx]; if(o){ const k=o.k; if(q.t==='多选题'){ if(ui.quizSel.includes(k)) ui.quizSel=ui.quizSel.filter(x=>x!==k); else ui.quizSel.push(k); } else ui.quizSel=[k]; render(); }
+    }
+    if(e.key==='Enter'){ e.preventDefault(); if(!ui.quizSubmitted && isObjective(q)) submitQuiz(); else if(ui.quizSubmitted) nextQuiz(); }
+  }
+});
+buildFlashDeck(false); buildQuizDeck(false); render();
+</script>
+</body>
+</html>
