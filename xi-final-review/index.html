@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7f171c">
+<title>习近平新时代中国特色社会主义思想概论 · 期末复习题库</title>
+<style>
+:root{
+  --paper:#f2eadc; --paper-2:#fbf7ee; --ink:#211915; --ink-2:#3d302a;
+  --muted:#786c63; --line:rgba(33,25,21,.15); --gold:#d9b25f; --gold-2:#b68a39;
+  --red:#961d23; --red-2:#74161b; --white:#fffdf8; --green:#2f7b51;
+  --coral:#bd4d2c; --shadow:0 22px 60px rgba(35,25,18,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}
+body{
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC","Helvetica Neue",sans-serif;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(217,178,95,.22), transparent 27rem),
+    radial-gradient(circle at 90% 4%, rgba(150,29,35,.12), transparent 25rem),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(33,25,21,.032) 40px),
+    var(--paper);
+  line-height:1.5;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid rgba(150,29,35,.32);outline-offset:2px}
+.app{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:100vh;position:relative;z-index:1}
+.sidebar{
+  background:linear-gradient(165deg,#291916 0%,#1c110f 64%,#221411 100%);color:var(--paper-2);padding:28px 22px 22px;
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow:auto;border-right:1px solid rgba(255,255,255,.08);
+}
+.brand{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.14)}
+.brand-kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.brand h1{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;font-size:32px;line-height:1.12;margin:8px 0 0;font-weight:900;letter-spacing:.01em}
+.brand-mark{
+  flex:0 0 58px;width:58px;height:58px;display:grid;place-items:center;border-radius:12px;
+  border:1px solid rgba(217,178,95,.85);box-shadow:inset 0 0 0 3px rgba(217,178,95,.17);
+  background:rgba(217,178,95,.08);color:var(--gold);font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  font-size:21px;font-weight:900;letter-spacing:.06em;line-height:1;
+}
+.meta-chip{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:5px 10px;border:1px solid rgba(217,178,95,.3);border-radius:999px;font-size:11px;color:#ecdfc7;background:rgba(255,255,255,.035)}
+.nav{margin-top:22px;display:grid;gap:8px}
+.nav-btn{width:100%;border:0;background:transparent;color:#e1d7cc;border-radius:13px;padding:12px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font-weight:700;transition:.2s}
+.nav-btn:hover{background:rgba(255,255,255,.07);color:#fff;transform:translateX(2px)}
+.nav-btn.active{background:linear-gradient(135deg,var(--gold),#e9cd8c);color:#2a1c14;box-shadow:0 7px 24px rgba(217,178,95,.18)}
+.nav-btn small{font-weight:500;opacity:.68}
+.nav-count{font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.12);flex:0 0 auto}
+.nav-btn.active .nav-count{background:rgba(33,25,21,.12)}
+.stats{margin-top:24px;padding:15px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1)}
+.stats-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:#c9bcb0}
+.stats-big{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-size:34px;font-weight:900;color:var(--paper-2);line-height:1.1;margin:5px 0}
+.progress-track{height:8px;background:rgba(255,255,255,.13);border-radius:999px;overflow:hidden;margin-top:10px}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),#f1dfb0);transition:width .35s}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.mini-stat{padding:9px 7px;border-radius:10px;background:rgba(0,0,0,.18);text-align:center}
+.mini-stat b{display:block;font-size:18px;color:#fff}.mini-stat span{font-size:10px;color:#bcae9f}
+.reset-btn{margin-top:12px;width:100%;border:1px solid rgba(255,255,255,.14);background:transparent;color:#cdbfb2;border-radius:10px;padding:8px 10px;font-size:11px;font-weight:700}
+.reset-btn:hover{background:rgba(255,255,255,.06);color:#fff}
+.side-note{margin-top:auto;padding-top:22px;color:#b7a797;font-size:11px;line-height:1.72}
+.side-note strong{color:var(--gold)}
+.main{padding:28px 34px 58px;min-width:0}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:22px;margin-bottom:22px}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:900;color:var(--red)}
+.topbar h2{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;font-size:clamp(32px,4vw,54px);line-height:1.05;letter-spacing:.01em;margin:6px 0 8px;font-weight:900}
+.topbar p{margin:0;color:var(--muted);max-width:710px;font-size:14px;line-height:1.7}
+.top-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.search-box{position:relative}
+.search-box input{width:260px;max-width:100%;padding:11px 14px 11px 37px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.82);outline:none;backdrop-filter:blur(6px)}
+.search-box input:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(150,29,35,.1)}
+.search-box::before{content:"⌕";position:absolute;left:14px;top:8px;font-size:19px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--white);color:var(--ink);padding:10px 14px;border-radius:12px;font-weight:800;transition:.18s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 19px rgba(33,25,21,.11)}
+.btn.primary{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.primary:hover{background:var(--red-2)}
+.btn.gold{background:var(--gold);border-color:var(--gold-2);color:#2a1c14}
+.btn.coral{background:var(--coral);color:#fff;border-color:var(--coral)}
+.btn.ghost{background:transparent}
+.btn.small{padding:7px 10px;border-radius:9px;font-size:12px}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,253,248,.68);backdrop-filter:blur(8px)}
+.filter-field{display:flex;align-items:center;gap:7px;min-width:0}
+.filter-field span{font-size:12px;color:var(--muted);font-weight:800;flex:0 0 auto}
+.toolbar select{border:1px solid var(--line);border-radius:10px;padding:8px 28px 8px 10px;background:var(--white);color:var(--ink);max-width:290px;min-width:0}
+.toolbar .spacer{flex:1}
+.segmented{display:inline-flex;background:rgba(33,25,21,.07);padding:3px;border-radius:10px;flex-wrap:wrap}
+.segmented button{border:0;background:transparent;padding:7px 11px;border-radius:8px;font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.segmented button.active{background:var(--red);color:#fff}
+.q-card{background:rgba(255,253,248,.93);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden;position:relative;animation:cardIn .34s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.q-top{padding:22px 26px 0;display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.q-index{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-size:72px;line-height:.84;font-weight:900;letter-spacing:-.07em;color:var(--red);min-width:122px}
+.q-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:900;border:1px solid var(--line);background:var(--paper-2);line-height:1.25}
+.pill.type{background:rgba(217,178,95,.22);color:#76500f;border-color:rgba(182,138,57,.34)}
+.pill.topic{background:rgba(150,29,35,.08);color:var(--red);border-color:rgba(150,29,35,.16)}
+.pill.review{background:#fff0e6;color:#a94718;border-color:#efbd9d}
+.pill.easywrong{background:#fff3d8;color:#9b5c0c;border-color:#e9c281}
+.pill.star{cursor:pointer;font-family:inherit}.pill.star.on{background:#f9e8b8;color:#6d4a0c}
+.pill.ok{background:#e4f4e9;color:#1f6a42;border-color:#abd6ba}
+.pill.bad{background:#fde9e4;color:#a52d1c;border-color:#eab2a5}
+.q-body{padding:22px 26px 28px 148px}
+.q-stem{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;font-size:22px;line-height:1.78;font-weight:700;margin:0 0 20px;word-break:break-word;overflow-wrap:anywhere}
+.q-stem br{content:"";display:block;margin-bottom:3px}
+.options{display:grid;gap:11px}
+.option{border:1px solid var(--line);border-radius:15px;padding:14px 15px;background:rgba(255,255,255,.58);display:flex;gap:13px;align-items:flex-start;text-align:left;transition:.18s;width:100%;color:var(--ink)}
+.option:hover{border-color:var(--gold-2);transform:translateY(-1px);box-shadow:0 8px 22px rgba(182,138,57,.11)}
+.option .key{flex:0 0 31px;height:31px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);font-weight:900;font-size:13px}
+.option .text{font-size:15px;line-height:1.68;padding-top:2px;word-break:break-word;overflow-wrap:anywhere}
+.option.selected{background:#fbf1dd;border-color:var(--gold-2);box-shadow:0 0 0 3px rgba(217,178,95,.16)}
+.option.selected .key{background:var(--red);color:#fff;border-color:var(--red)}
+.option.correct{background:#eef8f0;border-color:#6ea781}.option.correct .key{background:var(--green);color:#fff;border-color:var(--green)}
+.option.wrong{background:#fdf0ec;border-color:var(--coral)}.option.wrong .key{background:var(--coral);color:#fff;border-color:var(--coral)}
+.q-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.answer-panel{margin:0 26px 26px 148px;border-radius:18px;border:1px solid rgba(33,25,21,.12);background:var(--paper-2);padding:20px;animation:panelIn .26s ease both}
+@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.answer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.answer-label{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);font-weight:900}
+.answer-value{font-size:24px;font-weight:900;color:var(--red);font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+.answer-text{font-size:15px;line-height:1.8;margin:8px 0;display:grid;gap:4px}
+.basis{margin-top:10px;border-left:3px solid var(--gold);padding:10px 12px;background:rgba(217,178,95,.12);border-radius:0 10px 10px 0;font-size:13px;line-height:1.7;color:var(--ink-2)}
+.review-note{margin-top:10px;border-left:3px solid var(--coral);padding:10px 12px;background:#fff0e9;border-radius:0 10px 10px 0;font-size:13px;line-height:1.7;color:#82321c}
+.subjective-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bottom-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+.keyhint{font-size:11px;color:var(--muted);text-align:center;line-height:1.6}
+.list-wrap{display:grid;gap:13px}
+.list-card{border:1px solid var(--line);border-radius:18px;background:rgba(255,253,248,.86);overflow:hidden;box-shadow:0 8px 24px rgba(33,25,21,.05)}
+.list-card summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.list-card summary::-webkit-details-marker{display:none}
+.list-card summary::after{content:"＋";color:var(--muted);font-weight:900;font-size:16px;line-height:1;flex:0 0 auto;margin-left:4px}
+.list-card[open] summary::after{content:"－"}
+.list-q{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;font-size:16px;line-height:1.65;font-weight:700;word-break:break-word;overflow-wrap:anywhere;flex:1;min-width:0}
+.list-meta{font-size:11px;color:var(--muted);white-space:nowrap;text-align:right;line-height:1.65;flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.ans-chip{display:inline-flex;padding:3px 7px;border-radius:7px;background:rgba(150,29,35,.09);color:var(--red);font-weight:900;font-size:11px}
+.list-body{padding:0 18px 18px;border-top:1px dashed var(--line)}
+.list-options{padding-top:14px;display:grid;gap:7px}
+.list-opt{padding:8px 10px;border-radius:9px;background:rgba(33,25,21,.04);font-size:13px;line-height:1.58;word-break:break-word;overflow-wrap:anywhere}
+.list-opt.ok{background:#edf8f0;border-left:3px solid #6ea781}
+.quiz-hero{padding:42px 36px 36px;border-radius:24px;background:linear-gradient(135deg,#2a1815,#4b1b1c 72%,#612020);color:var(--paper-2);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.quiz-hero::after{content:"题";position:absolute;right:26px;bottom:-70px;font:900 260px/1 "Noto Serif SC","Songti SC","STSong","SimSun",serif;color:rgba(217,178,95,.11);pointer-events:none}
+.quiz-hero h3{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;font-size:40px;margin:0 0 10px;font-weight:900;position:relative;z-index:1}
+.quiz-hero p{max-width:700px;line-height:1.78;color:#e3d7ca;margin:0;position:relative;z-index:1;font-size:14px}
+.quiz-scope{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
+.quiz-scope label{font-size:12px;color:#e9dccd;font-weight:800;display:flex;align-items:center;gap:8px}
+.quiz-scope select{background:#fffaf0;color:#2a1b14;border:0;border-radius:10px;padding:9px 30px 9px 11px;max-width:320px;min-width:0;font-weight:700}
+.quiz-start{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
+.tip-card{padding:18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,253,248,.75);box-shadow:0 8px 24px rgba(33,25,21,.04)}
+.tip-card b{display:block;margin-bottom:6px;font-size:14px;color:var(--ink)}
+.tip-card p{color:var(--muted);line-height:1.65;font-size:13px;margin:0}
+.quiz-status{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
+.quiz-result{border-radius:24px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow);padding:28px;margin-bottom:18px}
+.result-score{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-size:72px;font-weight:900;line-height:1.05;color:var(--red);margin:8px 0 4px}
+.empty{padding:64px 24px;text-align:center;border:1px dashed rgba(33,25,21,.25);border-radius:22px;background:rgba(255,253,248,.52)}
+.empty h3{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-size:28px;margin:0 0 8px}
+.empty p{color:var(--muted);margin:0 0 4px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 12px 28px rgba(0,0,0,.22);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1100px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:relative;height:auto;display:grid;grid-template-columns:1fr auto;gap:16px;padding-bottom:20px}
+  .nav{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}
+  .stats{grid-column:1/-1}
+  .reset-btn{grid-column:1/-1;margin-top:0}
+  .side-note{display:none}
+  .main{padding:22px}
+  .q-body{padding-left:26px}
+  .answer-panel{margin-left:26px}
+}
+@media(max-width:760px){
+  .sidebar{display:block}
+  .brand{margin-bottom:16px}
+  .nav{grid-template-columns:repeat(2,1fr);margin-top:0}
+  .stats{margin-top:14px}
+  .topbar{flex-direction:column;gap:14px}
+  .top-actions{width:100%;justify-content:flex-start}
+  .search-box{flex:1 1 100%}
+  .search-box input{width:100%}
+  .main{padding:16px}
+  .toolbar{align-items:stretch;gap:10px}
+  .filter-field{flex:1 1 100%;flex-direction:column;align-items:stretch;gap:4px}
+  .toolbar select{max-width:100%;width:100%}
+  .toolbar .spacer{display:none}
+  .segmented{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+  .segmented button{padding:8px 4px}
+  .q-top{padding:18px 18px 0;gap:10px}
+  .q-index{font-size:54px;min-width:86px}
+  .q-meta{max-width:calc(100% - 96px)}
+  .q-stem{font-size:19px;line-height:1.72}
+  .q-body{padding:16px 18px 22px}
+  .answer-panel{margin:0 18px 18px;padding:16px}
+  .option{padding:11px 12px;gap:10px}
+  .option .text{font-size:14px}
+  .bottom-nav{flex-direction:column}
+  .keyhint{display:none}
+  .keyhint.show-mobile{display:block}
+  .quiz-hero{padding:28px 20px 24px}
+  .quiz-hero h3{font-size:32px}
+  .quiz-hero::after{font-size:180px;right:-6px;bottom:-40px}
+  .quiz-scope label{width:100%;flex-direction:column;align-items:stretch;gap:5px}
+  .quiz-scope select{max-width:100%;width:100%}
+  .quiz-start .btn{flex:1 1 calc(50% - 10px);text-align:center}
+  .list-card summary{flex-direction:column;gap:8px;padding:14px}
+  .list-card summary::after{display:none}
+  .list-meta{text-align:left;white-space:normal;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .list-body{padding:0 14px 16px}
+  .list-q{font-size:15.5px}
+  .quiz-result{padding:20px}
+  .result-score{font-size:58px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div>
+        <div class="brand-kicker">Final Exam Review</div>
+        <h1>新思想<br>期末题库</h1>
+        <div class="meta-chip">18 章 · 227 题 · 作业整理</div>
+      </div>
+      <div class="brand-mark" aria-hidden="true">习概</div>
+    </div>
+    <nav class="nav" id="nav" aria-label="复习模式"></nav>
+    <div class="stats">
+      <div class="stats-top"><span>总体进度</span><span id="progressPct">0%</span></div>
+      <div class="stats-big" id="progressBig">0 / 227</div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="stats-grid">
+        <div class="mini-stat"><b id="statMastered">0</b><span>已掌握</span></div>
+        <div class="mini-stat"><b id="statWrong">0</b><span>错题</span></div>
+        <div class="mini-stat"><b id="statStar">0</b><span>收藏</span></div>
+      </div>
+      <button class="reset-btn" id="resetProgress" type="button">重置学习进度</button>
+    </div>
+    <div class="side-note">
+      <strong>题库来源</strong><br>
+      学习通《习近平新时代中国特色社会主义思想概论》导论至第十七章，共 18 份章节作业。<br><br>
+      <strong>复习建议</strong><br>
+      先按章节刷单选题，再集中练多选题；答错自动进入错题本。全部答案已按学习通官方标准答案核对。
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow" id="modeEyebrow">STUDY MODE</div>
+        <h2 id="modeTitle">刷题练习</h2>
+        <p id="modeDesc">导论至第十七章 · 逐题作答，立即核对答案；错题自动进入错题本。</p>
+      </div>
+      <div class="top-actions">
+        <div class="search-box"><input id="searchInput" type="search" placeholder="搜索题干 / 选项 / 章节" autocomplete="off" aria-label="搜索题目"></div>
+        <button class="btn" id="shuffleBtn" type="button">随机一题</button>
+      </div>
+    </header>
+
+    <section class="toolbar" id="toolbar" aria-label="筛选条件">
+      <label class="filter-field"><span>章节</span><select id="chapterFilter"><option value="all">全部章节</option></select></label>
+      <label class="filter-field"><span>状态</span><select id="statusFilter">
+        <option value="all">全部</option><option value="unseen">未练习</option>
+        <option value="review">需复习</option><option value="mastered">已掌握</option>
+        <option value="wrong">错题</option><option value="starred">收藏</option>
+        <option value="homeworkwrong">作业曾错</option>
+      </select></label>
+      <div class="spacer"></div>
+      <div class="segmented" id="typeSeg" role="group" aria-label="题型筛选">
+        <button class="active" data-type="all" type="button">全库 227</button>
+        <button data-type="单选题" type="button">单选 185</button>
+        <button data-type="多选题" type="button">多选 42</button>
+      </div>
+    </section>
+
+    <div id="viewRoot"></div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const DATA = [{"id":1,"chapter":"导论","chapter_title":"导论","chapter_order":0,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"（ ）通过了关于《中国共产党章程(修正案)》的决议，把习近平新时代中国特色社会主义思想写入党章。","options":[{"key":"A","text":"党的十七大"},{"key":"B","text":"党的十八大"},{"key":"C","text":"党的十九大"},{"key":"D","text":"党的二十大"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 导论》作业"},{"id":2,"chapter":"导论","chapter_title":"导论","chapter_order":0,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"（ ）是改革开放以来我们党全部理论和实践的鲜明主题。","options":[{"key":"A","text":"贯彻新发展理念"},{"key":"B","text":"坚持和发展中国特色社会主义"},{"key":"C","text":"改革开放"},{"key":"D","text":"以经济建设为中心"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 导论》作业"},{"id":3,"chapter":"导论","chapter_title":"导论","chapter_order":0,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"（ ）是习近平新时代中国特色社会主义思想的主要内容，集中体现了这一思想体系的主要观点和基本精神，构成了这一思想体系的四梁八柱，发挥着统摄作用。","options":[{"key":"A","text":"“六个必须坚持”"},{"key":"B","text":"“十个明确”"},{"key":"C","text":"“十四个坚持”"},{"key":"D","text":"“十三个方面成就”"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 导论》作业"},{"id":4,"chapter":"导论","chapter_title":"导论","chapter_order":0,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"坚持和发展中国特色社会主义，总任务是（ ）。","options":[{"key":"A","text":"完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化"},{"key":"B","text":"建设中国特色社会主义法治体系、建设社会主义法治国家"},{"key":"C","text":"实现社会主义现代化和中华民族伟大复兴，在全面建成小康社会的基础上，分两步走在本世纪中叶建成富强民主文明和谐美丽的社会主义现代化强国"},{"key":"D","text":"建设一支听党指挥、能打胜仗、作风优良的人民军队，把人民军队建设成为世界一流军队"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 导论》作业"},{"id":5,"chapter":"导论","chapter_title":"导论","chapter_order":0,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"世界百年未有之大变局正在加速演变。（ ）仍然是时代主题，但是不稳定不确定性更加突出。","options":[{"key":"A","text":"发展与共享"},{"key":"B","text":"和平与融合"},{"key":"C","text":"和平与发展"},{"key":"D","text":"开放与包容"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 导论》作业"},{"id":6,"chapter":"导论","chapter_title":"导论","chapter_order":0,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"中国特色社会主义的战略布局是（ ）。","options":[{"key":"A","text":"“十个明确”"},{"key":"B","text":"“十四个坚持”"},{"key":"C","text":"“四个全面”"},{"key":"D","text":"“五位一体”"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 导论》作业"},{"id":7,"chapter":"导论","chapter_title":"导论","chapter_order":0,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"中国特色社会主义事业总体布局是（ ）。","options":[{"key":"A","text":"“三位一体”"},{"key":"B","text":"“四位一体”"},{"key":"C","text":"“五位一体”"},{"key":"D","text":"“六位一体”"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 导论》作业"},{"id":8,"chapter":"导论","chapter_title":"导论","chapter_order":0,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"党的二十大提出的（ ），是习近平新时代中国特色社会主义思想的世界观、方法论和贯穿其中的立场观点方法的重要体现。","options":[{"key":"A","text":"“六个必须坚持”"},{"key":"B","text":"“十四个坚持”"},{"key":"C","text":"“十个明确”"},{"key":"D","text":"“四个伟大”"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 导论》作业"},{"id":9,"chapter":"导论","chapter_title":"导论","chapter_order":0,"chapter_q_no":9,"type":"单选题","type_short":"单选","stem":"习近平新时代中国特色社会主义思想是对马克思列宁主义、毛泽东思想、邓小平理论、“三个代表”重要思想，科学发展观的继承和发展，是马克思主义中国化最新成果，是党和人民实践经验和集体智慧的结晶，是中国特色社会主义理论体系的重要组成部分，是全党全国人民为实现中华民族伟大复兴而奋斗的行动指南。这一思想的核心要义是（ ）。","options":[{"key":"A","text":"坚持和发展中国特色社会主义"},{"key":"B","text":"实现社会主义现代化"},{"key":"C","text":"推进马克思主义中国化时代化大众化"},{"key":"D","text":"坚持以经济建设为中心"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 导论》作业"},{"id":10,"chapter":"导论","chapter_title":"导论","chapter_order":0,"chapter_q_no":10,"type":"单选题","type_short":"单选","stem":"（ ）指出，党确立习近平同志党中央的核心、全党的核心地位，确立习近平新时代中国特色社会主义思想的指导地位。","options":[{"key":"A","text":"党的十八届五中全会"},{"key":"B","text":"党的十八届六中全会"},{"key":"C","text":"党的十九届五中全会"},{"key":"D","text":"党的十九届六中全会"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 导论》作业"},{"id":11,"chapter":"导论","chapter_title":"导论","chapter_order":0,"chapter_q_no":11,"type":"多选题","type_short":"多选","stem":"习近平新时代中国特色社会主义思想回答了（ ）重大时代课题。","options":[{"key":"A","text":"新时代坚持和发展什么样的中国特色社会主义、怎样坚持和发展中国特色社会主义"},{"key":"B","text":"建设什么样的社会主义现代化强国、怎样建设社会主义现代化强国"},{"key":"C","text":"建设什么样的长期执政的马克思主义政党、怎样建设长期执政的马克思主义政党"},{"key":"D","text":"建设什么美好的世界、怎样建设美好世界"}],"answer":["A","B","C"],"answer_text":"A、B、C","homework_wrong":false,"homework_answer":"A、B、C","note":"","source":"学习通《新思想 导论》作业"},{"id":12,"chapter":"导论","chapter_title":"导论","chapter_order":0,"chapter_q_no":12,"type":"多选题","type_short":"多选","stem":"习近平新时代中国特色社会主义思想是（ ），是中华文化和中国精神的时代精华，实现了（ ）。","options":[{"key":"A","text":"当代中国马克思主义"},{"key":"B","text":"二十一世纪马克思主义"},{"key":"C","text":"马克思主义中国化时代化新的飞跃"},{"key":"D","text":"马克思主义理论的创新发展"}],"answer":["A","B","C"],"answer_text":"A、B、C","homework_wrong":false,"homework_answer":"A、B、C","note":"","source":"学习通《新思想 导论》作业"},{"id":13,"chapter":"第一章","chapter_title":"第一章 新时代坚持和发展中国特色社会主义","chapter_order":1,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"习近平总书记在党的十九大报告中指出，中国特色社会主义进入新时代，我国社会主要矛盾（ ）。","options":[{"key":"A","text":"已经转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾"},{"key":"B","text":"是无产阶级同资产阶级之间的矛盾"},{"key":"C","text":"是官僚资本同民族资本之间的矛盾"},{"key":"D","text":"是人民日益增长的物质文化需要同落后的社会生产之间的矛盾。"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第一章》作业"},{"id":14,"chapter":"第一章","chapter_title":"第一章 新时代坚持和发展中国特色社会主义","chapter_order":1,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"中国共产党为什么能，中国特色社会主义为什么好，归根到底是（ ）。","options":[{"key":"A","text":"马克思主义行，是中国化时代化的马克思主义行"},{"key":"B","text":"中国共产党能"},{"key":"C","text":"中国特色社会主义好"},{"key":"D","text":"坚持四项基本原则，不犯错误"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第一章》作业"},{"id":15,"chapter":"第一章","chapter_title":"第一章 新时代坚持和发展中国特色社会主义","chapter_order":1,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"中国特色社会主义是近代以来中国社会发展的必然选择，是（ ）和（ ）的选择。","options":[{"key":"A","text":"历史；人民"},{"key":"B","text":"理论；实践"},{"key":"C","text":"路线；方略"},{"key":"D","text":"道路；方向"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第一章》作业"},{"id":16,"chapter":"第一章","chapter_title":"第一章 新时代坚持和发展中国特色社会主义","chapter_order":1,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"（ ）是新时代党和国家事业取得历史性成就、发生历史性变革的决定性因素，是党和人民应对一切不确定性的最大确定性、最大底气、最大保证。","options":[{"key":"A","text":"“两个确立”"},{"key":"B","text":"“四个自信”"},{"key":"C","text":"“两个维护”"},{"key":"D","text":"“三个务必”"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第一章》作业"},{"id":17,"chapter":"第一章","chapter_title":"第一章 新时代坚持和发展中国特色社会主义","chapter_order":1,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"（ ）是党和人民历经千辛万苦、付出巨大代价取得的根本成就，是实现中华民族伟大复兴的必由之路。","options":[{"key":"A","text":"改革开放"},{"key":"B","text":"中国特色社会主义"},{"key":"C","text":"社会主义现代化"},{"key":"D","text":"中国式现代化"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第一章》作业"},{"id":18,"chapter":"第一章","chapter_title":"第一章 新时代坚持和发展中国特色社会主义","chapter_order":1,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"（ ）一声炮响，使中国先进分子看到了一条崭新的道路，燃起了实现民族独立和人民解放的新希望。","options":[{"key":"A","text":"五四运动"},{"key":"B","text":"辛亥革命"},{"key":"C","text":"新文化运动"},{"key":"D","text":"十月革命"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第一章》作业"},{"id":19,"chapter":"第一章","chapter_title":"第一章 新时代坚持和发展中国特色社会主义","chapter_order":1,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"党的十八大后，党面临的主要任务是，实现（ ）,开启实现第二个百年奋斗目标新征程，朝着实现中华民族伟大复兴的宏伟目标继续前进。","options":[{"key":"A","text":"脱贫攻坚任务的胜利"},{"key":"B","text":"中国特色社会主义进入新时代"},{"key":"C","text":"第一个百年奋斗目标"},{"key":"D","text":"社会主义现代化"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第一章》作业"},{"id":20,"chapter":"第一章","chapter_title":"第一章 新时代坚持和发展中国特色社会主义","chapter_order":1,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"科学社会主义在21世纪的中国焕发出新的蓬勃生机，（ ）为人类实现现代化提供了新的选择，中国共产党和中国人民为解决人类面临的共同问题提供更多更好的中国智慧、中国方案、中国力量，为人类和平与发展崇高事业作出新的更大的贡献!","options":[{"key":"A","text":"中国式现代化"},{"key":"B","text":"中国特色社会主义"},{"key":"C","text":"供给侧结构性改革"},{"key":"D","text":"“四个全面”战略布局"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第一章》作业"},{"id":21,"chapter":"第一章","chapter_title":"第一章 新时代坚持和发展中国特色社会主义","chapter_order":1,"chapter_q_no":9,"type":"单选题","type_short":"单选","stem":"（ ）是新时代中国共产党的思想旗帜，是新时代党和国家事业发展的根本遵循。","options":[{"key":"A","text":"“五位一体”总体布局"},{"key":"B","text":"习近平新时代中国特色社会主义思想"},{"key":"C","text":"习近平法治思想"},{"key":"D","text":"习近平文化思想"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第一章》作业"},{"id":22,"chapter":"第一章","chapter_title":"第一章 新时代坚持和发展中国特色社会主义","chapter_order":1,"chapter_q_no":10,"type":"单选题","type_short":"单选","stem":"我国社会主义还处在（ ）,我们还面临很多没有弄清楚的问题和待解的难题，对许多重大问题的认识和处理都还处在不断深化的过程之中，这一点也不容置疑。","options":[{"key":"A","text":"初级阶段"},{"key":"B","text":"高级阶段"},{"key":"C","text":"发展阶段"},{"key":"D","text":"困难阶段"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第一章》作业"},{"id":23,"chapter":"第一章","chapter_title":"第一章 新时代坚持和发展中国特色社会主义","chapter_order":1,"chapter_q_no":11,"type":"多选题","type_short":"多选","stem":"中国特色社会主义新时代，（ ）。","options":[{"key":"A","text":"是承前启后、继往开来，在新的历史条件下继续夺取中国特色社会主义伟大胜利的时代。"},{"key":"B","text":"是决胜全面建成小康社会、进而全面建设社会主义现代化强国的时代。"},{"key":"C","text":"是全国各族人民团结奋斗、不断创造美好生活、逐步实现全体人民共同富裕的时代。"},{"key":"D","text":"是全体中华儿女勠力同心、奋力实现中华民族伟大复兴中国梦的时代。"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第一章》作业"},{"id":24,"chapter":"第一章","chapter_title":"第一章 新时代坚持和发展中国特色社会主义","chapter_order":1,"chapter_q_no":12,"type":"多选题","type_short":"多选","stem":"党的十九大概括了中国特色社会主义进入新时代的重大意义,这就是（ ）。","options":[{"key":"A","text":"意味着中华民族迎来了从站起来、富起来到强起来的伟大飞跃，迎来了中华民族伟大复兴的光明前景。"},{"key":"B","text":"意味着科学社会主义在中国焕发出强大生机活力，在世界上高高举起了中国特色社会主义伟大旗帜"},{"key":"C","text":"意味着中国特色社会主义道路、理论、制度、文化不断发展，拓展了发展中国家实现现代化的途径"},{"key":"D","text":"意味着中国已经建成社会主义现代化强国，全体人民过上共同富裕的生活。"}],"answer":["A","B","C"],"answer_text":"A、B、C","homework_wrong":false,"homework_answer":"A、B、C","note":"","source":"学习通《新思想 第一章》作业"},{"id":25,"chapter":"第二章","chapter_title":"第二章 以中国式现代化全面推进中华民族伟大复兴","chapter_order":2,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"一百年来，中国共产党团结带领中国人民进行的一切奋斗、一切牺牲、一切创造，归结起来就是一个主题（ ）。","options":[{"key":"A","text":"实现中华民族伟大复兴"},{"key":"B","text":"建立新中国"},{"key":"C","text":"追求共同富裕"},{"key":"D","text":"实现人民对美好生活的向往"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第二章》作业"},{"id":26,"chapter":"第二章","chapter_title":"第二章 以中国式现代化全面推进中华民族伟大复兴","chapter_order":2,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"中国梦归根到底是（ ），必须紧紧依靠人民来实现，必须不断为人民造福。","options":[{"key":"A","text":"国家的梦"},{"key":"B","text":"人民的梦"},{"key":"C","text":"民族的梦"},{"key":"D","text":"世界的梦"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第二章》作业"},{"id":27,"chapter":"第二章","chapter_title":"第二章 以中国式现代化全面推进中华民族伟大复兴","chapter_order":2,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"从全面建设社会主义现代化国家进程的阶段安排看来，到2035年，我国将（ ）。","options":[{"key":"A","text":"全面建成小康社会"},{"key":"B","text":"实现中华民族伟大复兴的中国梦"},{"key":"C","text":"把我国建设成为富强美丽文明和谐的社会主义现代化强国"},{"key":"D","text":"基本实现社会主义现代化"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第二章》作业"},{"id":28,"chapter":"第二章","chapter_title":"第二章 以中国式现代化全面推进中华民族伟大复兴","chapter_order":2,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"党的十九大提出，到（ ）各方面制度更加完善，国家治理体系和治理能力现代化基本实现。","options":[{"key":"A","text":"2035年"},{"key":"B","text":"2030年"},{"key":"C","text":"2025年"},{"key":"D","text":"2020年"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第二章》作业"},{"id":29,"chapter":"第二章","chapter_title":"第二章 以中国式现代化全面推进中华民族伟大复兴","chapter_order":2,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"2021年7月1日，习近平在天安门城楼上庄严宣告，经过全党全国各族人民持续奋斗，我们实现了（ ）。","options":[{"key":"A","text":"第一个百年奋斗目标"},{"key":"B","text":"社会主义现代化国家"},{"key":"C","text":"社会主义现代化强国"},{"key":"D","text":"中华民族伟大复兴"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第二章》作业"},{"id":30,"chapter":"第二章","chapter_title":"第二章 以中国式现代化全面推进中华民族伟大复兴","chapter_order":2,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"全面建成社会主义现代化强国的战略安排，把基本实现社会主义现代化的时间提前了（ ）年。","options":[{"key":"A","text":"25年"},{"key":"B","text":"15年"},{"key":"C","text":"35年"},{"key":"D","text":"10年"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第二章》作业"},{"id":31,"chapter":"第二章","chapter_title":"第二章 以中国式现代化全面推进中华民族伟大复兴","chapter_order":2,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"中国式现代化代表着人类文明进步的发展方向，是一种全新的（ ）。","options":[{"key":"A","text":"人类文明新形态"},{"key":"B","text":"制度"},{"key":"C","text":"模式"},{"key":"D","text":"路径"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第二章》作业"},{"id":32,"chapter":"第二章","chapter_title":"第二章 以中国式现代化全面推进中华民族伟大复兴","chapter_order":2,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"（ ），标志着第一个百年奋斗目标胜利实现，国家更富强、人民更幸福、社会更稳定、环境更优美，人民获得感幸福感安全感显著提升，中华民族实现了从大幅落后于时代到大踏步赶上时代的新跨越。","options":[{"key":"A","text":"打赢脱贫攻坚战"},{"key":"B","text":"成为世界第二大经济体"},{"key":"C","text":"中国特色社会主义进入新时代"},{"key":"D","text":"如期全面建成小康社会"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第二章》作业"},{"id":33,"chapter":"第二章","chapter_title":"第二章 以中国式现代化全面推进中华民族伟大复兴","chapter_order":2,"chapter_q_no":9,"type":"单选题","type_short":"单选","stem":"孙中山领导辛亥革命试图以建立资产阶级共和国、振兴实业等方案来实现现代化，他的（ ）被称为近代中国谋求现代化的第一份蓝图。","options":[{"key":"A","text":"《建国方略》"},{"key":"B","text":"《现代化之路》"},{"key":"C","text":"《中国方案》"},{"key":"D","text":"《振兴中华》"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第二章》作业"},{"id":34,"chapter":"第二章","chapter_title":"第二章 以中国式现代化全面推进中华民族伟大复兴","chapter_order":2,"chapter_q_no":10,"type":"单选题","type_short":"单选","stem":"（ ）是中国共产党和中国人民最显著的精神标识，是中国人民创造历史伟业的必由之路。","options":[{"key":"A","text":"自力更生"},{"key":"B","text":"团结奋斗"},{"key":"C","text":"斗争精神"},{"key":"D","text":"中国精神"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第二章》作业"},{"id":35,"chapter":"第二章","chapter_title":"第二章 以中国式现代化全面推进中华民族伟大复兴","chapter_order":2,"chapter_q_no":11,"type":"多选题","type_short":"多选","stem":"党的十九大报告中提出全面建设社会主义现代化国家的进程分两个阶段来安排（ ）。","options":[{"key":"A","text":"第一阶段，从2017年到2037年在全面建成小康社会的基础上，再奋斗15年，基本实现社会主义现代化"},{"key":"B","text":"第二个阶段，从2037年到本世纪中叶在基本实现现代化的基础上，再奋斗15年，把我国建成富强民主文明和谐美丽的社会主义现代化强国"},{"key":"C","text":"第一个阶段，从2020年到2035年，在全面建成小康社会的基础上，再奋斗15年，基本实现社会主义现代化"},{"key":"D","text":"第二个阶段，从2035年到本世纪中叶，在基本实现现代化的基础上，再奋斗15年，把我国建成富强民主文明和谐美丽的社会主义现代化强国"}],"answer":["C","D"],"answer_text":"C、D","homework_wrong":false,"homework_answer":"C、D","note":"","source":"学习通《新思想 第二章》作业"},{"id":36,"chapter":"第二章","chapter_title":"第二章 以中国式现代化全面推进中华民族伟大复兴","chapter_order":2,"chapter_q_no":12,"type":"多选题","type_short":"多选","stem":"推进中国式现代化需要牢牢把握的重大原则是（ ）和坚持发扬斗争精神 。","options":[{"key":"A","text":"坚持和加强党的全面领导"},{"key":"B","text":"坚持中国特色社会主义道路"},{"key":"C","text":"坚持以人民为中心的发展思想"},{"key":"D","text":"坚持深化改革开放"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第二章》作业"},{"id":37,"chapter":"第三章","chapter_title":"第三章 坚持党的全面领导","chapter_order":3,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"习近平指出:“一定要认清，中国最大的国情就是（ ）。什么是中国特色?这就是中国特色。”","options":[{"key":"A","text":"人口14亿"},{"key":"B","text":"中国共产党的领导"},{"key":"C","text":"人均GDP世界第二"},{"key":"D","text":"吃饭是个很大的问题"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第三章》作业"},{"id":38,"chapter":"第三章","chapter_title":"第三章 坚持党的全面领导","chapter_order":3,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"（ ）是党的领导的最高原则，是党保持团结统一和强大战斗力的关键所在。","options":[{"key":"A","text":"民主集中制"},{"key":"B","text":"党中央集中统一领导"},{"key":"C","text":"群众路线"},{"key":"D","text":"实事求是"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第三章》作业"},{"id":39,"chapter":"第三章","chapter_title":"第三章 坚持党的全面领导","chapter_order":3,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"维护党中央权威和集中统一领导，最关键的是（ ）。","options":[{"key":"A","text":"坚决维护习近平同志党中央的核心、全党的核心地位"},{"key":"B","text":"实行民主集中制"},{"key":"C","text":"修改党章，加强党中央权力"},{"key":"D","text":"严明政治纪律"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第三章》作业"},{"id":40,"chapter":"第三章","chapter_title":"第三章 坚持党的全面领导","chapter_order":3,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"党的领导制度是我国的（ ）。","options":[{"key":"A","text":"根本领导制度"},{"key":"B","text":"重要领导制度"},{"key":"C","text":"基本领导制度"},{"key":"D","text":"政策谋划制度"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第三章》作业"},{"id":41,"chapter":"第三章","chapter_title":"第三章 坚持党的全面领导","chapter_order":3,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"坚持党总揽全局、协调各方的领导核心地位，（ ）形象地说，这就像“众星捧月”，这个“月”就是中国共产党。","options":[{"key":"A","text":"习近平"},{"key":"B","text":"邓小平"},{"key":"C","text":"毛泽东"},{"key":"D","text":"江泽民"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第三章》作业"},{"id":42,"chapter":"第三章","chapter_title":"第三章 坚持党的全面领导","chapter_order":3,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"（ ）将党的领导制度明确为我国根本领导制度。","options":[{"key":"A","text":"党的十九大"},{"key":"B","text":"党的十九届三中全会"},{"key":"C","text":"党的十九届四中全会"},{"key":"D","text":"党的十九届五中全会"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第三章》作业"},{"id":43,"chapter":"第三章","chapter_title":"第三章 坚持党的全面领导","chapter_order":3,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"（ ）是中国特色社会主义最本质的特征。","options":[{"key":"A","text":"以经济建设为中心"},{"key":"B","text":"以人为本"},{"key":"C","text":"“五位一体”总体布局"},{"key":"D","text":"中国共产党的领导"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第三章》作业"},{"id":44,"chapter":"第三章","chapter_title":"第三章 坚持党的全面领导","chapter_order":3,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"（ ）是立党为公、执政为民的本质要求。","options":[{"key":"A","text":"贯彻新发展理念"},{"key":"B","text":"实现高质量发展"},{"key":"C","text":"为民造福"},{"key":"D","text":"政治立场"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第三章》作业"},{"id":45,"chapter":"第三章","chapter_title":"第三章 坚持党的全面领导","chapter_order":3,"chapter_q_no":9,"type":"单选题","type_short":"单选","stem":"（ ）始终是党的生命线和根本工作路线，是我们党永葆青春活力和战斗力的重要传家宝。","options":[{"key":"A","text":"群众路线"},{"key":"B","text":"经济路线"},{"key":"C","text":"人民立场"},{"key":"D","text":"政治立场"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第三章》作业"},{"id":46,"chapter":"第三章","chapter_title":"第三章 坚持党的全面领导","chapter_order":3,"chapter_q_no":10,"type":"单选题","type_short":"单选","stem":"（ ）是马克思主义政党第一位的能力。","options":[{"key":"A","text":"政治领导力"},{"key":"B","text":"思想引领力"},{"key":"C","text":"群众组织力"},{"key":"D","text":"社会号召力"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第三章》作业"},{"id":47,"chapter":"第三章","chapter_title":"第三章 坚持党的全面领导","chapter_order":3,"chapter_q_no":11,"type":"多选题","type_short":"多选","stem":"坚持和加强党的全面领导，使党的（ ）显著增强。","options":[{"key":"A","text":"政治领导力"},{"key":"B","text":"思想引领力"},{"key":"C","text":"群众组织力"},{"key":"D","text":"社会号召力"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第三章》作业"},{"id":48,"chapter":"第三章","chapter_title":"第三章 坚持党的全面领导","chapter_order":3,"chapter_q_no":12,"type":"多选题","type_short":"多选","stem":"中国共产党是最高政治领导力量，党的领导是（ ），必须坚持党对一切工作的领导。","options":[{"key":"A","text":"全面的"},{"key":"B","text":"系统的"},{"key":"C","text":"整体的"},{"key":"D","text":"多元的"}],"answer":["A","B","C"],"answer_text":"A、B、C","homework_wrong":false,"homework_answer":"A、B、C","note":"","source":"学习通《新思想 第三章》作业"},{"id":49,"chapter":"第四章","chapter_title":"第四章 坚持以人民为中心","chapter_order":4,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"（ ）是新时代坚持和发展中国特色社会主义的根本立场，是贯穿党治国理政全部活动的一条红线。","options":[{"key":"A","text":"把马克思主义基本原理与中国实际相结合"},{"key":"B","text":"坚持以人民为中心"},{"key":"C","text":"坚持和发展中国特色社会主义"},{"key":"D","text":"“五位一体”总体布局"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第四章》作业"},{"id":50,"chapter":"第四章","chapter_title":"第四章 坚持以人民为中心","chapter_order":4,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"中国共产党区别于其他政党的显著标志是（ ）。","options":[{"key":"A","text":"深化改革"},{"key":"B","text":"人民立场"},{"key":"C","text":"促进高质量发展"},{"key":"D","text":"实事求是"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第四章》作业"},{"id":51,"chapter":"第四章","chapter_title":"第四章 坚持以人民为中心","chapter_order":4,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"（ ）是党执政的最大底气，也是党执政最深厚的根基。","options":[{"key":"A","text":"人民"},{"key":"B","text":"物质基础雄厚"},{"key":"C","text":"有丰富经验"},{"key":"D","text":"实现共产主义理想"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第四章》作业"},{"id":52,"chapter":"第四章","chapter_title":"第四章 坚持以人民为中心","chapter_order":4,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"（ ）是党的工作的最高裁决者和最终评判者。","options":[{"key":"A","text":"实践"},{"key":"B","text":"人民"},{"key":"C","text":"国务院"},{"key":"D","text":"党中央"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第四章》作业"},{"id":53,"chapter":"第四章","chapter_title":"第四章 坚持以人民为中心","chapter_order":4,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"（ ）是贯彻群众路线的有效途径。","options":[{"key":"A","text":"以人民为中心"},{"key":"B","text":"调查研究"},{"key":"C","text":"把人民对美好生活作为奋斗目标"},{"key":"D","text":"构建新发展格局"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第四章》作业"},{"id":54,"chapter":"第四章","chapter_title":"第四章 坚持以人民为中心","chapter_order":4,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"（ ）是社会主义的本质要求，是中国式现代化的重要特征。","options":[{"key":"A","text":"共同富裕"},{"key":"B","text":"社会和谐"},{"key":"C","text":"人民主体地位"},{"key":"D","text":"解决社会主要矛盾"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第四章》作业"},{"id":55,"chapter":"第四章","chapter_title":"第四章 坚持以人民为中心","chapter_order":4,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"党执政后的最大危险是（ ）。","options":[{"key":"A","text":"消极腐败"},{"key":"B","text":"改革出问题"},{"key":"C","text":"没有坚持公有制的主体地位"},{"key":"D","text":"脱离群众"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第四章》作业"},{"id":56,"chapter":"第四章","chapter_title":"第四章 坚持以人民为中心","chapter_order":4,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"我们党的最大政治优势是（ ）。","options":[{"key":"A","text":"党领导一切"},{"key":"B","text":"走中国特色社会主义道路"},{"key":"C","text":"人多力量大"},{"key":"D","text":"密切联系群众"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第四章》作业"},{"id":57,"chapter":"第四章","chapter_title":"第四章 坚持以人民为中心","chapter_order":4,"chapter_q_no":9,"type":"单选题","type_short":"单选","stem":"坚持以人民为中心，就必须坚持人民主体地位，坚持立党为公、执政为民，践行全心全意为人民服务的根本宗旨，把党的群众路线贯彻到治国理政全部活动之中，把人民对美好生活的向往作为奋斗目标。“坚持以人民为中心”的理论基础是唯物史观关于（ ）。","options":[{"key":"A","text":"人民群众是历史的创造者的原理"},{"key":"B","text":"人的本质是一切社会关系的总和的原理"},{"key":"C","text":"人民群众的活动受到社会历史条件制约的原理"},{"key":"D","text":"总体的人在总体的历史过程中的主体地位的原理"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第四章》作业"},{"id":58,"chapter":"第四章","chapter_title":"第四章 坚持以人民为中心","chapter_order":4,"chapter_q_no":10,"type":"单选题","type_short":"单选","stem":"共同富裕是中国特色社会主义的本质要求。分配制度是促进共同富裕的基础性制度。坚持按劳分配为主体、多种分配方式并存，构建初次分配、再分配、第三次分配协调配套的制度体系，对于处理效率和公平关系，逐步缩小收入差距具有非常重要的意义。在这一制度体系中，除了健全完善初次分配、再分配机制外，还要重视发挥第三次分配的作用。当前，要发挥好第三次分配的作用需要做的是（ ）。","options":[{"key":"A","text":"提高劳动报酬在分配中的比重"},{"key":"B","text":"加大税收、社保、转移支付等的调节力度"},{"key":"C","text":"引导、支持有意愿有能力的企业、社会组织和个人积极参与公益慈善事业"},{"key":"D","text":"健全劳动、资本、土地等生产要素按贡献决定报酬机制"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第四章》作业"},{"id":59,"chapter":"第四章","chapter_title":"第四章 坚持以人民为中心","chapter_order":4,"chapter_q_no":11,"type":"多选题","type_short":"多选","stem":"以人民为中心的发展思想，不是高高在上的宣传口号，绝对不能只停留在口头上，要全方位贯穿于经济社会发展的各个环节，体现在人民群众（ ）的扎实提升上。","options":[{"key":"A","text":"使命感"},{"key":"B","text":"获得感"},{"key":"C","text":"幸福感"},{"key":"D","text":"安全感"}],"answer":["B","C","D"],"answer_text":"B、C、D","homework_wrong":false,"homework_answer":"B、C、D","note":"","source":"学习通《新思想 第四章》作业"},{"id":60,"chapter":"第四章","chapter_title":"第四章 坚持以人民为中心","chapter_order":4,"chapter_q_no":12,"type":"多选题","type_short":"多选","stem":"（ ）是中国共产党人的初心和使命，是激励一代代中国共产党人前仆后继、英勇奋斗的根本动力。","options":[{"key":"A","text":"为中国人民谋幸福"},{"key":"B","text":"为中华民族谋复兴"},{"key":"C","text":"为人类谋解放"},{"key":"D","text":"为世界谋大同"}],"answer":["A","B"],"answer_text":"A、B","homework_wrong":false,"homework_answer":"A、B","note":"","source":"学习通《新思想 第四章》作业"},{"id":61,"chapter":"第五章","chapter_title":"第五章 全面深化改革开放","chapter_order":5,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"习近平强调：“（ ）是决定当代中国命运的关键一招，也是决定实现‘两个一百年’奋斗目标、实现中华民族伟大复兴的关键一招。”","options":[{"key":"A","text":"高质量发展"},{"key":"B","text":"改革开放"},{"key":"C","text":"全面依法治国"},{"key":"D","text":"文化自信"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第五章》作业"},{"id":62,"chapter":"第五章","chapter_title":"第五章 全面深化改革开放","chapter_order":5,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"全面深化改革的总目标是（ ）。","options":[{"key":"A","text":"推进国家治理体系和治理能力现代化"},{"key":"B","text":"完善和发展中国特色社会主义制度，推进国家治理体系和治理能力现代化"},{"key":"C","text":"进一步解放思想，发展社会生产力"},{"key":"D","text":"赋予社会主义新的生机活力，推进国家治理体系和治理能力现代化"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第五章》作业"},{"id":63,"chapter":"第五章","chapter_title":"第五章 全面深化改革开放","chapter_order":5,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"党的十九大提出，到（ ）“各方面制度更加完善，国家治理体系和治理能力现代化基本实现”。","options":[{"key":"A","text":"2035年"},{"key":"B","text":"2030年"},{"key":"C","text":"2025年"},{"key":"D","text":"2020年"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第五章》作业"},{"id":64,"chapter":"第五章","chapter_title":"第五章 全面深化改革开放","chapter_order":5,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"坚持和完善中国特色社会主义制度、推进国家治理体系和治理能力现代化，不仅要建立完善的制度体系，还要在不断提高（ ）上狠下功夫。","options":[{"key":"A","text":"民主与法治"},{"key":"B","text":"制度创新和社会和谐"},{"key":"C","text":"社会发展和经济增速"},{"key":"D","text":"制度执行力和治理能力"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第五章》作业"},{"id":65,"chapter":"第五章","chapter_title":"第五章 全面深化改革开放","chapter_order":5,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"（ ）作出了全面深化改革的决定。","options":[{"key":"A","text":"党的十八大"},{"key":"B","text":"党的十八届三中全会"},{"key":"C","text":"党的十九大"},{"key":"D","text":"党的十九届六中全会"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第五章》作业"},{"id":66,"chapter":"第五章","chapter_title":"第五章 全面深化改革开放","chapter_order":5,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"中阿新闻交流中心、中阿电子图书馆门户网站正式落地；“汉语热”在阿拉伯国家持续升温，沙特、阿联酋、埃及宣布将中文教学纳入国民教育体系。上述现象主要说明（ ）。","options":[{"key":"A","text":"各国之间经济互联互通"},{"key":"B","text":"形成了“一带一路”产业化集群"},{"key":"C","text":"“一带一路”促进人文交流更加深入"},{"key":"D","text":"中华文化成为人类文明的中心"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第五章》作业"},{"id":67,"chapter":"第五章","chapter_title":"第五章 全面深化改革开放","chapter_order":5,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"推进改革的目的是要不断推进我国社会主义制度（ ），赋予社会主义新的生机活力。","options":[{"key":"A","text":"自我完善和发展"},{"key":"B","text":"现实性和实效性"},{"key":"C","text":"人民性和整体性"},{"key":"D","text":"整体推进和全面发展"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第五章》作业"},{"id":68,"chapter":"第五章","chapter_title":"第五章 全面深化改革开放","chapter_order":5,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"随着工业化、城镇化的深入推进，大量农民转向非农产业，我国农村土地流转现象日益普遍，农业经营方式发生深刻变化，截至2016年6月全国家庭承包经营耕地面积流转已超过30%，流转土地4.6亿亩。当前为解决拥有土地承包经营权的人不再种地，种地的人又没有相应权利这一突出问题，我国在深化农村改革方面做出重大制度创新是（ ）。","options":[{"key":"A","text":"实行农村土地所有权、承包权、经营权分置"},{"key":"B","text":"实行农村集体经营性建设用地入市"},{"key":"C","text":"实行农村家庭联产承包责任制"},{"key":"D","text":"实行农村耕地保护制度"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第五章》作业"},{"id":69,"chapter":"第五章","chapter_title":"第五章 全面深化改革开放","chapter_order":5,"chapter_q_no":9,"type":"单选题","type_short":"单选","stem":"经济建设是全党的中心工作，坚持以经济建设为中心不动摇，就必须坚持以经济体制改革为重点不动摇。当前，我国深化经济体制改革的重点是（ ）。","options":[{"key":"A","text":"扩大优质增量供给，实现供需动态平衡"},{"key":"B","text":"完善产权制度和要素市场化配置"},{"key":"C","text":"加快培育国际经济合作和竞争新优势"},{"key":"D","text":"建立更加有效的区域协调发展新机制"}],"answer":["A"],"answer_text":"A","homework_wrong":true,"homework_answer":"B","note":"此前学习通作业作答为 B，官方标准答案为 A。本页已按官方标准答案收录，请以标准答案为准。","source":"学习通《新思想 第五章》作业"},{"id":70,"chapter":"第五章","chapter_title":"第五章 全面深化改革开放","chapter_order":5,"chapter_q_no":10,"type":"单选题","type_short":"单选","stem":"习近平总书记指出：“实践发展永无止境，解放思想永无止境，改革开放也永无止境，改革开放只有进行时、没有完成时。”新时代坚持和发展中国特色社会主义，根本动力仍然是全面深化改革开放。改革开放的鲜明特征和首要任务是（ ）。","options":[{"key":"A","text":"解放和发展社会生产力"},{"key":"B","text":"形成更加成熟更加定型的制度"},{"key":"C","text":"处理好政府和市场的关系"},{"key":"D","text":"促进社会公平正义、增进人民福祉"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第五章》作业"},{"id":71,"chapter":"第五章","chapter_title":"第五章 全面深化改革开放","chapter_order":5,"chapter_q_no":11,"type":"单选题","type_short":"单选","stem":"（ ），是新时代坚持和发展中国特色社会主义的根本动力。","options":[{"key":"A","text":"全面深化改革开放"},{"key":"B","text":"共同富裕"},{"key":"C","text":"中华民族伟大复兴"},{"key":"D","text":"社会主义现代化强国"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第五章》作业"},{"id":72,"chapter":"第五章","chapter_title":"第五章 全面深化改革开放","chapter_order":5,"chapter_q_no":12,"type":"单选题","type_short":"单选","stem":"社会主义事业是一项全新事业，没有现成的方案和固定的模式，只有坚持（ ）基本原则，结合新的实际大胆探索创新，才能把社会主义事业推向前进。","options":[{"key":"A","text":"科学社会主义"},{"key":"B","text":"人民主体地位"},{"key":"C","text":"中国特色社会主义"},{"key":"D","text":"中国共产党的领导"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第五章》作业"},{"id":73,"chapter":"第五章","chapter_title":"第五章 全面深化改革开放","chapter_order":5,"chapter_q_no":13,"type":"多选题","type_short":"多选","stem":"党的十一届三中全会以来，我国创造了（ ）两大奇迹,极大地改变了中国的面貌。","options":[{"key":"A","text":"经济快速发展"},{"key":"B","text":"社会长期稳定"},{"key":"C","text":"民族团结"},{"key":"D","text":"“新四大发明”"}],"answer":["A","B"],"answer_text":"A、B","homework_wrong":false,"homework_answer":"A、B","note":"","source":"学习通《新思想 第五章》作业"},{"id":74,"chapter":"第五章","chapter_title":"第五章 全面深化改革开放","chapter_order":5,"chapter_q_no":14,"type":"多选题","type_short":"多选","stem":"中国经济总量从世界第六位上升到第二位，货物贸易从世界第六位上升到第一位，服务贸易从世界第十一位上升到第二位，利用外资稳居发展中国家首位，对外直接投资从世界第二十六位上升到第一位。目前，中国已成为50多个国家和地区的最大贸易伙伴、120多个国家和地区的前三大贸易伙伴。中国入世20年的历史充分证明（ ）。","options":[{"key":"A","text":"我国经济已经实现了由高速增长向高质量发展转变"},{"key":"B","text":"以开放促改革、促发展是我国现代化建设的重要法宝"},{"key":"C","text":"坚持开放合作才能获得更多发展机遇和更大发展空间"},{"key":"D","text":"我国是多边贸易体制的坚定支持者、积极参与者和重要贡献者"}],"answer":["B","C","D"],"answer_text":"B、C、D","homework_wrong":false,"homework_answer":"B、C、D","note":"","source":"学习通《新思想 第五章》作业"},{"id":75,"chapter":"第五章","chapter_title":"第五章 全面深化改革开放","chapter_order":5,"chapter_q_no":15,"type":"多选题","type_short":"多选","stem":"全面深化改革开放是一场（ ）。","options":[{"key":"A","text":"思想理论的深刻变革"},{"key":"B","text":"改革组织方式的深刻变革"},{"key":"C","text":"国家制度和治理体系的深刻变革"},{"key":"D","text":"人民广泛参与的深刻变革"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第五章》作业"},{"id":76,"chapter":"第六章","chapter_title":"第六章 推动高质量发展","chapter_order":6,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"党的十八大以来，我国经济已由高速增长阶段转向（ ）阶段。","options":[{"key":"A","text":"世界级市场"},{"key":"B","text":"高水平开放"},{"key":"C","text":"强动力转换"},{"key":"D","text":"高质量发展"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第六章》作业"},{"id":77,"chapter":"第六章","chapter_title":"第六章 推动高质量发展","chapter_order":6,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"（ ）是引领发展的第一动力。","options":[{"key":"A","text":"劳动力"},{"key":"B","text":"资本"},{"key":"C","text":"科技"},{"key":"D","text":"创新"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第六章》作业"},{"id":78,"chapter":"第六章","chapter_title":"第六章 推动高质量发展","chapter_order":6,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"构建高水平社会主义市场经济体制，关键是要（ ）。","options":[{"key":"A","text":"处理好政府和市场的关系"},{"key":"B","text":"处理好当前利益和长远利益的关系"},{"key":"C","text":"处理好中国和外国的关系"},{"key":"D","text":"处理好效率和公平的关系"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第六章》作业"},{"id":79,"chapter":"第六章","chapter_title":"第六章 推动高质量发展","chapter_order":6,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"我们乘势而上开启全面建设社会主义现代化国家新征程、向第二个百年奋斗目标进军，这标志着我国进入了一个（ ）。","options":[{"key":"A","text":"新发展时期"},{"key":"B","text":"新发展方位"},{"key":"C","text":"新发展阶段"},{"key":"D","text":"新发展格局"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第六章》作业"},{"id":80,"chapter":"第六章","chapter_title":"第六章 推动高质量发展","chapter_order":6,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"（ ）是化解我国经济发展面临困难和矛盾的重大举措。","options":[{"key":"A","text":"供给侧结构性改革"},{"key":"B","text":"健全民主法制"},{"key":"C","text":"社会公平正义"},{"key":"D","text":"人民主体地位"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第六章》作业"},{"id":81,"chapter":"第六章","chapter_title":"第六章 推动高质量发展","chapter_order":6,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"经济改革的方向是要让（ ）在资源配置中发挥决定性作用。","options":[{"key":"A","text":"科技"},{"key":"B","text":"创新"},{"key":"C","text":"政府"},{"key":"D","text":"市场"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第六章》作业"},{"id":82,"chapter":"第六章","chapter_title":"第六章 推动高质量发展","chapter_order":6,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"党的十九大提出实施乡村振兴战略，是以习近平同志为核心的党中央着眼党和国家事业全局，深刻把握现代化建设规律和城乡关系变化特征，顺应亿万农民对美好生活的向往，对“三农”工作作出的重大决策部署，是新时代做好“三农”工作的总抓手。实施乡村振兴战略的根本目的是（ ）。","options":[{"key":"A","text":"确保国家粮食安全"},{"key":"B","text":"建立新型土地承包关系"},{"key":"C","text":"转移农村剩余劳动力"},{"key":"D","text":"推进农业农村现代化"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第六章》作业"},{"id":83,"chapter":"第六章","chapter_title":"第六章 推动高质量发展","chapter_order":6,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"实体经济是一国经济的立身之本和财富之源，是国家强盛的重要支撑，党的十九大报告指出，建设现代化经济体系必须着力发展实体经济，全面提升实体经济发展水平，我国全面提升实体经济的重点是（ ）。","options":[{"key":"A","text":"加快发展先进制造业"},{"key":"B","text":"深化要素市场化配置改革"},{"key":"C","text":"加大人力资本培育力度"},{"key":"D","text":"持续推进“三去一降一补”"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第六章》作业"},{"id":84,"chapter":"第六章","chapter_title":"第六章 推动高质量发展","chapter_order":6,"chapter_q_no":9,"type":"单选题","type_short":"单选","stem":"构建新发展格局是以习近平同志为核心的党中央积极应对国际国内形势变化，与时俱进提升我国经济发展水平、塑造国际经济全球化和竞争新优势提出的战略抉择。这一发展格局是（ ）。","options":[{"key":"A","text":"以体制机制创新为主体、利用好国际国内两个市场"},{"key":"B","text":"以维护产业链稳定为主体、促进国内国际经济复苏"},{"key":"C","text":"以国内大循环为主体、国内国际双循环相互促进"},{"key":"D","text":"以发展先进制造业为主体、促进产业结构优化升级"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第六章》作业"},{"id":85,"chapter":"第六章","chapter_title":"第六章 推动高质量发展","chapter_order":6,"chapter_q_no":10,"type":"单选题","type_short":"单选","stem":"改革开放初期，确立了以公有制为主体、多种所有制共同发展的市场经济，按劳分配为主体，多种分配方式并存。社会主义基本经济制度，坚持公有制的主体地位是因为（ ）。","options":[{"key":"A","text":"公有制经济是社会主义市场经济的重要组成部分"},{"key":"B","text":"公有制是我国经济社会发展的重要基础"},{"key":"C","text":"生产资料所有制决定社会的基本性质和发展方向"},{"key":"D","text":"由生产资料所有制决定的分配方式能使一切社会成员实现全面发展"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第六章》作业"},{"id":86,"chapter":"第六章","chapter_title":"第六章 推动高质量发展","chapter_order":6,"chapter_q_no":11,"type":"单选题","type_short":"单选","stem":"发展格局是经济现代化的路径选择，是关系我国发展全局的重大战略任务。立足新发展阶段，贯彻新发展理念，要致力构建以国内大循环为主体、国内国际双循环相互促进的新发展格局。构建新发展格局的关键在于（ ）。","options":[{"key":"A","text":"经济循环的畅通无阻"},{"key":"B","text":"市场主体的活力"},{"key":"C","text":"高水平的自立自强"},{"key":"D","text":"产业链供应链的优化升级"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第六章》作业"},{"id":87,"chapter":"第六章","chapter_title":"第六章 推动高质量发展","chapter_order":6,"chapter_q_no":12,"type":"单选题","type_short":"单选","stem":"要推进以（ ）为核心的新型城镇化，加快农业转移人口市民化。","options":[{"key":"A","text":"人"},{"key":"B","text":"城市"},{"key":"C","text":"发展"},{"key":"D","text":"生活水平"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第六章》作业"},{"id":88,"chapter":"第六章","chapter_title":"第六章 推动高质量发展","chapter_order":6,"chapter_q_no":13,"type":"多选题","type_short":"多选","stem":"新发展阶段是（ ）。","options":[{"key":"A","text":"我国社会主义初级阶段历史进程中的一个重要阶段"},{"key":"B","text":"中国共产党带领人民迎来从站起来、富起来到强起来历史性跨越的新阶段"},{"key":"C","text":"全面建设社会主义现代化国家、向第二个百年奋斗目标进军的重要阶段。"},{"key":"D","text":"决胜全面建成小康社会的阶段"}],"answer":["A","B","C"],"answer_text":"A、B、C","homework_wrong":false,"homework_answer":"A、B、C","note":"","source":"学习通《新思想 第六章》作业"},{"id":89,"chapter":"第六章","chapter_title":"第六章 推动高质量发展","chapter_order":6,"chapter_q_no":14,"type":"多选题","type_short":"多选","stem":"社会主义基本经济制度包括（ ）。","options":[{"key":"A","text":"公有制为主体、多种所有制经济共同发展"},{"key":"B","text":"按劳分配为主体、多种分配方式并存"},{"key":"C","text":"社会主义市场经济体制"},{"key":"D","text":"人民代表大会制度"}],"answer":["A","B","C"],"answer_text":"A、B、C","homework_wrong":false,"homework_answer":"A、B、C","note":"","source":"学习通《新思想 第六章》作业"},{"id":90,"chapter":"第六章","chapter_title":"第六章 推动高质量发展","chapter_order":6,"chapter_q_no":15,"type":"多选题","type_short":"多选","stem":"党的十八届五中全会提出“创新、协调、绿色、开放、共享”的新发展理念，把创新作为引领发展的第一动力。在这一新发展理念中中，把创新作为引领发展的第一动力。在这一新发展理念的指导下，2016年5月党中央和国务院颁布了《国家创新驱动发展战略纲要》。把创新作为引领发展的第一动力是（ ）。","options":[{"key":"A","text":"分析世界发展历程和总结我们改革开放实践得出的结论"},{"key":"B","text":"引领经济发展新常态的根本之策"},{"key":"C","text":"构建和谐社会的内在要求"},{"key":"D","text":"提高核心竞争力的必然选择"}],"answer":["A","B","D"],"answer_text":"A、B、D","homework_wrong":false,"homework_answer":"A、B、D","note":"","source":"学习通《新思想 第六章》作业"},{"id":91,"chapter":"第七章","chapter_title":"第七章 社会主义现代化建设的教育、科技、人才战略","chapter_order":7,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"必须坚持（ ）是第一生产力。","options":[{"key":"A","text":"人才"},{"key":"B","text":"资源"},{"key":"C","text":"科技"},{"key":"D","text":"环境"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第七章》作业"},{"id":92,"chapter":"第七章","chapter_title":"第七章 社会主义现代化建设的教育、科技、人才战略","chapter_order":7,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"（ ）是发展第一动力。","options":[{"key":"A","text":"科技"},{"key":"B","text":"人才"},{"key":"C","text":"创新"},{"key":"D","text":"党的领导"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第七章》作业"},{"id":93,"chapter":"第七章","chapter_title":"第七章 社会主义现代化建设的教育、科技、人才战略","chapter_order":7,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"（ ）提出“科学技术是第一生产力”。","options":[{"key":"A","text":"毛泽东"},{"key":"B","text":"邓小平"},{"key":"C","text":"习近平"},{"key":"D","text":"胡锦涛"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第七章》作业"},{"id":94,"chapter":"第七章","chapter_title":"第七章 社会主义现代化建设的教育、科技、人才战略","chapter_order":7,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"（ ）是民族振兴、社会进步的基石。","options":[{"key":"A","text":"科技"},{"key":"B","text":"教育"},{"key":"C","text":"共同富裕"},{"key":"D","text":"人才"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第七章》作业"},{"id":95,"chapter":"第七章","chapter_title":"第七章 社会主义现代化建设的教育、科技、人才战略","chapter_order":7,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"（ ）是国家强盛之基、安全之要。","options":[{"key":"A","text":"科技自立自强"},{"key":"B","text":"人才引进"},{"key":"C","text":"共同富裕"},{"key":"D","text":"改革开放"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第七章》作业"},{"id":96,"chapter":"第七章","chapter_title":"第七章 社会主义现代化建设的教育、科技、人才战略","chapter_order":7,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"必须坚持教育优先发展，把（ ）作为教育的根本任务，办好人民满意的教育。","options":[{"key":"A","text":"立德树人"},{"key":"B","text":"社会实践"},{"key":"C","text":"创新拔尖"},{"key":"D","text":"专业技术"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第七章》作业"},{"id":97,"chapter":"第七章","chapter_title":"第七章 社会主义现代化建设的教育、科技、人才战略","chapter_order":7,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"（ ）是科技创新的源头。我国面临的很多“卡脖子”技术问题，根子是基础理论研究跟不上。","options":[{"key":"A","text":"应用研究"},{"key":"B","text":"国家实验室"},{"key":"C","text":"经济特区"},{"key":"D","text":"基础研究"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第七章》作业"},{"id":98,"chapter":"第七章","chapter_title":"第七章 社会主义现代化建设的教育、科技、人才战略","chapter_order":7,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"2018年9月10日，全国教育大会在北京召开。习近平在讲话中指出，培养什么人是教育的首要问题，我国是中国共产党领导的社会主义国家，这就决定了我们的教育必须（ ）","options":[{"key":"A","text":"把推进教育现代化作为根本任务"},{"key":"B","text":"把建设教育强国作为根本任务"},{"key":"C","text":"把全面深化教育体系改革作为根本任务"},{"key":"D","text":"把培养社会主义建设者和接班人作为根本任务"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第七章》作业"},{"id":99,"chapter":"第七章","chapter_title":"第七章 社会主义现代化建设的教育、科技、人才战略","chapter_order":7,"chapter_q_no":9,"type":"单选题","type_short":"单选","stem":"（ ）是落实立德树人根本任务的关键课程，要坚持不懈传播马克思主义科学理论，用党的创新理论武装学生，不断提高学生思想水平、政治觉悟、道德品质。","options":[{"key":"A","text":"思想政治理论课"},{"key":"B","text":"育人工程课"},{"key":"C","text":"专业课"},{"key":"D","text":"社会实践课"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第七章》作业"},{"id":100,"chapter":"第七章","chapter_title":"第七章 社会主义现代化建设的教育、科技、人才战略","chapter_order":7,"chapter_q_no":10,"type":"单选题","type_short":"单选","stem":"（ ）是各级各类教育的生命线。","options":[{"key":"A","text":"社会发展"},{"key":"B","text":"人才强国"},{"key":"C","text":"供给侧结构性改革"},{"key":"D","text":"高质量发展"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第七章》作业"},{"id":101,"chapter":"第七章","chapter_title":"第七章 社会主义现代化建设的教育、科技、人才战略","chapter_order":7,"chapter_q_no":11,"type":"多选题","type_short":"多选","stem":"必须坚持教育（ ）。","options":[{"key":"A","text":"为人民服务"},{"key":"B","text":"为中国共产党治国理政服务"},{"key":"C","text":"为巩固和发展中国特色社会主义制度服务"},{"key":"D","text":"为改革开放和社会主义现代化建设服务"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第七章》作业"},{"id":102,"chapter":"第七章","chapter_title":"第七章 社会主义现代化建设的教育、科技、人才战略","chapter_order":7,"chapter_q_no":12,"type":"多选题","type_short":"多选","stem":"2023年5月29日，习近平总书记在二十届中央政治局第五次集体学习时指出，当今时代，人才是第一资源，科技是第一生产力，创新是第一动力，要把建设教育强国、科技强国、人才强国有机结合起来， 一体统筹推进，形成推动高质量发展的倍增效应。在全面建设社会主义现代化国家进程中，坚持教育、科技、人才一体推进是因为（ ）。","options":[{"key":"A","text":"教育、科技、人才三者之间具有一致性和相互支撑性"},{"key":"B","text":"教育、科技、人才在综合国力竞争中的关键性地位更加凸显"},{"key":"C","text":"教育、科技、人才是全面建设社会主义现代化国家的基础性和战略性支撑"},{"key":"D","text":"把教育、科技、人才摆在经济社会发展重要位置是社会主义现代化建设的历史经验"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第七章》作业"},{"id":103,"chapter":"第八章","chapter_title":"第八章 发展全过程人民民主","chapter_order":8,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"我国是工人阶级领导的、以工农联盟为基础的（ ）的社会主义国家，国家一切权力属于人民。","options":[{"key":"A","text":"人民民主专政"},{"key":"B","text":"人民当家作主"},{"key":"C","text":"中国共产党领导"},{"key":"D","text":"民主专政"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第八章》作业"},{"id":104,"chapter":"第八章","chapter_title":"第八章 发展全过程人民民主","chapter_order":8,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"（ ）是党克敌制胜、执政兴国的重要法宝，是团结海内外全体中华儿女实现中华民族伟大复兴的重要法宝。","options":[{"key":"A","text":"协商民主"},{"key":"B","text":"统一战线"},{"key":"C","text":"全过程人民民主"},{"key":"D","text":"实现中华民族伟大复兴"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第八章》作业"},{"id":105,"chapter":"第八章","chapter_title":"第八章 发展全过程人民民主","chapter_order":8,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"社会主义民主的实质是（ ）。","options":[{"key":"A","text":"民主集中制"},{"key":"B","text":"人民当家作主"},{"key":"C","text":"人民代表大会制度"},{"key":"D","text":"中华民族大团结"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第八章》作业"},{"id":106,"chapter":"第八章","chapter_title":"第八章 发展全过程人民民主","chapter_order":8,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"一个国家是不是民主，应该由这个国家的（ ）来评判，而不应该由外部少数人指手画脚来评判。","options":[{"key":"A","text":"人民"},{"key":"B","text":"执政党"},{"key":"C","text":"社会团体"},{"key":"D","text":"国家性质"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第八章》作业"},{"id":107,"chapter":"第八章","chapter_title":"第八章 发展全过程人民民主","chapter_order":8,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"改革开放以来，人民代表大会制度建设和人民代表大会的工作得到不断推进。全国和地方各级人民代表大会的代表（ ）。","options":[{"key":"A","text":"按党派分配名额"},{"key":"B","text":"按单位分配名额"},{"key":"C","text":"实行差额选举"},{"key":"D","text":"实行等额选举"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第八章》作业"},{"id":108,"chapter":"第八章","chapter_title":"第八章 发展全过程人民民主","chapter_order":8,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"我国宪法规定，国家的一切权力属于（ ）。","options":[{"key":"A","text":"工人阶级"},{"key":"B","text":"知识分子"},{"key":"C","text":"人民"},{"key":"D","text":"中国共产党"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第八章》作业"},{"id":109,"chapter":"第八章","chapter_title":"第八章 发展全过程人民民主","chapter_order":8,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"（ ）是我国的根本政治制度，是符合我国国情和实际、体现社会主义国家性质、保证人民当家作主、保障实现中华民族伟大复兴的好制度，是我们党领导人民在人类政治制度史上的伟大创造。","options":[{"key":"A","text":"区域自治制度"},{"key":"B","text":"民主集中制"},{"key":"C","text":"人民代表大会制度"},{"key":"D","text":"政治协商制度"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第八章》作业"},{"id":110,"chapter":"第八章","chapter_title":"第八章 发展全过程人民民主","chapter_order":8,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"从“小院议事厅”到“板凳民主”，从线下“圆桌会”到线上“议事群”体现的民主形式是（ ）。","options":[{"key":"A","text":"协商民主"},{"key":"B","text":"基层民主"},{"key":"C","text":"依法监督"},{"key":"D","text":"长期民主"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第八章》作业"},{"id":111,"chapter":"第八章","chapter_title":"第八章 发展全过程人民民主","chapter_order":8,"chapter_q_no":9,"type":"多选题","type_short":"多选","stem":"全过程人民民主是（ ）的民主，是最广泛、最真实、最管用的社会主义民主。","options":[{"key":"A","text":"全方面"},{"key":"B","text":"全链条"},{"key":"C","text":"全方位"},{"key":"D","text":"全覆盖"}],"answer":["B","C","D"],"answer_text":"B、C、D","homework_wrong":false,"homework_answer":"B、C、D","note":"","source":"学习通《新思想 第八章》作业"},{"id":112,"chapter":"第八章","chapter_title":"第八章 发展全过程人民民主","chapter_order":8,"chapter_q_no":10,"type":"多选题","type_short":"多选","stem":"全过程人民民主实现了（ ）。","options":[{"key":"A","text":"过程民主和成果民主相统一"},{"key":"B","text":"程序民主和实质民主相统一"},{"key":"C","text":"直接民主和间接民主相统一"},{"key":"D","text":"人民民主和国家意志相统一"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第八章》作业"},{"id":113,"chapter":"第八章","chapter_title":"第八章 发展全过程人民民主","chapter_order":8,"chapter_q_no":11,"type":"多选题","type_short":"多选","stem":"全过程人民民主是社会主义民主政治的本质属性，是（ ）的民主。","options":[{"key":"A","text":"最广泛"},{"key":"B","text":"最真实"},{"key":"C","text":"最管用"},{"key":"D","text":"最典型"}],"answer":["A","B","C"],"answer_text":"A、B、C","homework_wrong":false,"homework_answer":"A、B、C","note":"","source":"学习通《新思想 第八章》作业"},{"id":114,"chapter":"第九章","chapter_title":"第九章 全面依法治国","chapter_order":9,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"（ ）是党领导人民治理国家的基本方式。","options":[{"key":"A","text":"以人民为中心"},{"key":"B","text":"绿色发展"},{"key":"C","text":"依法治国"},{"key":"D","text":"人民当家作主"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第九章》作业"},{"id":115,"chapter":"第九章","chapter_title":"第九章 全面依法治国","chapter_order":9,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"全面依法治国的唯一正确道路是（ ）。","options":[{"key":"A","text":"中国特色社会主义道路"},{"key":"B","text":"中国特色社会主义政治发展道路"},{"key":"C","text":"中国特色社会主义法治道路"},{"key":"D","text":"中国特色社会主义法制道路"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第九章》作业"},{"id":116,"chapter":"第九章","chapter_title":"第九章 全面依法治国","chapter_order":9,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"全面依法治国的总抓手是（ ）。","options":[{"key":"A","text":"建设中国特色社会主义法治体系，建设社会主义法治国家"},{"key":"B","text":"建设中国特色社会主义法治体系"},{"key":"C","text":"建设社会主义法治国家"},{"key":"D","text":"坚持中国共产党的领导"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第九章》作业"},{"id":117,"chapter":"第九章","chapter_title":"第九章 全面依法治国","chapter_order":9,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"1997年，（ ）确立依法治国为治理国家的基本方略，把建设社会主义法治国家，确定为社会主义现代化建设的重要目标。","options":[{"key":"A","text":"党的十四大"},{"key":"B","text":"党的十五大"},{"key":"C","text":"党的十三届四中全会"},{"key":"D","text":"党的十六大"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第九章》作业"},{"id":118,"chapter":"第九章","chapter_title":"第九章 全面依法治国","chapter_order":9,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"法治监督体系以（ ）为重点。","options":[{"key":"A","text":"约束公权力运行"},{"key":"B","text":"思想教育"},{"key":"C","text":"制度建设"},{"key":"D","text":"少数领导干部"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第九章》作业"},{"id":119,"chapter":"第九章","chapter_title":"第九章 全面依法治国","chapter_order":9,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"全面依法治国最广泛、最深厚的基础是（ ）。","options":[{"key":"A","text":"党的领导"},{"key":"B","text":"社会稳定"},{"key":"C","text":"人民"},{"key":"D","text":"社会主义民主"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第九章》作业"},{"id":120,"chapter":"第九章","chapter_title":"第九章 全面依法治国","chapter_order":9,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"（ ）是国家治理体系和治理能力的重要依托。","options":[{"key":"A","text":"法治"},{"key":"B","text":"民主"},{"key":"C","text":"人民"},{"key":"D","text":"党的领导"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第九章》作业"},{"id":121,"chapter":"第九章","chapter_title":"第九章 全面依法治国","chapter_order":9,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"（ ）是司法的灵魂和生命。","options":[{"key":"A","text":"公平正义"},{"key":"B","text":"民主法治"},{"key":"C","text":"诚信友善"},{"key":"D","text":"社会和谐"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第九章》作业"},{"id":122,"chapter":"第九章","chapter_title":"第九章 全面依法治国","chapter_order":9,"chapter_q_no":9,"type":"单选题","type_short":"单选","stem":"（ ）既是全面从严治党的重要依据，也是全面依法治国的有力保障。","options":[{"key":"A","text":"党内法规"},{"key":"B","text":"党的纪律条例"},{"key":"C","text":"党章"},{"key":"D","text":"党的监督机制"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第九章》作业"},{"id":123,"chapter":"第九章","chapter_title":"第九章 全面依法治国","chapter_order":9,"chapter_q_no":10,"type":"单选题","type_short":"单选","stem":"（ ）是国家根本法，是党和人民意志的集中体现，是国家各种制度和法律法规的总依据。","options":[{"key":"A","text":"法律总纲"},{"key":"B","text":"民法典"},{"key":"C","text":"宪法"},{"key":"D","text":"诉讼法"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第九章》作业"},{"id":124,"chapter":"第九章","chapter_title":"第九章 全面依法治国","chapter_order":9,"chapter_q_no":11,"type":"单选题","type_short":"单选","stem":"党的二十大报告指出，我们要坚持走中国特色社会主义法治道路，建设中国特色社会主义法治体系、建设社会主义法治国家，围绕保障和促进社会公平正义，坚持依法治国、依法执政、依法行政共同推进，坚持法治国家、法治政府、法治社会一体建设，全面推进科学立法、严格执法、公正司法、全民守法，全面推进国家各方面工作法治化。坚持依法治国首先要（ ）。","options":[{"key":"A","text":"坚持依宪治国"},{"key":"B","text":"坚持依法行政"},{"key":"C","text":"坚持依法执政"},{"key":"D","text":"坚持公正司法"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第九章》作业"},{"id":125,"chapter":"第九章","chapter_title":"第九章 全面依法治国","chapter_order":9,"chapter_q_no":12,"type":"单选题","type_short":"单选","stem":"习近平总书记在党的二十大报告深刻指出：“全面依法治国是国家治理的一场深刻革命，关系党执政兴国，关系人民幸福安康，关系党和国家长治久安。必须更好发挥法治固根本、稳预期、利长远的保障作用，在法治轨道上全面建设社会主义现代化国家。”全面依法治国，关键在于（ ）。","options":[{"key":"A","text":"加快形成严密的法治监督体系"},{"key":"B","text":"坚持依法治国和以德治国相结合"},{"key":"C","text":"坚持党领导立法、保证执法，支持司法、带头守法"},{"key":"D","text":"深入开展法治宣传教育"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第九章》作业"},{"id":126,"chapter":"第九章","chapter_title":"第九章 全面依法治国","chapter_order":9,"chapter_q_no":13,"type":"多选题","type_short":"多选","stem":"全面依法治国必须正确处理（ ）的关系。","options":[{"key":"A","text":"政治和法治"},{"key":"B","text":"改革和法治"},{"key":"C","text":"依法治国和以德治国"},{"key":"D","text":"依法治国和依规治党"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第九章》作业"},{"id":127,"chapter":"第九章","chapter_title":"第九章 全面依法治国","chapter_order":9,"chapter_q_no":14,"type":"多选题","type_short":"多选","stem":"更好地推进中国特色社会主义法治体系建设，必须加快形成（ ）和完善的党内法规体系 。","options":[{"key":"A","text":"完备的法律规范体系"},{"key":"B","text":"高效的法治实施体系"},{"key":"C","text":"严密的法治监督体系"},{"key":"D","text":"有力的法治保障体系"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第九章》作业"},{"id":128,"chapter":"第九章","chapter_title":"第九章 全面依法治国","chapter_order":9,"chapter_q_no":15,"type":"多选题","type_short":"多选","stem":"准确把握全面推进依法治国重点任务，着力推进（ ）。","options":[{"key":"A","text":"科学立法"},{"key":"B","text":"严格执法"},{"key":"C","text":"公正司法"},{"key":"D","text":"全民守法"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第九章》作业"},{"id":129,"chapter":"第十章","chapter_title":"第十章 建设社会主义文化强国","chapter_order":10,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"建设社会主义文化强国，推动社会主义文化繁荣兴盛，关键在于（ ）。","options":[{"key":"A","text":"坚定中国特色社会主义文化自信"},{"key":"B","text":"高质量发展"},{"key":"C","text":"提高综合国力"},{"key":"D","text":"贯彻新发展理念"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第十章》作业"},{"id":130,"chapter":"第十章","chapter_title":"第十章 建设社会主义文化强国","chapter_order":10,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"坚持马克思主义在意识形态领域的指导地位的制度是中国特色社会主义制度体系的一项（ ）。","options":[{"key":"A","text":"基本制度"},{"key":"B","text":"根本制度"},{"key":"C","text":"重要制度"},{"key":"D","text":"基本政策"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十章》作业"},{"id":131,"chapter":"第十章","chapter_title":"第十章 建设社会主义文化强国","chapter_order":10,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"建设中国特色社会主义文化，必须牢牢掌握（ ）。","options":[{"key":"A","text":"马克思主义的科学理论"},{"key":"B","text":"网络空间的治理和引导"},{"key":"C","text":"意识形态工作领导权"},{"key":"D","text":"中国特色社会主义科学体系的构建"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十章》作业"},{"id":132,"chapter":"第十章","chapter_title":"第十章 建设社会主义文化强国","chapter_order":10,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"建设社会主义文化强国，必须培养高度的（ ）。","options":[{"key":"A","text":"文化自觉"},{"key":"B","text":"文化自信"},{"key":"C","text":"文化创造活力"},{"key":"D","text":"文化软实力"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十章》作业"},{"id":133,"chapter":"第十章","chapter_title":"第十章 建设社会主义文化强国","chapter_order":10,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"（ ）是更基础、更广泛、更深厚的自信，是一个国家、一个民族发展中最基本、最深沉、最持久的力量。","options":[{"key":"A","text":"文化自信"},{"key":"B","text":"文化自觉"},{"key":"C","text":"文化软实力"},{"key":"D","text":"中国特色社会主义文化"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第十章》作业"},{"id":134,"chapter":"第十章","chapter_title":"第十章 建设社会主义文化强国","chapter_order":10,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"（ ）是当代中国文化发展的灵魂。","options":[{"key":"A","text":"社会主义"},{"key":"B","text":"马克思主义"},{"key":"C","text":"中国特色社会主义"},{"key":"D","text":"中华优秀传统文化"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十章》作业"},{"id":135,"chapter":"第十章","chapter_title":"第十章 建设社会主义文化强国","chapter_order":10,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"（ ）提出社会主义核心价值观。","options":[{"key":"A","text":"党的十七大"},{"key":"B","text":"党的十八大"},{"key":"C","text":"党的十九大"},{"key":"D","text":"党的二十大"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十章》作业"},{"id":136,"chapter":"第十章","chapter_title":"第十章 建设社会主义文化强国","chapter_order":10,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"（ ）是中华文明的智慧结晶和精华所在，是中华民族的根和魂，是我们在世界文化激荡中站稳脚跟的根基。","options":[{"key":"A","text":"中华优秀传统文化"},{"key":"B","text":"社会主义先进文化"},{"key":"C","text":"革命文化号"},{"key":"D","text":"中国特色社会主义文化"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第十章》作业"},{"id":137,"chapter":"第十章","chapter_title":"第十章 建设社会主义文化强国","chapter_order":10,"chapter_q_no":9,"type":"单选题","type_short":"单选","stem":"文化强则中国强，建设社会主义文化强国是实现中华民族伟大复兴的必然要求。其关键是（ ）。","options":[{"key":"A","text":"发展新型文化业态"},{"key":"B","text":"提高全民族思想道德素质和科学文化素质"},{"key":"C","text":"增强全民族文化创造活力"},{"key":"D","text":"提高国家文化软实力"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十章》作业"},{"id":138,"chapter":"第十章","chapter_title":"第十章 建设社会主义文化强国","chapter_order":10,"chapter_q_no":10,"type":"单选题","type_short":"单选","stem":"文化软实力集中体现了一个国家基于文化而具有的凝聚力和生命力，以及由此产生的吸引力和影响力。提高国家文化软实力需要强大的国际传播能力。我国加强国际传播能力建设的重要任务是（ ）。","options":[{"key":"A","text":"加快发展新型文化业态"},{"key":"B","text":"推进中华传统文化创造性转化、创新性发展"},{"key":"C","text":"推进社会主义先进文化深入人心，激发全民族文化创造活力"},{"key":"D","text":"讲好中国故事，传播好中国声音，展示真实、立体、全面的中国"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十章》作业"},{"id":139,"chapter":"第十章","chapter_title":"第十章 建设社会主义文化强国","chapter_order":10,"chapter_q_no":11,"type":"单选题","type_short":"单选","stem":"一个国家的文化软实力，从根本上说，取决于其（ ）的生命力、凝聚力、感召力。","options":[{"key":"A","text":"文化"},{"key":"B","text":"中国精神"},{"key":"C","text":"核心价值观"},{"key":"D","text":"民族"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十章》作业"},{"id":140,"chapter":"第十章","chapter_title":"第十章 建设社会主义文化强国","chapter_order":10,"chapter_q_no":12,"type":"单选题","type_short":"单选","stem":"（ ）是新闻舆论工作的根本原则，要坚持正确的舆论导向","options":[{"key":"A","text":"中国共产党领导。"},{"key":"B","text":"人民当家作主"},{"key":"C","text":"党性原则"},{"key":"D","text":"为人民服务"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十章》作业"},{"id":141,"chapter":"第十章","chapter_title":"第十章 建设社会主义文化强国","chapter_order":10,"chapter_q_no":13,"type":"多选题","type_short":"多选","stem":"坚持中国特色社会主义文化建设的“二为”方向，“二为”是（ ）。","options":[{"key":"A","text":"为中国共产党治国理政服务"},{"key":"B","text":"为建设社会主义现代化国家"},{"key":"C","text":"为人民服务"},{"key":"D","text":"为社会主义服务"}],"answer":["C","D"],"answer_text":"C、D","homework_wrong":false,"homework_answer":"C、D","note":"","source":"学习通《新思想 第十章》作业"},{"id":142,"chapter":"第十章","chapter_title":"第十章 建设社会主义文化强国","chapter_order":10,"chapter_q_no":14,"type":"多选题","type_short":"多选","stem":"坚定文化自信，是事关国运兴衰，事关文化安全、事关民族精神独立性的大问题。坚定中国特色社会主义道路自信、理论自信、制度自信，说到底就是要坚定文化自信。讲文化自信，我们有充足的理由和充足底气，因为中国特色社会主义文化（ ）。","options":[{"key":"A","text":"源自于博大精深的中华优秀传统文化"},{"key":"B","text":"承继于激昂向上的革命文化"},{"key":"C","text":"熔铸于生机勃勃的社会主义先进文化"},{"key":"D","text":"植根于中国特色社会主义伟大实践"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第十章》作业"},{"id":143,"chapter":"第十章","chapter_title":"第十章 建设社会主义文化强国","chapter_order":10,"chapter_q_no":15,"type":"多选题","type_short":"多选","stem":"100多年前，中国共产党的先驱们创建了中国共产党，形成了（ ）的伟大建党精神。","options":[{"key":"A","text":"坚持真理、坚守理想"},{"key":"B","text":"践行初心、担当使命"},{"key":"C","text":"不怕牺牲、英勇斗争"},{"key":"D","text":"对党忠诚、不负人民"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第十章》作业"},{"id":144,"chapter":"第十一章","chapter_title":"第十一章 以保障和改善民生为重点加强社会建设","chapter_order":11,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"（ ）是我们坚持立党为公、执政为民的本质要求。","options":[{"key":"A","text":"增进民生福祉"},{"key":"B","text":"建立强大的国防"},{"key":"C","text":"全面依法治国"},{"key":"D","text":"思想政治教育"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第十一章》作业"},{"id":145,"chapter":"第十一章","chapter_title":"第十一章 以保障和改善民生为重点加强社会建设","chapter_order":11,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"（ ）是我们一切工作的出发点和落脚点。","options":[{"key":"A","text":"构建新发展格局"},{"key":"B","text":"让老百姓过上好日子"},{"key":"C","text":"促进高质量发展"},{"key":"D","text":"问题导向"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十一章》作业"},{"id":146,"chapter":"第十一章","chapter_title":"第十一章 以保障和改善民生为重点加强社会建设","chapter_order":11,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"（ ）是“国之大者”。","options":[{"key":"A","text":"人才辈出"},{"key":"B","text":"建立强大的军队"},{"key":"C","text":"实现社会主义现代化"},{"key":"D","text":"让人民生活幸福"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十一章》作业"},{"id":147,"chapter":"第十一章","chapter_title":"第十一章 以保障和改善民生为重点加强社会建设","chapter_order":11,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"民生是人民幸福之基、社会和谐之本。带领人民群众创造幸福生活，要顺应人民群众对美好生活的向往，坚持（ ）的发展思想，以（ ）为重点，发展各项社会事业。","options":[{"key":"A","text":"以经济建设为中心；优先发展教育事业"},{"key":"B","text":"以人为本；提高就业质量和人民收入水平"},{"key":"C","text":"以人民为中心；保障和改善民生"},{"key":"D","text":"以社会和谐为中心；加强社会保障体系建设"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十一章》作业"},{"id":148,"chapter":"第十一章","chapter_title":"第十一章 以保障和改善民生为重点加强社会建设","chapter_order":11,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"基层治理是国家治理的基石，统筹推进乡镇(街道)和城乡社区治理，是实现（ ）的基础工程。","options":[{"key":"A","text":"国家治理体系和治理能力现代化"},{"key":"B","text":"完善社会治理方式和治理能力"},{"key":"C","text":"中国特色社会主义"},{"key":"D","text":"中华民族伟大复兴"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第十一章》作业"},{"id":149,"chapter":"第十一章","chapter_title":"第十一章 以保障和改善民生为重点加强社会建设","chapter_order":11,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"（ ）是最大的民生工程、民心工程、根基工程，是社会稳定的重要保障。","options":[{"key":"A","text":"生产"},{"key":"B","text":"共同富裕"},{"key":"C","text":"就业"},{"key":"D","text":"生活水平"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十一章》作业"},{"id":150,"chapter":"第十一章","chapter_title":"第十一章 以保障和改善民生为重点加强社会建设","chapter_order":11,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"共同富裕是中国特色社会主义的本质要求。分配制度是促进共同富裕的基础性制度，坚持按劳分配为主体、多种分配方式并存，构建初次分配、再分配、第三次分配协调配套的制度体系，对于处理效率和公平的关系、逐步缩小收入差距具有非常重要的意义。在这一制度体系中，除了健全完善初次分配、再分配机制外，还要重视发挥第三次分配的作用。当前，要发挥好第三次分配的作用需要做的是（ ）。","options":[{"key":"A","text":"提高劳动报酬在分配中的比重"},{"key":"B","text":"加大税收、社保、转移支付等的调节力度"},{"key":"C","text":"引导、支持有意愿有能力的企业、社会组织和个人积极参与公益慈善事业"},{"key":"D","text":"健全劳动、资本、土地等生产要素按贡献决定报酬机制"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十一章》作业"},{"id":151,"chapter":"第十一章","chapter_title":"第十一章 以保障和改善民生为重点加强社会建设","chapter_order":11,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"社会治理是国家治理的重要领域，关系国家长治久安、社会安定有序、人民安居乐业。20世纪60年代浙江枫桥干部群众创造了依靠群众就地化解矛盾的“枫桥经验”。今年是毛泽东同志批示学习推广“枫桥经验”60周年，也是习近平总书记指示坚持和发展“枫桥经验”20周年。11月6日，习近平总书记在会见全国“枫桥式工作法”入选单位代表时，再次强调要坚持和发展好新时代“枫桥经验”。新时代“枫桥经验”最突出的特点是（ ）。","options":[{"key":"A","text":"加强社会治理的顶层设计"},{"key":"B","text":"最大限度把矛盾风险防范化解在基层"},{"key":"C","text":"把人文关怀和心理疏导有机结合起来"},{"key":"D","text":"有效发挥政府的主导作用"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十一章》作业"},{"id":152,"chapter":"第十一章","chapter_title":"第十一章 以保障和改善民生为重点加强社会建设","chapter_order":11,"chapter_q_no":9,"type":"单选题","type_short":"单选","stem":"（ ）是解决民生问题的“总钥匙”。","options":[{"key":"A","text":"保障"},{"key":"B","text":"扶贫"},{"key":"C","text":"创新"},{"key":"D","text":"发展"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十一章》作业"},{"id":153,"chapter":"第十一章","chapter_title":"第十一章 以保障和改善民生为重点加强社会建设","chapter_order":11,"chapter_q_no":10,"type":"单选题","type_short":"单选","stem":"（ ）是社会文明进步的基础，是民族昌盛和国家富强的重要标志，是促进人的全面发展的必然要求。","options":[{"key":"A","text":"改善民生"},{"key":"B","text":"社会保障体系"},{"key":"C","text":"人民健康"},{"key":"D","text":"就业"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十一章》作业"},{"id":154,"chapter":"第十一章","chapter_title":"第十一章 以保障和改善民生为重点加强社会建设","chapter_order":11,"chapter_q_no":11,"type":"多选题","type_short":"多选","stem":"（ ）是保障和改善民生的重要方针。","options":[{"key":"A","text":"尽力而为"},{"key":"B","text":"量力而行"},{"key":"C","text":"突出重点"},{"key":"D","text":"正确把握民生和发展的关系"}],"answer":["A","B"],"answer_text":"A、B","homework_wrong":false,"homework_answer":"A、B","note":"","source":"学习通《新思想 第十一章》作业"},{"id":155,"chapter":"第十一章","chapter_title":"第十一章 以保障和改善民生为重点加强社会建设","chapter_order":11,"chapter_q_no":12,"type":"多选题","type_short":"多选","stem":"我国提高就业质量的主要举措是（ ）。","options":[{"key":"A","text":"开展大规模职业技能培训"},{"key":"B","text":"提供全方位公共就业服务"},{"key":"C","text":"构建和谐劳动关系"},{"key":"D","text":"使失业率保持在合理区间"}],"answer":["A","B","C"],"answer_text":"A、B、C","homework_wrong":false,"homework_answer":"A、B、C","note":"","source":"学习通《新思想 第十一章》作业"},{"id":156,"chapter":"第十二章","chapter_title":"第十二章 建设社会主义生态文明","chapter_order":12,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"（ ）提出:“要像保护眼睛一样保护生态环境，像对待生命一样对待生态环境，”","options":[{"key":"A","text":"邓小平"},{"key":"B","text":"江泽民"},{"key":"C","text":"胡锦涛"},{"key":"D","text":"习近平"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十二章》作业"},{"id":157,"chapter":"第十二章","chapter_title":"第十二章 建设社会主义生态文明","chapter_order":12,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"（ ）是工业文明发展到一定阶段的产物。","options":[{"key":"A","text":"农业文明"},{"key":"B","text":"中华文明"},{"key":"C","text":"生态文明"},{"key":"D","text":"文明交流"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十二章》作业"},{"id":158,"chapter":"第十二章","chapter_title":"第十二章 建设社会主义生态文明","chapter_order":12,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"“天地与我并生，而万物与我为一”的“天人合一”思想，代表着我们祖先对处理（ ）的关系的重要认识。","options":[{"key":"A","text":"天与地"},{"key":"B","text":"人与自然"},{"key":"C","text":"人与社会"},{"key":"D","text":"人与人"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十二章》作业"},{"id":159,"chapter":"第十二章","chapter_title":"第十二章 建设社会主义生态文明","chapter_order":12,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"习近平指出：“（ ）是最公平的公共产品，是最普惠的民生福祉。”","options":[{"key":"A","text":"一带一路"},{"key":"B","text":"法律面前人人平等"},{"key":"C","text":"良好的生态环境"},{"key":"D","text":"按劳分配"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十二章》作业"},{"id":160,"chapter":"第十二章","chapter_title":"第十二章 建设社会主义生态文明","chapter_order":12,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"要树立尊重自然、顺应自然、保护自然的生态文明理念，增强（ ）的意识。","options":[{"key":"A","text":"金山银山不如绿水青山"},{"key":"B","text":"绿水青山就是金山银山"},{"key":"C","text":"金山银山就是绿水青山"},{"key":"D","text":"绿水青山胜过金山银山"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十二章》作业"},{"id":161,"chapter":"第十二章","chapter_title":"第十二章 建设社会主义生态文明","chapter_order":12,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"习近平“两山论”的突出贡献是（ ）。","options":[{"key":"A","text":"马克思主义生产力观的新成果"},{"key":"B","text":"马克思主义唯物史观的新成果"},{"key":"C","text":"马克思主义文明观的新成果"},{"key":"D","text":"马克思主义世界观的新成果"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第十二章》作业"},{"id":162,"chapter":"第十二章","chapter_title":"第十二章 建设社会主义生态文明","chapter_order":12,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"（ ）是关系中华民族永续发展的根本大计。","options":[{"key":"A","text":"生态文明建设"},{"key":"B","text":"保护环境"},{"key":"C","text":"绿色低碳"},{"key":"D","text":"生物多样性"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第十二章》作业"},{"id":163,"chapter":"第十二章","chapter_title":"第十二章 建设社会主义生态文明","chapter_order":12,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"（ ）把“增强绿水青山就是金山银山的意识”等写入党章。","options":[{"key":"A","text":"党的十八大"},{"key":"B","text":"党的十八届三中全会"},{"key":"C","text":"党的十九大"},{"key":"D","text":"党的二十大"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十二章》作业"},{"id":164,"chapter":"第十二章","chapter_title":"第十二章 建设社会主义生态文明","chapter_order":12,"chapter_q_no":9,"type":"单选题","type_short":"单选","stem":"科学划定自然保护地保护范围及功能分区，构建以（ ）为主体、自然保护区为基础、各类自然公园为补充的自然保护地体系。","options":[{"key":"A","text":"原始森林"},{"key":"B","text":"名山大川"},{"key":"C","text":"国家公园"},{"key":"D","text":"生态环境"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十二章》作业"},{"id":165,"chapter":"第十二章","chapter_title":"第十二章 建设社会主义生态文明","chapter_order":12,"chapter_q_no":10,"type":"单选题","type_short":"单选","stem":"（ ）问题是全球生态环境治理领域的突出问题，是全人类共同面临的重大挑战。","options":[{"key":"A","text":"人类生存"},{"key":"B","text":"粮食安全"},{"key":"C","text":"气候变化"},{"key":"D","text":"生态破坏"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十二章》作业"},{"id":166,"chapter":"第十二章","chapter_title":"第十二章 建设社会主义生态文明","chapter_order":12,"chapter_q_no":11,"type":"多选题","type_short":"多选","stem":"实现（ ）是我国向世界作出的庄严承诺，也是一场广泛而深刻的经济社会变革，绝不是轻轻松松就能实现的。","options":[{"key":"A","text":"碳达峰"},{"key":"B","text":"碳中和"},{"key":"C","text":"建设美丽世界"},{"key":"D","text":"构建人与自然是生命共同体"}],"answer":["A","B"],"answer_text":"A、B","homework_wrong":false,"homework_answer":"A、B","note":"","source":"学习通《新思想 第十二章》作业"},{"id":167,"chapter":"第十二章","chapter_title":"第十二章 建设社会主义生态文明","chapter_order":12,"chapter_q_no":12,"type":"多选题","type_short":"多选","stem":"大自然是人类赖以生存发展的基本条件，（ ）是全面建设社会主义现代化国家的内在要求。","options":[{"key":"A","text":"尊重自然"},{"key":"B","text":"顺应自然"},{"key":"C","text":"保护自然"},{"key":"D","text":"融入自然"}],"answer":["A","B","C"],"answer_text":"A、B、C","homework_wrong":false,"homework_answer":"A、B、C","note":"","source":"学习通《新思想 第十二章》作业"},{"id":168,"chapter":"第十三章","chapter_title":"第十三章 维护和塑造国家安全","chapter_order":13,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"总体国家安全观以（ ）为宗旨，坚持国家安全一切为了人民。","options":[{"key":"A","text":"人民安全"},{"key":"B","text":"政治安全"},{"key":"C","text":"国内安全"},{"key":"D","text":"国际安全"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第十三章》作业"},{"id":169,"chapter":"第十三章","chapter_title":"第十三章 维护和塑造国家安全","chapter_order":13,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"总体国家安全观以（ ）为基础，加强经济安全风险预警、防控机制和能力建设。","options":[{"key":"A","text":"国土安全"},{"key":"B","text":"经济安全"},{"key":"C","text":"国内安全"},{"key":"D","text":"国际安全"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十三章》作业"},{"id":170,"chapter":"第十三章","chapter_title":"第十三章 维护和塑造国家安全","chapter_order":13,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"（ ）是应对国家安全形势新变化新趋势的战略选择，是全面贯彻落实总体国家安全观的重大举措。","options":[{"key":"A","text":"统筹稳定和发展"},{"key":"B","text":"构建新发展格局"},{"key":"C","text":"构建新安全格局"},{"key":"D","text":"建立强大的军队"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十三章》作业"},{"id":171,"chapter":"第十三章","chapter_title":"第十三章 维护和塑造国家安全","chapter_order":13,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"维护意识形态安全，最主要是（ ）。","options":[{"key":"A","text":"落实意识形态工作责任制"},{"key":"B","text":"把意识形态工作的领导权、管理权、话语权牢牢掌握在党的手中"},{"key":"C","text":"及时掌握意识形态形势和动态"},{"key":"D","text":"坚持和巩固马克思主义在意识形态领域的指导地位"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十三章》作业"},{"id":172,"chapter":"第十三章","chapter_title":"第十三章 维护和塑造国家安全","chapter_order":13,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"维护政权安全，最主要是（ ）。","options":[{"key":"A","text":"建立强大的军队"},{"key":"B","text":"坚持和巩固马克思主义在意识形态领域的指导地位"},{"key":"C","text":"坚持和巩固党的领导和长期执政地位"},{"key":"D","text":"坚持和巩固人民民主专政"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十三章》作业"},{"id":173,"chapter":"第十三章","chapter_title":"第十三章 维护和塑造国家安全","chapter_order":13,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"维护制度安全，最主要是（ ）。","options":[{"key":"A","text":"坚持和完善中国特色社会主义制度"},{"key":"B","text":"坚持和完善人民代表大会制度"},{"key":"C","text":"推进国家治理体系和治理能力现代化"},{"key":"D","text":"全面深化改革"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第十三章》作业"},{"id":174,"chapter":"第十三章","chapter_title":"第十三章 维护和塑造国家安全","chapter_order":13,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"（ ）是人民幸福安康的基本要求，是安邦定国的重要基石。","options":[{"key":"A","text":"国家富强"},{"key":"B","text":"人民富裕"},{"key":"C","text":"社会稳定"},{"key":"D","text":"国家安全"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十三章》作业"},{"id":175,"chapter":"第十三章","chapter_title":"第十三章 维护和塑造国家安全","chapter_order":13,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"（ ）将“坚持总体国家安全观”纳入新时代坚持和发展中国特色社会主义的基本方略，并写入党章。","options":[{"key":"A","text":"党的十八届三中全会"},{"key":"B","text":"党的十九届六中全会"},{"key":"C","text":"党的十九大"},{"key":"D","text":"党的二十大"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十三章》作业"},{"id":176,"chapter":"第十三章","chapter_title":"第十三章 维护和塑造国家安全","chapter_order":13,"chapter_q_no":9,"type":"单选题","type_short":"单选","stem":"面对波谲云诡的国际形势、复杂敏感的周边环境、艰巨繁重的改革发展稳定任务，我们必须树立（ ）。","options":[{"key":"A","text":"忧患意识"},{"key":"B","text":"零和思维"},{"key":"C","text":"底线思维"},{"key":"D","text":"全局意识"}],"answer":["C"],"answer_text":"C","homework_wrong":true,"homework_answer":"A","note":"此前学习通作业作答为 A，官方标准答案为 C。本页已按官方标准答案收录，请以标准答案为准。","source":"学习通《新思想 第十三章》作业"},{"id":177,"chapter":"第十三章","chapter_title":"第十三章 维护和塑造国家安全","chapter_order":13,"chapter_q_no":10,"type":"单选题","type_short":"单选","stem":"面对传统安全威胁与非传统安全威胁交织的局面，要准确把握国家安全形势变化新特点新形势，坚持（ ）。","options":[{"key":"A","text":"共同安全观"},{"key":"B","text":"亚洲安全观"},{"key":"C","text":"总体国家安全观"},{"key":"D","text":"地区集体安全观"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十三章》作业"},{"id":178,"chapter":"第十三章","chapter_title":"第十三章 维护和塑造国家安全","chapter_order":13,"chapter_q_no":11,"type":"多选题","type_short":"多选","stem":"总体国家安全观（ ）。","options":[{"key":"A","text":"回答了如何解决好大国发展进程中面临的共性安全问题"},{"key":"B","text":"回答了如何解决好中华民族伟大复兴关键时期面临的特殊安全问题"},{"key":"C","text":"系统提出了一系列具有原创性、时代性的重要观点"},{"key":"D","text":"为破解我国国家安全面临的难题、推进新时代国家安全工作提供了基本遵循"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第十三章》作业"},{"id":179,"chapter":"第十三章","chapter_title":"第十三章 维护和塑造国家安全","chapter_order":13,"chapter_q_no":12,"type":"多选题","type_short":"多选","stem":"维护政治安全，要（ ）。","options":[{"key":"A","text":"维护政权安全"},{"key":"B","text":"维护制度安全"},{"key":"C","text":"维护意识形态安全"},{"key":"D","text":"维护中国共产党执政安全"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":true,"homework_answer":"A、B、C","note":"此前学习通作业作答为 A、B、C，官方标准答案为 ABCD。本页已按官方标准答案收录，请以标准答案为准。","source":"学习通《新思想 第十三章》作业"},{"id":180,"chapter":"第十四章","chapter_title":"第十四章 建设巩固国防和强大人民军队","chapter_order":14,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"党的十八大以来，以习近平同志为核心的党中央围绕新时代（ ），深入进行理论探索和实践创造，形成习近平强军思想。","options":[{"key":"A","text":"坚持和发展什么样的中国特色社会主义、怎样坚持和发展中国特色社会主义"},{"key":"B","text":"建设什么样的社会主义现代化强国、怎样建设社会主义现代化强国"},{"key":"C","text":"建设什么样的长期执政的马克思主义政党、怎样建设长期执政的马克思主义政党"},{"key":"D","text":"建设一支什么样的强大人民军队、怎样建设强大人民军队"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十四章》作业"},{"id":181,"chapter":"第十四章","chapter_title":"第十四章 建设巩固国防和强大人民军队","chapter_order":14,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"习近平强军思想明确（ ）是人民军队建军之本、强军之魂。","options":[{"key":"A","text":"政治工作"},{"key":"B","text":"党对人民军队的绝对领导"},{"key":"C","text":"练兵备战"},{"key":"D","text":"先进科技"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十四章》作业"},{"id":182,"chapter":"第十四章","chapter_title":"第十四章 建设巩固国防和强大人民军队","chapter_order":14,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"把（ ）作为唯一的根本标准，是有效履行我军根本职能的内在要求，也是提高军队建设质量效益的客观需要。","options":[{"key":"A","text":"政治建军"},{"key":"B","text":"军事改革"},{"key":"C","text":"战斗力"},{"key":"D","text":"军事创新"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十四章》作业"},{"id":183,"chapter":"第十四章","chapter_title":"第十四章 建设巩固国防和强大人民军队","chapter_order":14,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"（ ）明确提出，党在新时代的强军目标是建设一支听党指挥、能打胜仗、作风优良的人民军队,把人民军队建设成为世界一流军队。","options":[{"key":"A","text":"2012年12月，中央军委扩大会议"},{"key":"B","text":"党的十九大"},{"key":"C","text":"2013年3月，十二届全国人大一次会议"},{"key":"D","text":"党的二十大"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十四章》作业"},{"id":184,"chapter":"第十四章","chapter_title":"第十四章 建设巩固国防和强大人民军队","chapter_order":14,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"在新时代的强军目标中，（ ）是核心。","options":[{"key":"A","text":"听党指挥"},{"key":"B","text":"能打胜仗"},{"key":"C","text":"作风优良"},{"key":"D","text":"全面建成世界一流军队"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十四章》作业"},{"id":185,"chapter":"第十四章","chapter_title":"第十四章 建设巩固国防和强大人民军队","chapter_order":14,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"90多年来，人民军队之所以能够始终保持强大的凝聚力向心力战斗力，经受住各种考验，不断从胜利走向胜利，最根本的就是靠（ ）。","options":[{"key":"A","text":"一不怕苦，二不怕死"},{"key":"B","text":"中国共产党的坚强领导"},{"key":"C","text":"改革开放的成功"},{"key":"D","text":"发展先进科学技术"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十四章》作业"},{"id":186,"chapter":"第十四章","chapter_title":"第十四章 建设巩固国防和强大人民军队","chapter_order":14,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"（ ）是人民军队的鲜明特色和政治优势，也是人民军队战无不胜、攻无不克的重要保证。","options":[{"key":"A","text":"能打胜仗"},{"key":"B","text":"军民情谊"},{"key":"C","text":"听党指挥"},{"key":"D","text":"作风优良"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十四章》作业"},{"id":187,"chapter":"第十四章","chapter_title":"第十四章 建设巩固国防和强大人民军队","chapter_order":14,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"要充分发挥政治工作对强军兴军的生命线作用，培养有灵魂、（ ）、有血性、有品德的新时代革命军人。","options":[{"key":"A","text":"不怕苦"},{"key":"B","text":"有本事"},{"key":"C","text":"淡泊名利"},{"key":"D","text":"崇尚光荣"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十四章》作业"},{"id":188,"chapter":"第十四章","chapter_title":"第十四章 建设巩固国防和强大人民军队","chapter_order":14,"chapter_q_no":9,"type":"单选题","type_short":"单选","stem":"（ ）是党指挥枪原则落地生根的坚实基础。","options":[{"key":"A","text":"支部建在排上"},{"key":"B","text":"支部建在连上"},{"key":"C","text":"支部建在营上"},{"key":"D","text":"支部建在团上"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十四章》作业"},{"id":189,"chapter":"第十四章","chapter_title":"第十四章 建设巩固国防和强大人民军队","chapter_order":14,"chapter_q_no":10,"type":"多选题","type_short":"多选","stem":"党在新时代的强军目标是建设一支（ ）的人民军队。","options":[{"key":"A","text":"听党指挥"},{"key":"B","text":"能打胜仗"},{"key":"C","text":"作风优良"},{"key":"D","text":"敢于创新"}],"answer":["A","B","C"],"answer_text":"A、B、C","homework_wrong":false,"homework_answer":"A、B、C","note":"","source":"学习通《新思想 第十四章》作业"},{"id":190,"chapter":"第十四章","chapter_title":"第十四章 建设巩固国防和强大人民军队","chapter_order":14,"chapter_q_no":11,"type":"多选题","type_short":"多选","stem":"新的征程上，开创国防和军队现代化新局面，必须全面推进（ ）、依法治军，加快把人民军队建设成为世界一流军队，以更强大的能力、更可靠的手段捍卫国家主权、安全、发展利益。","options":[{"key":"A","text":"政治建军"},{"key":"B","text":"改革强军"},{"key":"C","text":"科技强军"},{"key":"D","text":"人才强军"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第十四章》作业"},{"id":191,"chapter":"第十五章","chapter_title":"第十五章 坚持“一国两制”和推进祖国完全统一","chapter_order":15,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"“一国两制”伟大构想，最早是针对（ ）提出来的。","options":[{"key":"A","text":"香港问题"},{"key":"B","text":"澳门问题"},{"key":"C","text":"金门问题"},{"key":"D","text":"台湾问题"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十五章》作业"},{"id":192,"chapter":"第十五章","chapter_title":"第十五章 坚持“一国两制”和推进祖国完全统一","chapter_order":15,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"“一国两制”的根本宗旨是（ ）。","options":[{"key":"A","text":"保持香港.澳门长期繁荣稳定"},{"key":"B","text":"解决台湾问题"},{"key":"C","text":"维护国家主权、安全、发展利益，保持香港、澳门长期繁荣稳定"},{"key":"D","text":"实现中华民族伟大复兴"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十五章》作业"},{"id":193,"chapter":"第十五章","chapter_title":"第十五章 坚持“一国两制”和推进祖国完全统一","chapter_order":15,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"（ ），这是实现祖国统一的战略思路。","options":[{"key":"A","text":"坚持“和平统一、一国两制”基本方针"},{"key":"B","text":"坚持一个中国原则和“九二共识”"},{"key":"C","text":"坚持推动两岸关系融合发展"},{"key":"D","text":"坚持在祖国大陆发展进步基础上解决台湾问题"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十五章》作业"},{"id":194,"chapter":"第十五章","chapter_title":"第十五章 坚持“一国两制”和推进祖国完全统一","chapter_order":15,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"（ ）是两岸关系的政治基础。","options":[{"key":"A","text":"继续推进两岸“三通”"},{"key":"B","text":"促进两岸人文交流"},{"key":"C","text":"协商解决两岸同胞关心的问题"},{"key":"D","text":"一个中国原则"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十五章》作业"},{"id":195,"chapter":"第十五章","chapter_title":"第十五章 坚持“一国两制”和推进祖国完全统一","chapter_order":15,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"“一国两制”是一个完整的概念。“一国”是实行“两制”的（ ），“两制”从属和派生于“一国”并统一于“一国”之内。","options":[{"key":"A","text":"目标和原则"},{"key":"B","text":"前提和基础"},{"key":"C","text":"方向和路径"},{"key":"D","text":"结果和目标"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十五章》作业"},{"id":196,"chapter":"第十五章","chapter_title":"第十五章 坚持“一国两制”和推进祖国完全统一","chapter_order":15,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"中央政府对特别行政区拥有（ ），这是特别行政区高度自治权的源头。","options":[{"key":"A","text":"自主选择权"},{"key":"B","text":"全面管治权"},{"key":"C","text":"高度管理权"},{"key":"D","text":"立法管治权"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十五章》作业"},{"id":197,"chapter":"第十五章","chapter_title":"第十五章 坚持“一国两制”和推进祖国完全统一","chapter_order":15,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"两岸关系和平发展的最大障碍是（ ）。","options":[{"key":"A","text":"“台独”"},{"key":"B","text":"制度不同"},{"key":"C","text":"经济发展水平不同"},{"key":"D","text":"信仰不同"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第十五章》作业"},{"id":198,"chapter":"第十五章","chapter_title":"第十五章 坚持“一国两制”和推进祖国完全统一","chapter_order":15,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"（ ），这是实现祖国统一的战略支撑。","options":[{"key":"A","text":"坚持党中央对对台工作的集中统一领导"},{"key":"B","text":"坚决反对外部势力干涉"},{"key":"C","text":"坚持决不承诺放弃使用武力"},{"key":"D","text":"坚持粉碎“台独”分裂图谋"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十五章》作业"},{"id":199,"chapter":"第十五章","chapter_title":"第十五章 坚持“一国两制”和推进祖国完全统一","chapter_order":15,"chapter_q_no":9,"type":"单选题","type_short":"单选","stem":"解决台湾问题，实现祖国完全统一，是全体中华儿女共同愿望，是中华民族根本利益所在。党的十八大以来，以习近平同志为核心的党中央坚强领导下，在两岸同胞共同努力下，两岸关系取得重要积极成果。两岸关系和平发展的政治基础是（ ）。","options":[{"key":"A","text":"坚持“九二共识”，反对“台独”"},{"key":"B","text":"相互尊重，求同存异"},{"key":"C","text":"增强两岸同胞的民族认同、文化认同、国家认同"},{"key":"D","text":"深化两岸利益融合，共创两岸互利双赢，增强两岸同胞福祉"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第十五章》作业"},{"id":200,"chapter":"第十五章","chapter_title":"第十五章 坚持“一国两制”和推进祖国完全统一","chapter_order":15,"chapter_q_no":10,"type":"单选题","type_short":"单选","stem":"政权必须掌握在（ ）手中，这是世界通行的政治法则。","options":[{"key":"A","text":"普通民众"},{"key":"B","text":"人民代表"},{"key":"C","text":"公务人员"},{"key":"D","text":"爱国者"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十五章》作业"},{"id":201,"chapter":"第十五章","chapter_title":"第十五章 坚持“一国两制”和推进祖国完全统一","chapter_order":15,"chapter_q_no":11,"type":"多选题","type_short":"多选","stem":"祖国完全统一一定要实现，也一定能够实现，因为（ ）。","options":[{"key":"A","text":"实现祖国完全统一是中华民族伟大复兴的必然要求,是不可阻挡的历史潮流"},{"key":"B","text":"台湾前途在于国家统一，台湾同胞福祉系于民族复兴"},{"key":"C","text":"国家统一是大势所趋、大义所在、民心所向,台湾问题因民族弱乱而产生，必将随着民族复兴而解决"},{"key":"D","text":"“台独”是历史逆流，是绝路,我们绝不为各种形式的“台独”分裂活动留下任何空间"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第十五章》作业"},{"id":202,"chapter":"第十五章","chapter_title":"第十五章 坚持“一国两制”和推进祖国完全统一","chapter_order":15,"chapter_q_no":12,"type":"多选题","type_short":"多选","stem":"“一国两制”的根本宗旨是（ ）。","options":[{"key":"A","text":"维护国家主权、安全、发展利益"},{"key":"B","text":"维护经济社会稳定"},{"key":"C","text":"保持香港、澳门长期繁荣稳定"},{"key":"D","text":"保持香港、澳门、台湾稳定，实现祖国统一"}],"answer":["A","C"],"answer_text":"A、C","homework_wrong":false,"homework_answer":"A、C","note":"","source":"学习通《新思想 第十五章》作业"},{"id":203,"chapter":"第十六章","chapter_title":"第十六章 中国特色大国外交和推动构建人类命运共同体","chapter_order":16,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"坚持以（ ）为统领加强党对对外工作的集中统一领导。","options":[{"key":"A","text":"实现中华民族伟大复兴"},{"key":"B","text":"维护党中央权威"},{"key":"C","text":"政治纪律"},{"key":"D","text":"党中央"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十六章》作业"},{"id":204,"chapter":"第十六章","chapter_title":"第十六章 中国特色大国外交和推动构建人类命运共同体","chapter_order":16,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"坚持以（ ）为原则推动“一带一路”建设。","options":[{"key":"A","text":"平等协商"},{"key":"B","text":"互利共赢"},{"key":"C","text":"共商共建"},{"key":"D","text":"共商共建共享"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十六章》作业"},{"id":205,"chapter":"第十六章","chapter_title":"第十六章 中国特色大国外交和推动构建人类命运共同体","chapter_order":16,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"坚持以（ ）为底线维护国家主权、安全、发展利益。","options":[{"key":"A","text":"和平发展"},{"key":"B","text":"国土完整"},{"key":"C","text":"互惠互利"},{"key":"D","text":"国家核心利益"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十六章》作业"},{"id":206,"chapter":"第十六章","chapter_title":"第十六章 中国特色大国外交和推动构建人类命运共同体","chapter_order":16,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"坚持以（ ）为宗旨推动构建人类命运共同体。","options":[{"key":"A","text":"中华民族伟大复兴"},{"key":"B","text":"维护世界和平、促进共同发展"},{"key":"C","text":"以共商共建共享"},{"key":"D","text":"维护党中央权威"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十六章》作业"},{"id":207,"chapter":"第十六章","chapter_title":"第十六章 中国特色大国外交和推动构建人类命运共同体","chapter_order":16,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"（ ）是新时代中国外交的基本原则。","options":[{"key":"A","text":"互相尊重"},{"key":"B","text":"坚持走和平发展道路"},{"key":"C","text":"礼尚往来"},{"key":"D","text":"开放包容"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十六章》作业"},{"id":208,"chapter":"第十六章","chapter_title":"第十六章 中国特色大国外交和推动构建人类命运共同体","chapter_order":16,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"构建人类命运共同体思想，核心是“建设持久和平、普遍安全、共同繁荣、（ ）的世界”。","options":[{"key":"A","text":"合作共赢、持续发展"},{"key":"B","text":"开放包容、合作共赢"},{"key":"C","text":"合作共赢、清洁美丽"},{"key":"D","text":"开放包容、清洁美丽"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十六章》作业"},{"id":209,"chapter":"第十六章","chapter_title":"第十六章 中国特色大国外交和推动构建人类命运共同体","chapter_order":16,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"（ ）是构建人类命运共同体的重要思想基础，凝聚了人类不同文明的价值共识。","options":[{"key":"A","text":"人类理想追求"},{"key":"B","text":"全人类共同价值"},{"key":"C","text":"全球经济发展"},{"key":"D","text":"世界一体化建设"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十六章》作业"},{"id":210,"chapter":"第十六章","chapter_title":"第十六章 中国特色大国外交和推动构建人类命运共同体","chapter_order":16,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"（ ）是我国对外工作的出发点和落脚点,是中国外交的神圣使命。","options":[{"key":"A","text":"维护我国人民的利益"},{"key":"B","text":"维护世界人民的利益"},{"key":"C","text":"服务民族复兴"},{"key":"D","text":"维护国家主权、安全、发展利益"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十六章》作业"},{"id":211,"chapter":"第十六章","chapter_title":"第十六章 中国特色大国外交和推动构建人类命运共同体","chapter_order":16,"chapter_q_no":9,"type":"单选题","type_short":"单选","stem":"（ ），是全人类的共同价值，也是联合国的崇高目标。目标远未完成，我们仍须努力。","options":[{"key":"A","text":"经济、安全、公平、正义、合作、共赢"},{"key":"B","text":"和平、发展、公平、正义、民主、自由"},{"key":"C","text":"和平、发展、合作、开放、民主、自由"},{"key":"D","text":"经济、发展、合作、包容、民主、共赢"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十六章》作业"},{"id":212,"chapter":"第十六章","chapter_title":"第十六章 中国特色大国外交和推动构建人类命运共同体","chapter_order":16,"chapter_q_no":10,"type":"单选题","type_short":"单选","stem":"提出构建人类命运共同体重大理念，提出共建“一带一路”倡议，提出全球发展倡议、全球安全倡议、全球文明倡议，深刻回答（ ）的时代课题。","options":[{"key":"A","text":"“共建人类家园”"},{"key":"B","text":"“什么是人类命运共同体”"},{"key":"C","text":"“人类向何处去”"},{"key":"D","text":"“世界怎么了、我们怎么办”"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十六章》作业"},{"id":213,"chapter":"第十六章","chapter_title":"第十六章 中国特色大国外交和推动构建人类命运共同体","chapter_order":16,"chapter_q_no":11,"type":"多选题","type_short":"多选","stem":"人类各种文明之间的交流是推动世界和平发展的重要动力。习近平主席曾经在比利时布鲁日欧洲学院演讲时指出:“我们要建设文明共荣之桥,把中欧两大文明连接起来。…正如中国人喜欢茶而比利时人喜爱啤酒一样，茶的含蓄内敛和酒的热烈奔放代表了品味生命、解读世界的两种不同方式。但是，茶和酒并不是不可兼容的，既可以酒逢知己千杯少，也可以品茶品味品人生。”习近平主席以茶酒巧喻不同文明之间的关系，旨在阐明（ ）。","options":[{"key":"A","text":"人类文明多样性是世界的基本特征"},{"key":"B","text":"文明因多样而交流，因交流而互鉴，因互鉴而发展"},{"key":"C","text":"不同文明凝聚着不同民族的智慧和贡献，没有高低优劣之分"},{"key":"D","text":"文明差异不应成为世界冲突的根源，而应成为人类文明进步的动力"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第十六章》作业"},{"id":214,"chapter":"第十六章","chapter_title":"第十六章 中国特色大国外交和推动构建人类命运共同体","chapter_order":16,"chapter_q_no":12,"type":"多选题","type_short":"多选","stem":"中国自古就有“国虽大，好战必亡”的箴言，（ ）等理念世代相传。","options":[{"key":"A","text":"“以和为贵”"},{"key":"B","text":"“和而不同”"},{"key":"C","text":"“睦邻友邦”"},{"key":"D","text":"“天下大同”"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第十六章》作业"},{"id":215,"chapter":"第十七章","chapter_title":"第十七章 全面从严治党","chapter_order":17,"chapter_q_no":1,"type":"单选题","type_short":"单选","stem":"全面建设社会主义现代化国家、全面推进中华民族伟大复兴，关键在党，关键在（ ）。","options":[{"key":"A","text":"党中央"},{"key":"B","text":"高质量发展"},{"key":"C","text":"全面从严治党"},{"key":"D","text":"维护党中央权威"}],"answer":["C"],"answer_text":"C","homework_wrong":false,"homework_answer":"C","note":"","source":"学习通《新思想 第十七章》作业"},{"id":216,"chapter":"第十七章","chapter_title":"第十七章 全面从严治党","chapter_order":17,"chapter_q_no":2,"type":"单选题","type_short":"单选","stem":"坚持党要管党、全面从严治党，以党的（ ）为统领。","options":[{"key":"A","text":"政治建设"},{"key":"B","text":"思想建设"},{"key":"C","text":"组织建设"},{"key":"D","text":"作风建设"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第十七章》作业"},{"id":217,"chapter":"第十七章","chapter_title":"第十七章 全面从严治党","chapter_order":17,"chapter_q_no":3,"type":"单选题","type_short":"单选","stem":"党的十九大强调，党的（ ）是党的根本性建设，要摆在首位。","options":[{"key":"A","text":"政治建设"},{"key":"B","text":"思想建设"},{"key":"C","text":"组织建设"},{"key":"D","text":"作风建设"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第十七章》作业"},{"id":218,"chapter":"第十七章","chapter_title":"第十七章 全面从严治党","chapter_order":17,"chapter_q_no":4,"type":"单选题","type_short":"单选","stem":"经过不懈努力，党找到了（ ）这一跳出治乱兴衰历史周期率的第二个答案，确保党永远不变质、不变色、不变味。","options":[{"key":"A","text":"新发展理念"},{"key":"B","text":"自我革命"},{"key":"C","text":"自我完善"},{"key":"D","text":"总体国家安全观"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十七章》作业"},{"id":219,"chapter":"第十七章","chapter_title":"第十七章 全面从严治党","chapter_order":17,"chapter_q_no":5,"type":"单选题","type_short":"单选","stem":"（ ）是我们党区别于其他政党的显著标志","options":[{"key":"A","text":"勇于自我革命"},{"key":"B","text":"勇于创新"},{"key":"C","text":"勇于挑战"},{"key":"D","text":"勇于突破"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第十七章》作业"},{"id":220,"chapter":"第十七章","chapter_title":"第十七章 全面从严治党","chapter_order":17,"chapter_q_no":6,"type":"单选题","type_short":"单选","stem":"（ ）是党的建设的一贯要求和根本方针。","options":[{"key":"A","text":"勇于自我革命"},{"key":"B","text":"党要管党、全面从严治党"},{"key":"C","text":"与时俱进"},{"key":"D","text":"“四个意识”和“两个维护”"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十七章》作业"},{"id":221,"chapter":"第十七章","chapter_title":"第十七章 全面从严治党","chapter_order":17,"chapter_q_no":7,"type":"单选题","type_short":"单选","stem":"（ ）是党的政治建设的首要任务。","options":[{"key":"A","text":"增强“四个意识”"},{"key":"B","text":"贯彻“四个全面”"},{"key":"C","text":"学习贯彻习近平新时代中国特色社会主义思想"},{"key":"D","text":"保证全党服从中央，维护党中央权威和集中统一领导"}],"answer":["D"],"answer_text":"D","homework_wrong":false,"homework_answer":"D","note":"","source":"学习通《新思想 第十七章》作业"},{"id":222,"chapter":"第十七章","chapter_title":"第十七章 全面从严治党","chapter_order":17,"chapter_q_no":8,"type":"单选题","type_short":"单选","stem":"（ ）是党的基础性建设。","options":[{"key":"A","text":"政治建设"},{"key":"B","text":"思想建设"},{"key":"C","text":"制度建设"},{"key":"D","text":"作风建设"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十七章》作业"},{"id":223,"chapter":"第十七章","chapter_title":"第十七章 全面从严治党","chapter_order":17,"chapter_q_no":9,"type":"单选题","type_short":"单选","stem":"新中国成立以来，中国共产党人提出跳出历史周期率的两个答案是（ ）。","options":[{"key":"A","text":"自力更生、艰苦奋斗"},{"key":"B","text":"让人民来监督政府；自我革命"},{"key":"C","text":"实现四个现代化和实现中华民族伟大复兴"},{"key":"D","text":"以经济建设为中心；改革开放"}],"answer":["B"],"answer_text":"B","homework_wrong":false,"homework_answer":"B","note":"","source":"学习通《新思想 第十七章》作业"},{"id":224,"chapter":"第十七章","chapter_title":"第十七章 全面从严治党","chapter_order":17,"chapter_q_no":10,"type":"单选题","type_short":"单选","stem":"坚持和加强党的全面领导，坚持党要管党、全面从严治党，以（ ）为主线。","options":[{"key":"A","text":"加强党的长期执政能力建设、先进性和纯洁性建设"},{"key":"B","text":"党的政治建设"},{"key":"C","text":"坚定理想信念宗旨"},{"key":"D","text":"调动全党积极性、主动性、创造性"}],"answer":["A"],"answer_text":"A","homework_wrong":false,"homework_answer":"A","note":"","source":"学习通《新思想 第十七章》作业"},{"id":225,"chapter":"第十七章","chapter_title":"第十七章 全面从严治党","chapter_order":17,"chapter_q_no":11,"type":"多选题","type_short":"多选","stem":"党的二十大报告指出，中国共产党立志于中华民族千秋伟业，致力于人类和平与发展崇高事业，全党同志要始终牢记“三个务必”，这“三个务必”是（ ）。","options":[{"key":"A","text":"务必不忘初心、牢记使命"},{"key":"B","text":"务必谦虚谨慎、艰苦奋斗"},{"key":"C","text":"务必贯彻好群众路线"},{"key":"D","text":"务必敢于斗争、善于斗争"}],"answer":["A","B","D"],"answer_text":"A、B、D","homework_wrong":false,"homework_answer":"A、B、D","note":"","source":"学习通《新思想 第十七章》作业"},{"id":226,"chapter":"第十七章","chapter_title":"第十七章 全面从严治党","chapter_order":17,"chapter_q_no":12,"type":"多选题","type_short":"多选","stem":"严肃党内政治生活是我们党的优良传统和政治优势，也是全面从严治党的基础。党的十八届六中全会审议通过了《关于新形势下党内政治生活的若干准则》和《中国共产党党内监督条例》，提出了新形势下加强和规范党内政治生活的新要求，其主要内容是（ ）。","options":[{"key":"A","text":"着力增强党内政治生活的政治性、时代性、原则性和战斗性"},{"key":"B","text":"着力提高党的领导水平和执政水平，增强拒腐防变和抵御风险能力"},{"key":"C","text":"着力增强党自我净化、自我完善、自我革新、自我提高能力"},{"key":"D","text":"着力维护党中央权威，保证党的团结统一、保持党的先进性和纯洁性"}],"answer":["A","B","C","D"],"answer_text":"A、B、C、D","homework_wrong":false,"homework_answer":"A、B、C、D","note":"","source":"学习通《新思想 第十七章》作业"},{"id":227,"chapter":"第十七章","chapter_title":"第十七章 全面从严治党","chapter_order":17,"chapter_q_no":13,"type":"多选题","type_short":"多选","stem":"党的十九大提出以党的政治建设为统领，全面推进党的政治建设、思想建设、组织建设、作风建设、纪律建设，把制度建设贯穿其中，并特别强调把党的政治建设摆在首位。之所以要把党的政治建设摆在首位，是因为（ ）。","options":[{"key":"A","text":"坚定政治立场是党的根本宗旨"},{"key":"B","text":"政治属性是政党的第一属性"},{"key":"C","text":"政治建设是党的根本性建设，决定党的建设方向和效果"},{"key":"D","text":"旗帜鲜明讲政治是我们党作为马克思主义政党的根本要求"}],"answer":["B","C","D"],"answer_text":"B、C、D","homework_wrong":false,"homework_answer":"B、C、D","note":"","source":"学习通《新思想 第十七章》作业"}];
+const TOTAL = DATA.length;
+const SINGLE_COUNT = DATA.filter(q => q.type === '单选题').length;
+const MULTI_COUNT = DATA.filter(q => q.type === '多选题').length;
+const QMAP = new Map(DATA.map(q => [q.id, q]));
+const CHAPTERS = [...new Set(DATA.map(q => q.chapter))];
+const CHAPTER_FULL = Object.fromEntries(DATA.map(q => [q.chapter, q.chapter_title]));
+const STORE_KEY = 'xi_thought_review_v1';
+let state = loadState();
+let mode = 'study';
+let filters = {chapter:'all', status:'all', type:'all', keyword:''};
+let studyIndex = 0;
+let studySelection = [];
+let studyRevealed = false;
+let currentQuestion = null;
+let listOpen = new Set();
+let quiz = null;
+let quizConfig = {chapter:'all'};
+
+function loadState(){
+  try{
+    const s = JSON.parse(localStorage.getItem(STORE_KEY)) || {};
+    return {
+      progress: (s.progress && typeof s.progress === 'object') ? s.progress : {},
+      starred: Array.isArray(s.starred) ? s.starred : [],
+      wrong: Array.isArray(s.wrong) ? s.wrong : [],
+      history: Array.isArray(s.history) ? s.history : []
+    };
+  }catch(e){ return {progress:{}, starred:[], wrong:[], history:[]}; }
+}
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function toast(msg){
+  const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(()=>el.classList.remove('show'), 1800);
+}
+function esc(s){
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function rich(s){ return esc(s).replace(/\n/g,'<br>'); }
+function normalizeAnswer(q){ return Array.isArray(q.answer) ? q.answer.slice().sort() : [q.answer].filter(Boolean); }
+function sameSet(a,b){
+  const x = [...new Set((a||[]).map(String))].sort();
+  const y = [...new Set((b||[]).map(String))].sort();
+  return x.length===y.length && x.every((v,i)=>v===y[i]);
+}
+function isCorrect(q, userAnswer){ return sameSet(userAnswer, q.answer); }
+function statusOf(id){ return state.progress[id]?.status || 'unseen'; }
+function isStarred(id){ return state.starred.includes(id); }
+function statusLabel(s){ return s==='mastered' ? '已掌握' : s==='review' ? '需复习' : '未练习'; }
+function chapterOptionLabel(ch){
+  if(ch === 'all') return '全部章节';
+  return ch === '导论' ? '导论' : CHAPTER_FULL[ch];
+}
+function optText(q, key){
+  const o = (q.options || []).find(x => x.key === key);
+  return o ? o.text : '';
+}
+function typeBadge(q){ return `<span class="pill type">${esc(q.type_short || q.type)}</span>`; }
+function answerChip(q){ return `<span class="ans-chip">答案 ${esc(q.answer_text)}</span>`; }
+function homeworkPill(q){ return q.homework_wrong ? '<span class="pill easywrong">作业曾错</span>' : ''; }
+function shuffle(a){
+  const x = a.slice();
+  for(let i=x.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [x[i],x[j]]=[x[j],x[i]]; }
+  return x;
+}
+
+function filterQuestions(){
+  const kw = filters.keyword.trim().toLowerCase();
+  return DATA.filter(q => {
+    if(filters.chapter !== 'all' && q.chapter !== filters.chapter) return false;
+    if(filters.type !== 'all' && q.type !== filters.type) return false;
+    const st = statusOf(q.id);
+    if(filters.status === 'unseen' && st !== 'unseen') return false;
+    if(filters.status === 'review' && st !== 'review') return false;
+    if(filters.status === 'mastered' && st !== 'mastered') return false;
+    if(filters.status === 'wrong' && !state.wrong.includes(q.id)) return false;
+    if(filters.status === 'starred' && !isStarred(q.id)) return false;
+    if(filters.status === 'homeworkwrong' && !q.homework_wrong) return false;
+    if(kw){
+      const hay = [q.id, q.chapter, q.chapter_title, q.type, q.stem, q.answer_text, (q.options||[]).map(o=>o.text).join(' '), q.source].join(' ').toLowerCase();
+      if(!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+}
+
+function resetFilters(){
+  filters = {chapter:'all', status:'all', type:'all', keyword:''};
+  studySelection = []; studyRevealed = false; currentQuestion = null; studyIndex = 0;
+  syncFiltersUI();
+}
+function syncFiltersUI(){
+  const chapterSel = document.getElementById('chapterFilter');
+  const statusSel = document.getElementById('statusFilter');
+  const search = document.getElementById('searchInput');
+  if(chapterSel) chapterSel.value = filters.chapter;
+  if(statusSel) statusSel.value = filters.status;
+  if(search) search.value = filters.keyword;
+  document.querySelectorAll('#typeSeg button').forEach(b => b.classList.toggle('active', b.dataset.type === filters.type));
+}
+
+function setupFilters(){
+  const chapterSel = document.getElementById('chapterFilter');
+  chapterSel.innerHTML = '<option value="all">全部章节</option>' + CHAPTERS.map(ch => `<option value="${esc(ch)}">${esc(chapterOptionLabel(ch))}</option>`).join('');
+  chapterSel.onchange = e => { filters.chapter = e.target.value; studySelection=[]; studyRevealed=false; currentQuestion=null; studyIndex=0; render(); };
+  const statusSel = document.getElementById('statusFilter');
+  statusSel.onchange = e => { filters.status = e.target.value; studySelection=[]; studyRevealed=false; currentQuestion=null; studyIndex=0; render(); };
+  document.getElementById('searchInput').oninput = e => { filters.keyword = e.target.value; render(); };
+  document.querySelectorAll('#typeSeg button').forEach(b => b.onclick = () => {
+    filters.type = b.dataset.type; studySelection=[]; studyRevealed=false; currentQuestion=null; studyIndex=0;
+    syncFiltersUI(); render();
+  });
+  document.getElementById('shuffleBtn').onclick = () => {
+    let list = filterQuestions();
+    if(!list.length){
+      resetFilters();
+      list = filterQuestions();
+    }
+    if(!list.length) return;
+    const q = list[Math.floor(Math.random()*list.length)];
+    mode = 'study'; quiz = null;
+    studySelection=[]; studyRevealed=false; studyIndex=list.findIndex(x=>x.id===q.id); currentQuestion=q;
+    render();
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+  document.getElementById('resetProgress').onclick = () => {
+    if(!confirm('确认重置全部学习进度、错题本和收藏？')) return;
+    state = {progress:{}, starred:[], wrong:[], history:[]};
+    saveState(); quiz = null;
+    toast('学习进度已重置'); render();
+  };
+  syncFiltersUI();
+}
+
+function updateSidebar(){
+  const navs = [
+    ['study','刷题练习',`${SINGLE_COUNT} 单选 + ${MULTI_COUNT} 多选`],
+    ['quiz','自测模式','按章随机抽题'],
+    ['cram','看答案 · 速记',`${TOTAL} 题全览`],
+    ['wrong','错题本',`${state.wrong.length} 题`]
+  ];
+  const nav = document.getElementById('nav');
+  nav.innerHTML = navs.map(([id,label,sub]) =>
+    `<button class="nav-btn ${mode===id?'active':''}" data-mode="${id}" type="button"><span>${label}<br><small>${sub}</small></span><span class="nav-count">${id==='study'?'↗':id==='quiz'?'◎':id==='cram'?'≡':'!'}</span></button>`
+  ).join('');
+  nav.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => {
+    mode = b.dataset.mode;
+    if(mode !== 'study') currentQuestion = null;
+    if(mode !== 'quiz') quiz = null;
+    render();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  const seen = Object.values(state.progress).filter(p => p && p.seen).length;
+  const mastered = Object.values(state.progress).filter(p => p && p.status === 'mastered').length;
+  const pct = Math.round(seen / TOTAL * 100);
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressBig').textContent = `${seen} / ${TOTAL}`;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('statMastered').textContent = mastered;
+  document.getElementById('statWrong').textContent = state.wrong.length;
+  document.getElementById('statStar').textContent = state.starred.length;
+}
+
+function setModeHeader(){
+  const info = {
+    study:['STUDY MODE','刷题练习','导论至第十七章 · 逐题作答，立即核对答案；答错的题会自动进入错题本。'],
+    quiz:['SELF TEST','自测模式','按章节随机抽题，交卷后统一判分；错题自动进入错题本。'],
+    cram:['QUICK MEMORY','看答案 · 速记','直接浏览题干与标准答案；点击卡片展开选项，适合考前快速背诵。'],
+    wrong:['WRONG BOOK','错题本','只显示做错的题；可一键重做全部错题，或逐题回顾标准答案。']
+  }[mode];
+  document.getElementById('modeEyebrow').textContent = info[0];
+  document.getElementById('modeTitle').textContent = info[1];
+  document.getElementById('modeDesc').textContent = info[2];
+}
+
+function render(){
+  updateSidebar(); setModeHeader();
+  document.getElementById('toolbar').style.display = mode === 'quiz' ? 'none' : 'flex';
+  const root = document.getElementById('viewRoot');
+  if(mode === 'study') renderStudy(root);
+  else if(mode === 'cram') renderCram(root);
+  else if(mode === 'wrong') renderWrong(root);
+  else renderQuiz(root);
+}
+
+function setStudyQuestion(list){
+  if(!list.length){ currentQuestion = null; return null; }
+  let idx = currentQuestion ? list.findIndex(x => x.id === currentQuestion.id) : -1;
+  if(idx < 0){
+    idx = Math.min(Math.max(studyIndex, 0), list.length - 1);
+    studySelection = []; studyRevealed = false;
+  }
+  studyIndex = idx;
+  currentQuestion = list[idx];
+  return currentQuestion;
+}
+
+function moveStudy(delta){
+  const list = filterQuestions();
+  if(!list.length) return;
+  const curIdx = currentQuestion ? list.findIndex(q => q.id === currentQuestion.id) : -1;
+  const base = curIdx >= 0 ? curIdx : studyIndex;
+  studyIndex = (base + delta + list.length) % list.length;
+  currentQuestion = null;
+  studySelection = []; studyRevealed = false;
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function markSeen(q){
+  const p = state.progress[q.id] || {status:'unseen', seen:false, answer:[], attempts:0};
+  p.seen = true; state.progress[q.id] = p; saveState();
+}
+
+function revealCurrent(q){
+  if(!q || !studySelection.length) return toast('请先选择答案');
+  studyRevealed = true; markSeen(q);
+  const correct = isCorrect(q, studySelection);
+  const p = state.progress[q.id] || {seen:true, attempts:0};
+  p.seen = true; p.answer = studySelection.slice(); p.attempts = (p.attempts || 0) + 1;
+  p.status = correct ? 'mastered' : 'review';
+  if(correct) state.wrong = state.wrong.filter(id => id !== q.id);
+  else if(!state.wrong.includes(q.id)) state.wrong.push(q.id);
+  state.progress[q.id] = p; saveState(); render();
+}
+
+function rateQuestion(q, rate){
+  markSeen(q);
+  const p = state.progress[q.id] || {seen:true, attempts:0};
+  if(rate === 'mastered'){
+    p.status = 'mastered'; state.wrong = state.wrong.filter(id => id !== q.id);
+  }else{
+    p.status = 'review'; if(!state.wrong.includes(q.id)) state.wrong.push(q.id);
+  }
+  state.progress[q.id] = p; saveState();
+  toast(rate === 'mastered' ? '已标记为掌握' : rate === 'review' ? '已加入复习队列' : '已加入错题本');
+  render();
+}
+
+function toggleStar(id){
+  if(isStarred(id)) state.starred = state.starred.filter(x => x !== id);
+  else state.starred.push(id);
+  saveState(); toast(isStarred(id) ? '已收藏' : '已取消收藏'); render();
+}
+
+function renderStudy(root){
+  const list = filterQuestions();
+  if(!list.length){
+    currentQuestion = null;
+    root.innerHTML = `<div class="empty"><h3>没有符合条件的题</h3><p>清空搜索词，或把章节、状态、题型改回“全部”。</p><button class="btn primary" id="clearFilters" style="margin-top:14px" type="button">清空筛选</button></div>`;
+    root.querySelector('#clearFilters').onclick = () => { resetFilters(); render(); };
+    return;
+  }
+  const q = setStudyQuestion(list);
+  const revealed = studyRevealed;
+  const answer = normalizeAnswer(q);
+  const isMulti = q.type === '多选题';
+  const optionsHtml = `<div class="options">` + q.options.map(o => {
+    let cls = '';
+    if(studySelection.includes(o.key)) cls += ' selected';
+    if(revealed){
+      if(answer.includes(o.key)) cls += ' correct';
+      if(studySelection.includes(o.key) && !answer.includes(o.key)) cls += ' wrong';
+    }
+    return `<button class="option${cls}" data-opt="${esc(o.key)}" type="button" ${revealed?'disabled':''} aria-pressed="${studySelection.includes(o.key)}"><span class="key">${esc(o.key)}</span><span class="text">${rich(o.text)}</span></button>`;
+  }).join('') + `</div>`;
+  let resultPanel = '';
+  if(revealed){
+    const correct = isCorrect(q, studySelection);
+    const verdict = `<span class="pill ${correct?'ok':'bad'}">${correct?'回答正确':'需要再看'}</span>`;
+    resultPanel = `<div class="answer-panel">
+      <div class="answer-head"><span class="answer-label">STANDARD ANSWER</span>${verdict}</div>
+      <div class="answer-value">答案 ${esc(q.answer_text)}</div>
+      <div class="answer-text">${q.answer.map(k=>`<div><b>${esc(k)}.</b> ${rich(optText(q,k))}</div>`).join('')}</div>
+      <div class="basis"><b>题目来源：</b>${esc(q.source)}；已按学习通官方标准答案核对。</div>
+      ${q.note ? `<div class="review-note"><b>易错提示：</b>${esc(q.note)}</div>` : ''}
+      <div class="subjective-actions">
+        <button class="btn small gold" data-rate="mastered" type="button">已掌握 ✓</button>
+        <button class="btn small" data-rate="review" type="button">还需复习</button>
+        <button class="btn small coral" data-rate="wrong" type="button">加入错题本</button>
+      </div>
+    </div>`;
+  }
+  root.innerHTML = `
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-index">${String(q.id).padStart(3,'0')}</div>
+        <div class="q-meta">
+          ${typeBadge(q)}<span class="pill topic">${esc(q.chapter)}</span>
+          <span class="pill">第 ${studyIndex+1} / ${list.length} 题</span>
+          <span class="pill">${statusLabel(statusOf(q.id))}</span>
+          ${homeworkPill(q)}
+          <button class="pill star ${isStarred(q.id)?'on':''}" id="starBtn" type="button" aria-pressed="${isStarred(q.id)}">${isStarred(q.id)?'★ 已收藏':'☆ 收藏'}</button>
+        </div>
+      </div>
+      <div class="q-body">
+        <div class="q-stem">${rich(q.stem)}</div>
+        ${optionsHtml}
+        <div class="q-actions">
+          ${!revealed ? `<button class="btn primary" id="revealBtn" type="button" ${studySelection.length?'':'disabled'}>核对答案</button>` : `<button class="btn primary" id="nextBtn" type="button">下一题 →</button><button class="btn ghost small" id="retryBtn" type="button">重做本题</button>`}
+          ${!revealed && isMulti ? '<span class="keyhint show-mobile">多选题：可选择多个选项后核对</span>' : ''}
+        </div>
+      </div>
+      ${resultPanel}
+    </article>
+    <div class="bottom-nav">
+      <button class="btn ghost" id="prevBtn" type="button">← 上一题</button>
+      <div class="keyhint">快捷键：A/B/C/D 或 1-4 选项 · Enter 核对/下一题 · ←/→ 切题</div>
+      <button class="btn ghost" id="nextBtn2" type="button">下一题 →</button>
+    </div>`;
+  root.querySelector('#starBtn').onclick = () => toggleStar(q.id);
+  root.querySelectorAll('.option').forEach(b => b.onclick = () => {
+    if(studyRevealed) return;
+    const key = b.dataset.opt;
+    if(isMulti) studySelection = studySelection.includes(key) ? studySelection.filter(x => x !== key) : [...studySelection, key];
+    else studySelection = [key];
+    render();
+  });
+  const revealBtn = root.querySelector('#revealBtn');
+  if(revealBtn) revealBtn.onclick = () => revealCurrent(q);
+  const next1 = root.querySelector('#nextBtn');
+  if(next1) next1.onclick = () => moveStudy(1);
+  const next2 = root.querySelector('#nextBtn2');
+  if(next2) next2.onclick = () => moveStudy(1);
+  const prev = root.querySelector('#prevBtn');
+  if(prev) prev.onclick = () => moveStudy(-1);
+  const retry = root.querySelector('#retryBtn');
+  if(retry) retry.onclick = () => { studySelection = []; studyRevealed = false; render(); };
+  root.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => rateQuestion(q, b.dataset.rate));
+}
+
+function renderCram(root){
+  const list = filterQuestions();
+  if(!list.length){
+    root.innerHTML = `<div class="empty"><h3>没有匹配的题目</h3><p>换个筛选条件或清空搜索词试试。</p><button class="btn primary" id="clearFilters2" style="margin-top:14px" type="button">清空筛选</button></div>`;
+    root.querySelector('#clearFilters2').onclick = () => { resetFilters(); render(); };
+    return;
+  }
+  const allOpen = list.every(q => listOpen.has(q.id));
+  root.innerHTML = `<div class="quiz-status">
+      <span class="pill">共 ${list.length} 题</span>
+      <span class="pill">题干 + 答案字母直接可见</span>
+      <button class="btn small" id="expandAll" type="button">${allOpen?'全部收起':'全部展开'}</button>
+    </div>
+    <div class="list-wrap">` + list.map(q => {
+      const open = listOpen.has(q.id);
+      const opts = q.options.map(o => `<div class="list-opt ${normalizeAnswer(q).includes(o.key)?'ok':''}">${normalizeAnswer(q).includes(o.key)?'✓ ':''}<b>${esc(o.key)}.</b> ${rich(o.text)}</div>`).join('');
+      return `<details class="list-card" data-id="${q.id}" ${open?'open':''}>
+        <summary>
+          <div class="list-q">${q.id}. ${rich(q.stem)}</div>
+          <div class="list-meta">${typeBadge(q)} ${answerChip(q)} ${homeworkPill(q)}<span>${esc(q.chapter)}</span></div>
+        </summary>
+        <div class="list-body">
+          <div class="list-options">${opts}</div>
+          <div class="answer-value" style="margin-top:12px">答案：${esc(q.answer_text)}</div>
+          <div class="basis"><b>来源：</b>${esc(q.source)}；已按官方标准答案核对。</div>
+          ${q.note ? `<div class="review-note"><b>易错提示：</b>${esc(q.note)}</div>` : ''}
+          <div style="margin-top:12px"><button class="btn small ${isStarred(q.id)?'gold':''}" data-star="${q.id}" type="button">${isStarred(q.id)?'★ 已收藏':'☆ 收藏'}</button></div>
+        </div>
+      </details>`;
+    }).join('') + `</div>`;
+  root.querySelectorAll('.list-card').forEach(d => d.ontoggle = () => {
+    const id = Number(d.dataset.id);
+    if(d.open) listOpen.add(id); else listOpen.delete(id);
+    const exp = root.querySelector('#expandAll');
+    if(exp){ const every = list.every(q => listOpen.has(q.id)); exp.textContent = every ? '全部收起' : '全部展开'; }
+  });
+  root.querySelector('#expandAll').onclick = () => {
+    const everyOpen = list.every(q => listOpen.has(q.id));
+    if(everyOpen) list.forEach(q => listOpen.delete(q.id));
+    else list.forEach(q => listOpen.add(q.id));
+    render();
+  };
+  root.querySelectorAll('[data-star]').forEach(b => b.onclick = e => {
+    e.preventDefault(); e.stopPropagation(); toggleStar(Number(b.dataset.star));
+  });
+}
+
+function renderWrong(root){
+  if(!state.wrong.length){
+    root.innerHTML = `<div class="empty"><h3>错题本还是空的</h3><p>去「刷题练习」做几道题，答错后会自动收进来。</p><button class="btn primary" id="goStudy" style="margin-top:14px" type="button">开始刷题</button></div>`;
+    root.querySelector('#goStudy').onclick = () => { mode = 'study'; render(); };
+    return;
+  }
+  const wrongList = state.wrong.map(id => QMAP.get(id)).filter(Boolean).sort((a,b) => a.id - b.id);
+  root.innerHTML = `<div class="quiz-status">
+      <span class="pill">错题 ${wrongList.length} 题</span>
+      <button class="btn gold" id="retryWrong" type="button">重做全部错题</button>
+      <button class="btn small" id="clearWrong" type="button">清空错题本</button>
+    </div>
+    <div class="list-wrap">` + wrongList.map(q => {
+      const a = normalizeAnswer(q);
+      const opts = q.options.map(o => `<div class="list-opt ${a.includes(o.key)?'ok':''}">${a.includes(o.key)?'✓ ':''}<b>${esc(o.key)}.</b> ${rich(o.text)}</div>`).join('');
+      return `<details class="list-card">
+        <summary><div class="list-q">${q.id}. ${rich(q.stem)}</div><div class="list-meta">${typeBadge(q)} ${answerChip(q)}<span>${esc(q.chapter)}</span></div></summary>
+        <div class="list-body">
+          <div class="list-options">${opts}</div>
+          <div class="answer-value" style="margin-top:12px">答案：${esc(q.answer_text)}</div>
+          <div class="basis"><b>来源：</b>${esc(q.source)}；已按官方标准答案核对。</div>
+          ${q.note ? `<div class="review-note"><b>易错提示：</b>${esc(q.note)}</div>` : ''}
+          <div class="subjective-actions">
+            <button class="btn small gold" data-remove-wrong="${q.id}" type="button">移出错题本</button>
+            <button class="btn small" data-star-wrong="${q.id}" type="button">${isStarred(q.id)?'★ 已收藏':'☆ 收藏'}</button>
+          </div>
+        </div>
+      </details>`;
+    }).join('') + `</div>`;
+  root.querySelector('#retryWrong').onclick = () => {
+    if(!wrongList.length) return toast('错题本里没有可重做的题');
+    startQuiz(shuffle(wrongList.map(q => q.id)), `错题重测 · ${wrongList.length} 题`);
+  };
+  root.querySelector('#clearWrong').onclick = () => {
+    if(!confirm('确认清空错题本？学习进度和收藏不受影响。')) return;
+    state.wrong = []; saveState(); toast('错题本已清空'); render();
+  };
+  root.querySelectorAll('[data-remove-wrong]').forEach(b => b.onclick = () => {
+    const id = Number(b.dataset.removeWrong);
+    state.wrong = state.wrong.filter(x => x !== id); saveState(); toast('已移出错题本'); render();
+  });
+  root.querySelectorAll('[data-star-wrong]').forEach(b => b.onclick = () => toggleStar(Number(b.dataset.starWrong)));
+}
+
+function renderQuiz(root){
+  if(!quiz){
+    const scope = quizConfig.chapter === 'all' ? DATA : DATA.filter(q => q.chapter === quizConfig.chapter);
+    const wrongIds = state.wrong.filter(id => QMAP.has(id));
+    const chapterOpts = '<option value="all">全库（18 章）</option>' + CHAPTERS.map(ch => `<option value="${esc(ch)}">${esc(chapterOptionLabel(ch))}</option>`).join('');
+    const scopeLabel = quizConfig.chapter === 'all' ? `全库 ${scope.length} 题` : `${quizConfig.chapter} ${scope.length} 题`;
+    root.innerHTML = `<div class="quiz-hero">
+        <div class="eyebrow" style="color:var(--gold)">QUIZ ARENA</div>
+        <h3>来一场章节自测</h3>
+        <p>按章节随机抽题，作答过程中不显示答案；交卷后统一判分、逐题查看标准答案，答错的题会自动加入错题本。</p>
+        <div class="quiz-scope">
+          <label>抽题范围 <select id="quizChapter">${chapterOpts}</select></label>
+          <span class="pill" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.2)">${esc(scopeLabel)}</span>
+        </div>
+        <div class="quiz-start">
+          <button class="btn gold" data-count="10" type="button" ${scope.length>=10?'':'disabled'}>10 题快测</button>
+          <button class="btn" data-count="20" type="button" ${scope.length>=20?'':'disabled'}>20 题强化</button>
+          <button class="btn" data-count="50" type="button" ${scope.length>=50?'':'disabled'}>50 题强化</button>
+          <button class="btn" data-count="all" type="button">全部 ${scope.length} 题</button>
+          <button class="btn coral" data-count="wrong" type="button" ${wrongIds.length?'':'disabled'}>错题重测 (${wrongIds.length})</button>
+        </div>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card"><b>01 · 按章突破</b><p>每章约 11–15 题，复习完一章就抽一组自测，薄弱章节很快能暴露出来。</p></div>
+        <div class="tip-card"><b>02 · 自动记错题</b><p>交卷后答错的题自动进入错题本；下次可一键“错题重测”，直到全部掌握。</p></div>
+        <div class="tip-card"><b>03 · 全真练一遍</b><p>全库共 ${TOTAL} 题，可以按 10 / 20 / 50 题分批，也可以“全部”一次刷完整题库。</p></div>
+      </div>`;
+    const sel = root.querySelector('#quizChapter');
+    sel.value = quizConfig.chapter;
+    sel.onchange = e => { quizConfig.chapter = e.target.value; render(); };
+    root.querySelectorAll('[data-count]').forEach(b => b.onclick = () => {
+      const c = b.dataset.count;
+      let ids, title;
+      if(c === 'wrong'){
+        ids = shuffle(wrongIds.slice()); title = `错题重测 · ${ids.length} 题`;
+      }else{
+        const n = c === 'all' ? scope.length : Math.min(Number(c), scope.length);
+        ids = shuffle(scope.map(q => q.id)).slice(0, n);
+        title = `${quizConfig.chapter === 'all' ? '全库' : quizConfig.chapter} · ${ids.length} 题自测`;
+      }
+      startQuiz(ids, title);
+    });
+    return;
+  }
+  if(quiz.finished) return renderQuizResult(root);
+  const id = quiz.ids[quiz.index];
+  const q = QMAP.get(id);
+  if(!q){ quiz.index = Math.min(quiz.index, quiz.ids.length - 1); return renderQuiz(root); }
+  const ans = quiz.answers[id] || [];
+  const opts = `<div class="options">` + q.options.map(o => `<button class="option ${ans.includes(o.key)?'selected':''}" data-qopt="${esc(o.key)}" type="button" aria-pressed="${ans.includes(o.key)}"><span class="key">${esc(o.key)}</span><span class="text">${rich(o.text)}</span></button>`).join('') + `</div>`;
+  const answered = quiz.ids.filter(x => (quiz.answers[x] || []).length).length;
+  root.innerHTML = `<div class="quiz-status">
+      <span class="pill">${esc(quiz.title)}</span>
+      <span class="pill">第 ${quiz.index+1} / ${quiz.ids.length} 题</span>
+      <span class="pill">已答 ${answered}</span>
+      <button class="btn small" id="finishQuiz" type="button">交卷查看结果</button>
+    </div>
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-index">${String(q.id).padStart(3,'0')}</div>
+        <div class="q-meta">${typeBadge(q)}<span class="pill topic">${esc(q.chapter)}</span>${homeworkPill(q)}</div>
+      </div>
+      <div class="q-body">
+        <div class="q-stem">${rich(q.stem)}</div>
+        ${opts}
+        <div class="q-actions">
+          <button class="btn ghost" id="quizPrev" type="button" ${quiz.index===0?'disabled':''}>← 上一题</button>
+          <button class="btn primary" id="quizNext" type="button">${quiz.index === quiz.ids.length-1 ? '交卷 →' : '保存并下一题 →'}</button>
+        </div>
+      </div>
+    </article>
+    <div class="bottom-nav"><div class="keyhint">自测中不显示答案；可以切换上一题修改，交卷后统一判分。</div><div class="keyhint">${q.type === '多选题' ? '多选题：可选择多个选项' : '单选题'}</div></div>`;
+  root.querySelectorAll('[data-qopt]').forEach(b => b.onclick = () => {
+    const k = b.dataset.qopt;
+    if(q.type === '多选题') quiz.answers[id] = ans.includes(k) ? ans.filter(x => x !== k) : [...ans, k];
+    else quiz.answers[id] = [k];
+    render();
+  });
+  root.querySelector('#quizPrev').onclick = () => { if(quiz.index > 0){ quiz.index--; render(); } };
+  root.querySelector('#quizNext').onclick = () => {
+    if(!(quiz.answers[id] || []).length && !confirm('本题还没作答，确定跳过吗？')) return;
+    if(quiz.index < quiz.ids.length - 1){ quiz.index++; render(); }
+    else finishQuiz();
+  };
+  root.querySelector('#finishQuiz').onclick = () => {
+    const un = quiz.ids.filter(x => !(quiz.answers[x] || []).length).length;
+    if(un && !confirm(`还有 ${un} 题未作答，确定交卷？`)) return;
+    finishQuiz();
+  };
+}
+
+function startQuiz(ids, title){
+  if(!ids.length){ toast('没有可用的题目'); return; }
+  quiz = {ids, title, index:0, answers:{}, finished:false, startedAt:Date.now()};
+  mode = 'quiz'; currentQuestion = null; render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function finishQuiz(){
+  if(!quiz || quiz.finished) return;
+  let score = 0;
+  const total = quiz.ids.length;
+  quiz.ids.forEach(id => {
+    const q = QMAP.get(id); if(!q) return;
+    const ans = quiz.answers[id] || [];
+    const correct = isCorrect(q, ans);
+    const p = state.progress[id] || {seen:false, attempts:0};
+    p.seen = true; p.answer = ans.slice(); p.attempts = (p.attempts || 0) + 1;
+    if(correct){
+      score++;
+      p.status = 'mastered';
+      state.wrong = state.wrong.filter(x => x !== id);
+    }else{
+      p.status = 'review';
+      if(!state.wrong.includes(id)) state.wrong.push(id);
+    }
+    state.progress[id] = p;
+  });
+  state.history.unshift({time:new Date().toLocaleString(), title:quiz.title, score, total, pct:Math.round(score/total*100)});
+  state.history = state.history.slice(0, 20);
+  saveState();
+  quiz.finished = true; quiz.score = score; quiz.total = total; quiz.endedAt = Date.now();
+  render();
+}
+
+function renderQuizResult(root){
+  currentQuestion = null;
+  const total = quiz.total || quiz.ids.length;
+  const score = quiz.score || 0;
+  const pct = total ? Math.round(score / total * 100) : 0;
+  const wrongIds = quiz.ids.filter(id => {
+    const q = QMAP.get(id);
+    return q && !isCorrect(q, quiz.answers[id] || []);
+  });
+  const reviewHtml = quiz.ids.map(id => {
+    const q = QMAP.get(id); if(!q) return '';
+    const ans = quiz.answers[id] || [];
+    const ok = isCorrect(q, ans);
+    const a = normalizeAnswer(q);
+    const opts = q.options.map(o => `<div class="list-opt ${a.includes(o.key)?'ok':''}">${a.includes(o.key)?'✓ ':''}<b>${esc(o.key)}.</b> ${rich(o.text)}</div>`).join('');
+    return `<details class="list-card" ${ok?'':'open'}>
+      <summary><div class="list-q">${ok?'✅':'❌'} ${q.id}. ${rich(q.stem)}</div><div class="list-meta">${typeBadge(q)}<span>你的答案：${esc(ans.length ? ans.slice().sort().join('、') : '未作答')} · 正确答案：${esc(q.answer_text)}</span></div></summary>
+      <div class="list-body"><div class="list-options">${opts}</div><div class="basis"><b>题目来源：</b>${esc(q.source)}；已按官方标准答案核对。</div>${q.note ? `<div class="review-note"><b>易错提示：</b>${esc(q.note)}</div>` : ''}</div>
+    </details>`;
+  }).join('');
+  root.innerHTML = `<div class="quiz-result">
+      <div class="eyebrow">SELF TEST REPORT</div>
+      <h2 style="font-family:'Noto Serif SC','Songti SC','STSong','SimSun',serif;font-size:36px;margin:6px 0">${esc(quiz.title)} · 完成</h2>
+      <div class="result-score">${pct}<span style="font-size:24px">分</span></div>
+      <p style="color:var(--muted);font-size:15px;line-height:1.75">答对 <b>${score}</b> / ${total} 题，正确率 ${pct}%。${wrongIds.length ? `答错的 ${wrongIds.length} 题已自动进入错题本。` : '全部正确，稳！'}</p>
+      <div class="quiz-start">
+        <button class="btn primary" id="backQuizHome" type="button">再来一组</button>
+        <button class="btn" id="reviewWrongNow" type="button" ${wrongIds.length?'':'disabled'}>重做本次错题</button>
+        <button class="btn gold" id="goCramAfter" type="button">去速记背答案</button>
+      </div>
+    </div>
+    <div class="list-wrap">${reviewHtml}</div>`;
+  root.querySelector('#backQuizHome').onclick = () => { quiz = null; render(); window.scrollTo({top:0,behavior:'smooth'}); };
+  root.querySelector('#reviewWrongNow').onclick = () => {
+    if(!wrongIds.length) return;
+    startQuiz(wrongIds.slice(), `本次错题 · ${wrongIds.length} 题`);
+  };
+  root.querySelector('#goCramAfter').onclick = () => { mode = 'cram'; quiz = null; render(); window.scrollTo({top:0,behavior:'smooth'}); };
+}
+
+function handleKey(e){
+  const ae = document.activeElement;
+  if(ae && ['INPUT','SELECT','TEXTAREA'].includes(ae.tagName)) return;
+  if(e.ctrlKey || e.metaKey || e.altKey) return;
+  const keyMap = {'1':'A','2':'B','3':'C','4':'D','a':'A','b':'B','c':'C','d':'D','A':'A','B':'B','C':'C','D':'D'};
+  if(mode === 'study' && currentQuestion){
+    const q = currentQuestion;
+    if(!studyRevealed){
+      const k = keyMap[e.key];
+      if(k && q.options.some(o => o.key === k)){
+        e.preventDefault();
+        if(q.type === '多选题') studySelection = studySelection.includes(k) ? studySelection.filter(x => x !== k) : [...studySelection, k];
+        else studySelection = [k];
+        render(); return;
+      }
+    }
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      if(!studyRevealed){ if(studySelection.length) revealCurrent(q); }
+      else moveStudy(1);
+      return;
+    }
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); moveStudy(-1); return; }
+    if(e.key === 'ArrowRight'){ e.preventDefault(); moveStudy(1); return; }
+  }
+  if(mode === 'quiz' && quiz && !quiz.finished){
+    const id = quiz.ids[quiz.index];
+    const q = QMAP.get(id);
+    if(!q) return;
+    const k = keyMap[e.key];
+    if(k && q.options.some(o => o.key === k)){
+      e.preventDefault();
+      const cur = quiz.answers[id] || [];
+      if(q.type === '多选题') quiz.answers[id] = cur.includes(k) ? cur.filter(x => x !== k) : [...cur, k];
+      else quiz.answers[id] = [k];
+      render(); return;
+    }
+    if(e.key === 'ArrowLeft' && quiz.index > 0){ e.preventDefault(); quiz.index--; render(); return; }
+    if(e.key === 'ArrowRight' && quiz.index < quiz.ids.length - 1){ e.preventDefault(); quiz.index++; render(); }
+  }
+}
+
+window.addEventListener('keydown', handleKey);
+window.addEventListener('DOMContentLoaded', () => {
+  setupFilters();
+  render();
+});
+</script>
+</body>
+</html>
